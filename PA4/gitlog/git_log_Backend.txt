@@ -1,0 +1,113 @@
+dfd42c1 | 2026-11-28 17:32:19 +0700 | TrinhThanh-25 | feat(catalog): add brand counts and global specification filters
+da9223a | 2026-11-28 15:44:06 +0700 | TrinhThanh-25 | test(bootstrap): record completed cross-platform LF verification
+13a3572 | 2026-11-28 09:51:42 +0700 | Trịnh Văn Thành | Enhance README with fresh mode instructions
+9640daa | 2026-11-28 09:41:05 +0700 | TrinhThanh-25 | fix(bootstrap): standardize LF and improve cross-platform demo data setup
+de25b2c | 2026-11-28 09:40:58 +0700 | TrinhThanh-25 | feat: implement reproducible demo bootstrap and Swagger API documentation
+665e62b | 2026-11-28 03:07:37 +0700 | Nguyen Hoang Gia | Fix integration tests for admin catalog constraints
+6ba3c36 | 2026-11-28 01:41:59 +0700 | Nguyen Hoang Gia | Fix cart pricing test lock wait
+0fdfe39 | 2026-11-28 01:37:55 +0700 | Nguyen Hoang Gia | Merge draft/version-1 into Admin Catalog Management
+c25e47a | 2026-11-27 16:49:02 +0700 | Trịnh Văn Thành | Merge pull request #25 from Adiff-git/draft/version-1
+fce8935 | 2026-11-27 16:15:09 +0700 | Trịnh Văn Thành | Merge pull request #24 from Adiff-git/feature/product-detail-additional-infor
+96580c2 | 2026-11-27 15:20:46 +0700 | TrinhThanh-25 | fix(build): preserve approved fingerprints across Git checkouts
+c8d1228 | 2026-11-27 15:18:47 +0700 | TrinhThanh-25 | chore(review): add implementation patch export utility
+4e57fdd | 2026-11-27 15:18:46 +0700 | TrinhThanh-25 | test(api): cover Swagger access and generated contracts
+6b827eb | 2026-11-27 15:18:46 +0700 | TrinhThanh-25 | feat(api): enable Swagger UI with bearer authentication metadata
+bab9d6f | 2026-11-27 15:18:46 +0700 | TrinhThanh-25 | docs(demo): explain artifact preparation and recovery
+2a37733 | 2026-11-27 15:18:45 +0700 | TrinhThanh-25 | feat(dev): orchestrate guarded normal and fresh demo startup
+4d44795 | 2026-11-27 15:18:45 +0700 | TrinhThanh-25 | feat(demo): import business records in one verified transaction
+d77feff | 2026-11-27 15:18:45 +0700 | TrinhThanh-25 | feat(demo): track image ownership and resumable cleanup
+6d10c53 | 2026-11-27 15:18:44 +0700 | TrinhThanh-25 | feat(demo): prepare and approve reproducible dataset artifacts
+5f8dee0 | 2026-11-27 15:18:44 +0700 | TrinhThanh-25 | feat(demo): generate deterministic commerce scenarios
+6a10ff7 | 2026-11-27 15:18:44 +0700 | TrinhThanh-25 | feat(demo): add source-preserving catalog enrichment rules
+49afbaa | 2026-11-27 15:18:43 +0700 | TrinhThanh-25 | build(demo): add pinned non-root bootstrap helper
+bfb8f19 | 2026-11-27 15:18:43 +0700 | TrinhThanh-25 | docs(plan): record bootstrap design and dependency approval
+bef047c | 2026-11-27 15:18:43 +0700 | TrinhThanh-25 | docs(spec): define reproducible demo bootstrap contracts
+c8c74f8 | 2026-11-27 15:18:43 +0700 | TrinhThanh-25 | chore(git): ignore private datasets and generated review artifacts
+3acfa1f | 2026-11-27 15:13:48 +0700 | TrinhThanh-25 | docs: add collaborator setup and Swagger usage guide
+8e095b4 | 2026-11-27 14:59:23 +0700 | Trịnh Văn Thành | Merge pull request #23 from Adiff-git/feature/product-detail-additional-infor
+5344364 | 2026-11-26 20:55:44 +0700 | Trịnh Văn Thành | Merge pull request #22 from Adiff-git/feature/product-detail-additional-infor
+4156f9b | 2026-11-26 20:33:02 +0700 | TrinhThanh-25 | test: fix recommendation card comparisons with controlled pricing time
+f9b745d | 2026-11-26 16:23:39 +0700 | TrinhThanh-25 | feat: add variant options, direct sale pricing and review filters
+a9e15b9 | 2026-11-25 00:42:05 +0700 | Nguyen Hoang Gia | feat(inventory): implement admin stock management
+1e79c3a | 2026-11-23 08:59:53 +0700 | Nguyen Hoang Gia | feat(catalog): implement admin catalog management
+b83290e | 2026-11-21 14:48:47 +0700 | Trịnh Văn Thành | Merge pull request #21 from Adiff-git/draft/version-1
+86512d7 | 2026-11-21 14:17:58 +0700 | TrinhThanh-25 | docs: update OpenAPI for reviews and recommendations
+e80f58f | 2026-11-21 13:02:54 +0700 | Trịnh Văn Thành | Merge pull request #13 from Adiff-git/draft/version-1
+5585ddd | 2026-11-21 11:42:15 +0700 | TrinhThanh-25 | test: fix security config
+8758e3d | 2026-11-21 11:05:46 +0700 | TrinhThanh-25 | solve conflict when merging feature/review to draft/version-1
+e79564d | 2026-11-21 10:55:48 +0700 | TrinhThanh-25 | add files to .gitignore
+071eb52 | 2026-11-21 10:19:26 +0700 | TrinhThanh-25 | test(checkout): measure trigger statistics relative to baseline
+983d5de | 2026-11-21 09:58:54 +0700 | TrinhThanh-25 | chore: ignore local validation output and temporary files
+7012337 | 2026-11-21 09:56:12 +0700 | TrinhThanh-25 | feat(review): add product reviews, ratings and optional images
+7b4911a | 2026-11-21 08:36:56 +0700 | Trịnh Văn Thành | Merge pull request #8 from Adiff-git/fix/ci-ai-recommendation-integration-test
+47c9b88 | 2026-11-21 00:41:25 +0700 | Nguyen Hoang Gia | test(checkout): isolate measured trigger counters from pooled backend stats
+11ae542 | 2026-11-21 00:41:24 +0700 | Nguyen Hoang Gia | test(recommendation): preserve reservation invariants in stock fixture
+37ad176 | 2026-11-21 00:05:01 +0700 | Nguyen Hoang Gia | fix(recommendation): hydrate current inventory availability after target sync
+14129e1 | 2026-11-21 00:03:26 +0700 | Nguyen Hoang Gia | merge: synchronize latest draft/version-1 into recommendation CI fix
+35b8844 | 2026-11-20 21:26:49 +0700 | Trịnh Văn Thành | Merge pull request #12 from Adiff-git/feature/voucher
+f7d1f7e | 2026-11-20 20:59:05 +0700 | TrinhThanh-25 | docs: finalize inventory and voucher specifications and verification evidence
+0855629 | 2026-11-20 20:59:04 +0700 | TrinhThanh-25 | test: cover cross-domain inventory and voucher purchase flows
+f71cb25 | 2026-11-20 20:59:04 +0700 | TrinhThanh-25 | feat(checkout): reserve inventory and redeem vouchers with immutable receipts
+34958c5 | 2026-11-20 20:59:04 +0700 | TrinhThanh-25 | feat(order): persist voucher history and resolve inventory reservations
+5e61c89 | 2026-11-20 20:59:04 +0700 | TrinhThanh-25 | feat(cart): integrate sellable inventory and voucher price previews
+fe0adef | 2026-11-20 20:59:03 +0700 | TrinhThanh-25 | feat(voucher): add owned wallet grants and atomic redemption foundation
+9b57b55 | 2026-11-20 20:58:17 +0700 | TrinhThanh-25 | feat(inventory): add durable reservations and stock lifecycle safeguards
+ae751ad | 2026-11-20 20:58:03 +0700 | TrinhThanh-25 | docs: establish risk-based verification and regression policy
+070bcc2 | 2026-11-19 17:05:33 +0700 | Trịnh Văn Thành | Merge pull request #11 from Adiff-git/feature/cart
+56a1e46 | 2026-11-19 16:50:20 +0700 | TrinhThanh-25 | feat(checkout): add atomic checkout and durable idempotent receipts
+609e230 | 2026-11-19 16:49:50 +0700 | TrinhThanh-25 | feat(order): add customer history, details and idempotent cancellation
+0bdf895 | 2026-11-19 16:49:03 +0700 | TrinhThanh-25 | feat(cart): split quantity and variant updates and enforce 999 limit
+e2bd547 | 2026-11-13 19:27:05 +0700 | Trịnh Văn Thành | Merge pull request #9 from Adiff-git/draft/version-1
+9e8324c | 2026-11-13 19:11:41 +0700 | TrinhThanh-25 | test: scope migration regressions after cart integration
+a21eaaf | 2026-11-13 17:46:43 +0700 | Nguyen Hoang Gia | test: align legacy and recovery fixtures with cart migration
+29d6b70 | 2026-11-13 17:26:35 +0700 | Nguyen Hoang Gia | test: isolate migration upgrade checks after cart integration
+d80b136 | 2026-11-13 17:22:32 +0700 | Nguyen Hoang Gia | ci: correct pull request branch filter list
+cc4af23 | 2026-11-13 17:22:08 +0700 | Nguyen Hoang Gia | Merge remote-tracking branch 'origin/draft/version-1' into fix/ci-ai-recommendation-integration-test
+66cb81f | 2026-11-13 17:22:08 +0700 | Nguyen Hoang Gia | ci: fix recommendation integration test environment
+c96d98b | 2026-11-13 17:18:31 +0700 | TrinhThanh-25 | merge: integrate cart and image storage fixes
+47c5b99 | 2026-11-13 16:43:01 +0700 | TrinhThanh-25 | ci: run tests for pull requests targeting draft/version-1
+4ec4a56 | 2026-11-13 16:23:58 +0700 | TrinhThanh-25 | feat(cart): add persistent cart API and catalog integration
+534f6fd | 2026-11-13 16:23:29 +0700 | TrinhThanh-25 | fix(storage): preserve uploaded images across LocalStack restarts
+c25b577 | 2026-11-11 14:35:52 +0700 | Nguyen Hoang Gia | docs(recommendation): record post-merge verification
+713b76d | 2026-11-11 14:30:25 +0700 | Nguyen Hoang Gia | merge: integrate AI recommendation MVP
+76aa0ef | 2026-11-11 14:30:00 +0700 | Nguyen Hoang Gia | feat(catalog): integrate personalized and similar product recommendations
+8aa1dcd | 2026-11-10 20:15:50 +0700 | Nguyen Hoang Gia | docs(behavior): record post-merge verification
+eafdc0b | 2026-11-10 20:14:20 +0700 | Nguyen Hoang Gia | merge: integrate user behavior tracking
+2b089ce | 2026-11-10 20:14:16 +0700 | Nguyen Hoang Gia | feat(behavior): implement customer behavior tracking
+b0a22bc | 2026-11-10 10:32:10 +0700 | Nguyen Hoang Gia | docs(catalog): record verified search merge handoff
+c8b7435 | 2026-11-10 10:29:08 +0700 | Nguyen Hoang Gia | merge: integrate Search & Filter MVP
+067ba56 | 2026-11-10 10:28:21 +0700 | Nguyen Hoang Gia | feat(catalog): complete product search and filtering MVP
+d4fec8f | 2026-11-08 16:29:08 +0700 | TrinhThanh-25 | Merge draft/version-1 into main
+c5bd4e7 | 2026-11-08 16:28:54 +0700 | TrinhThanh-25 | Configure Mailpit development stack and local validation
+906f190 | 2026-11-08 15:36:28 +0700 | TrinhThanh-25 | Prepare version 1 draft with email and Google authentication
+8c78186 | 2026-11-01 14:13:17 +0700 | TrinhThanh-25 | merge: integrate catalog data bootstrap into wishlist
+22d87da | 2026-11-01 14:00:49 +0700 | TrinhThanh-25 | feat(wishlist): implement product wishlist and tests
+a292149 | 2026-10-31 19:37:01 +0700 | Nguyen Hoang Gia | chore: ignore Python cache files
+d82e4dc | 2026-10-31 19:35:44 +0700 | Nguyen Hoang Gia | feat: save catalog bootstrap and real image local preview
+213fc74 | 2026-10-31 17:59:53 +0700 | Nguyen Hoang Gia | fix: include required Docker demo configuration
+86f215d | 2026-10-31 17:39:03 +0700 | Nguyen Hoang Gia | feat: implement safe catalog data bootstrap
+cea9b4b | 2026-10-30 18:11:05 +0700 | Trịnh Văn Thành | Merge pull request #3 from Adiff-git/feature/product-catalog
+793ee03 | 2026-10-30 16:03:31 +0700 | Nguyen Hoang Gia | Add private wishlist catalog seed handoff
+0aebbf8 | 2026-10-29 19:34:07 +0700 | Nguyen Hoang Gia | feat(catalog): enhance product metadata and normalization
+3bd6c3b | 2026-10-29 13:21:53 +0700 | Nguyen Hoang Gia | Complete local product catalog images, seed v2 and publication workflow
+064fd25 | 2026-10-29 01:21:40 +0700 | Nguyen Hoang Gia | feat(catalog): finalize portable frontend seed tooling and delivery guide
+2ee69ad | 2026-10-29 01:20:19 +0700 | Nguyen Hoang Gia | docs(catalog): record reviewed local imports and seed verification
+c109f43 | 2026-10-29 00:09:30 +0700 | Nguyen Hoang Gia | Merge remote-tracking branch 'origin/draft/version-1' into feature/product-catalog
+cf307a3 | 2026-10-28 21:06:32 +0700 | Nguyen Hoang Gia | feat(catalog): add PostgreSQL product data importer
+74bf871 | 2026-10-28 21:06:01 +0700 | TrinhThanh-25 | merge: draft version 1 of catalog, user, auth and shared image storage
+b1c5b27 | 2026-10-28 20:57:34 +0700 | TrinhThanh-25 | refactor(media): align UUID identifiers and URL lifetimes with catalog
+241887f | 2026-10-28 19:09:06 +0700 | Nguyen Hoang Gia | merge: integrate user address auth and media infrastructure
+f1d21cb | 2026-10-28 16:07:11 +0700 | Nguyen Hoang Gia | feat(catalog): add deterministic product data normalizer
+892904a | 2026-10-28 15:19:01 +0700 | Nguyen Hoang Gia | refactor(catalog): remove delegated product image upload code
+62980e0 | 2026-10-28 01:34:19 +0700 | Nguyen Hoang Gia | feat(catalog): implement public product catalog backend
+c7b4cca | 2026-10-27 21:34:31 +0700 | TrinhThanh-25 | feat(media): add image storage and avatar references with open CORS
+aab617e | 2026-10-26 21:29:43 +0700 | TrinhThanh-25 | feat(auth): implement JWT authentication and session lifecycle
+9f94726 | 2026-10-26 13:39:04 +0700 | TrinhThanh-25 | feat(user): add core profiles and address management
+617662d | 2026-10-26 13:09:58 +0700 | Trịnh Văn Thành | Merge pull request #2 from Adiff-git/feature/initial-project-setup
+6785f7c | 2026-10-25 00:14:05 +0700 | TrinhThanh-25 | fix(test): use PostgreSQL Testcontainers for context test
+d4dc3fa | 2026-10-24 23:51:34 +0700 | TrinhThanh-25 | fix: test action
+64d2239 | 2026-10-24 23:44:51 +0700 | TrinhThanh-25 | chore: add initial project setup and backend constitution
+7495498 | 2026-10-17 14:34:32 +0700 | Nguyen Hoang Gia | Merge pull request #1 from Adiff-git/feature/initial-project-setup
+5006701 | 2026-10-12 10:04:22 +0700 | TrinhThanh-25 | doc: add database erd design
+81299b4 | 2026-10-04 16:17:52 +0700 | TrinhThanh-25 | chore: initialize Spring Boot Maven project
+c3ced68 | 2026-10-02 17:12:29 +0700 | Nguyen Hoang Gia | Initial commit
