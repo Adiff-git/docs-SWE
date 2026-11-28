@@ -1,4 +1,10 @@
+b06306b | 2026-11-28 22:36:51 +0700 | Nguyễn Công Kiên | Merge pull request #8 from Adiff-git/fix/filter
+60f37c3 | 2026-11-28 21:44:47 +0700 | Lê Đức Thịnh | Merge pull request #7 from Adiff-git/integration/pa4-profile-search
+44b7bdf | 2026-11-28 21:20:31 +0700 | Ng Cong Kien | fix: temp, wait for fix
+bbb2be5 | 2026-11-28 21:18:59 +0700 | Lê Đức Thịnh | Merge pull request #6 from Adiff-git/feat/sprint4-chatbox
+b64cddb | 2026-11-28 21:04:04 +0700 | DerZz | Add git log
 4a42fb8 | 2026-11-28 20:50:33 +0700 | DerZz | feat: complete UI for chatbox
+99f3ef6 | 2026-11-28 20:39:14 +0700 | Ng Cong Kien | fix: temporary fix for filter
 4d157d3 | 2026-11-28 18:45:19 +0700 | Ng Cong Kien | fix: fix data persistency issue; item now flow properly through different screen
 dd94bb7 | 2026-11-28 15:52:16 +0700 | Ng Cong Kien | fix: change js to be more adaptive to the shape of api response
 191220b | 2026-11-28 15:10:32 +0700 | DerZz | Merge remote-tracking branch 'origin/main' into feat/sprint4-chatbox
