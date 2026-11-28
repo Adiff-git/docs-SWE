@@ -21,7 +21,7 @@ Consolidation: Nguyễn Công Kiên (assigned); draft compiled by Lê Đức Th�
 
 ## Use-Case Model — Kiên and Huyền (PA4 revision)
 
-Document owners: Nguyễn Công Kiên, Phan Thị Thanh Huyền \| Reviewed by: Nguyễn Hoàng Gia (pending) \| Editor assigned: Nguyễn Công Kiên.  
+Document owners: Nguyễn Công Kiên, Phan Thị Thanh Huyền \| Reviewed by: Nguyễn Hoàng Gia \| Editor assigned: Nguyễn Công Kiên.  
 Version: PA3 submission → PA4 revision (no numeric version shown). Baseline: docs-SWE 77a68c4; revised model: a72caa4, 28 November 2026\.
 
 ### Summary
@@ -45,75 +45,75 @@ Source: [PA3 model](https://github.com/Adiff-git/docs-SWE/blob/77a68c47024776a5f
 
 ## Use-Case Specifications — FG-01, FG-02 and FG-05 (Thành)
 
-Document owner: Trịnh Văn Thành \| Reviewer assigned: Phan Thị Thanh Huyền \| Draft consolidation: Lê Đức Thịnh.  
-Version: 1.1 → 1.1 with PA4 alignment notes dated 27 November 2026 (cover/revision history not yet incremented).
+Document owner: Trịnh Văn Thành \| Reviewed by: Phan Thị Thanh Huyền\| Edited by: Project team; additional edits by Lê Đức Thịnh.  
+Version: 1.1 → 1.2 (nine specifications, 28 November 2026).
 
 ### Summary
 
-Added implementation-alignment and acceptance-criteria notes to nine linked specifications. These are applied documentation annotations, not completed runtime features or finalized policies.
+Revised nine specifications to align documented registration, address and checkout contracts with Backend behavior, while retaining upcoming requirements for password recovery, account deletion and payments. Version 1.2 and revision history were verified in all nine documents.
 
 ### Changes
 
-FG-01 — UC-001 and UC-004: Recorded the reported OTP implementation versus email-link prototype inconsistency; clarified server-side verification, pending registration, resend/replay/expiry requirements, and mandatory verification dependency. Exact OTP limits and replacement prototype remain to be confirmed.  
-FG-01 — UC-005: Identified password reset as upcoming; retained neutral recovery responses, single-use verification evidence and policy/test requirements without claiming deployed recovery.  
-FG-02 — UC-010: Added acceptance criteria for exactly one default address in a nonempty list, atomic switching, deletion fallback, ownership checks and immutable order snapshots. The legacy greatest-ID rule is not treated as verified.  
-FG-02 — UC-011: Marked Delete Account as upcoming; specified authentication, confirmation, retention and policy dependencies.  
-FG-05 — UC-025: Added selected-item partial checkout, empty-selection validation, revalidation of prices/stock/vouchers and preservation of deselected items; distinguish checkout preview from order creation.  
-FG-05 — UC-026: Added proposed idempotency/retry acceptance criteria, duplicate prevention, request mismatch rejection and reconciliation of unknown placement outcomes.  
-FG-05 — UC-027 and UC-028: Marked payment integration as upcoming or unverified; distinguished order placement, unpaid COD, authoritative payment status and provider settlement. Added verification and test requirements.
+FG-01 — UC-001 and UC-004: Aligned email registration with six-digit OTP confirmation. Documented registrationCredential, challengeId, code and password, confirm/resend routes and mandatory verification within email registration. Legacy email-link prototypes remain outdated; numerical expiry/rate limits and end-to-end evidence remain unverified.  
+FG-01 — UC-005: Marked password recovery upcoming, preserving neutral account-discovery responses, single-use evidence and security acceptance requirements.  
+FG-02 — UC-010: Documented first-address/default transfer, default-first descending-ID listing and greatest-ID fallback when deleting the default, verified against AddressServiceImpl. Deleting the last address leaves none. Retained ownership and snapshot requirements.  
+FG-02 — UC-011: Marked account deletion upcoming and retained authentication, explicit confirmation and approved retention-policy requirements.  
+FG-05 — UC-025: Documented selected-row partial checkout, required owned addressId and Idempotency-Key, whole-row skips, rejection if no eligible items remain, and preservation of skipped/unselected rows. Clarified current wallet-entitlement validation and absence of manual-code/payment processing in the checkout command.  
+FG-05 — UC-026: Documented receipt-first idempotency, exact key/address replay, HTTP 201 receipt replay and HTTP 409 key-conflict/in-progress behavior. A changed cart/amount is not a replay fingerprint input. Corrected postconditions to avoid asserting an independent payment record.  
+FG-05 — UC-027 and UC-028: Distinguished unpaid COD, order placement, payment status and trusted settlement. Marked payment workflow upcoming or unverified; retained verification and testing requirements.
 
 ### Unchanged / outstanding
 
-No PA4 alignment edits were identified in UC-002, UC-003, UC-006, UC-007 or UC-009. Final version history, OTP/UI reconciliation, address policy confirmation and owner/reviewer sign-off remain outstanding.  
-Source: [Thành's linked specifications](https://docs.google.com/document/d/1tGGx3s4Ofp8mLfQZ4sMy5bcDLiJNUQf-tCZLgDgTk6w/edit?tab=t.4l0eejmekui5)
+No PA4 alignment edits were identified in UC-002, UC-003, UC-006, UC-007 or UC-009. OTP prototype, numerical limits, final address UI integration, payment policy and reviewer approval remain open.  
+Sources: [Thành's linked specifications](https://docs.google.com/document/d/1tGGx3s4Ofp8mLfQZ4sMy5bcDLiJNUQf-tCZLgDgTk6w/edit?tab=t.4l0eejmekui5); Backend registration controller, AddressServiceImpl and [checkout API contract](https://github.com/Adiff-git/Backend-SWE/blob/main/specs/009-customer-checkout/contracts/api.md).
 
 ## Use-Case Specifications — FG-03, FG-08 and FG-09 (Gia)
 
-Document owner: Nguyễn Hoàng Gia \| Reviewer assigned: Phan Thị Thanh Huyền \| Draft consolidation: Lê Đức Thịnh.  
-Version: 1.1 → 1.1 with PA4 alignment notes dated 27 November 2026 (cover/revision history not yet incremented).
+Document owner: Nguyễn Hoàng Gia \| Reviewed by: Phan Thị Thanh Huyền \| Edited by: Project team; additional edits by Lê Đức Thịnh.  
+Version: 1.1 → 1.2 (seven specifications, 28 November 2026).
 
 ### Summary
 
-Added implementation-alignment notes to seven linked specifications to resolve identifier ambiguity, document review-policy conflict and distinguish administrator preview functionality from verified integration.
+Revised seven specifications to reconcile canonical identifiers, review rules and administrator scope. Version 1.2 and revision history were verified in all seven documents.
 
 ### Changes
 
-FG-03 — UC-022 (Manage Wishlist): Recorded one canonical ID/name and retained add/view/remove as subflows. Flagged duplicate document copies for consolidation; the revised PA4 model now uses Manage Wishlist.  
-FG-08 — UC-046: Recorded the conflict between pending moderation in PA3 and reported direct review publication; documented the two policy alternatives and required visibility/authorization evidence. No final moderation decision is asserted.  
-FG-09 — UC-047: Added boundaries for store settings and homepage content, draft/published lifecycle and admin persistence evidence.  
-FG-09 — UC-048: Added account administration authorization/audit requirements; distinguished account lock/disable from customer deletion (UC-011).  
-FG-09 — UC-049: Clarified voucher code redemption versus wallet entitlement, and separated campaign configuration from checkout integration.  
-FG-09 — UC-050: Recorded the open moderation-policy conflict with UC-046 and required a consistent policy and verified admin workflow.  
-FG-09 — UC-051: Added requirements for authoritative sales metrics, period boundaries, admin access and reproducible aggregation evidence; sample charts are not implementation proof.
+FG-03 — UC-022: Established Manage Wishlist as the canonical model label and retained Add/View/Remove as subflows. The shared specification index identifies the working document; duplicate copy selection remains for the owner.  
+FG-08 — UC-046: Distinguished immediate public review reads and owned editing from future moderation/deletion. Aligned content requirements with feature012: integer rating 1–5, optional comment and images, at most ten images and 2,000 Unicode code points after normalization; retained the five-image prototype as a UI discrepancy, not Backend policy.  
+FG-09 — UC-047: Clarified store settings/homepage editor boundaries, draft/published content and persistence evidence.  
+FG-09 — UC-048: Clarified account administration, authorization/audit and lock/reactivation versus customer deletion (UC-011).  
+FG-09 — UC-049: Distinguished proposed admin promotion/manual-code behavior from current Backend walletEntitlementId selection and atomic redemption; public code redemption and admin grant creation are outside feature011.  
+FG-09 — UC-050: Marked admin moderation as upcoming; feature012 excludes approval/hide workflow. Any future moderation must use consistent visibility and aggregate rules with UC-046.  
+FG-09 — UC-051: Clarified authoritative sales metrics, period boundaries, admin access and sample versus real data.
 
 ### Unchanged / outstanding
 
-No PA4 alignment edits were identified in UC-012–019 or UC-045. Confirm the authoritative UC-022 document, numeric revision history, moderation policy, admin workflow integration and reviewer approval.  
-Source: [Gia's linked specifications](https://docs.google.com/document/d/1tGGx3s4Ofp8mLfQZ4sMy5bcDLiJNUQf-tCZLgDgTk6w/edit?tab=t.1h2pr3ak9acy)
+No PA4 alignment edits were identified in UC-012–019 or UC-045. Confirm the single submitted UC-022 copy, future moderation/voucher policy, admin integration and reviewer approval.  
+Sources: [Gia's linked specifications](https://docs.google.com/document/d/1tGGx3s4Ofp8mLfQZ4sMy5bcDLiJNUQf-tCZLgDgTk6w/edit?tab=t.1h2pr3ak9acy); Backend [feature011 voucher contract](https://github.com/Adiff-git/Backend-SWE/tree/main/specs/011-voucher-support) and [feature012 review specification](https://github.com/Adiff-git/Backend-SWE/tree/main/specs/012-product-reviews).
 
 ## Use-Case Specifications — FG-04 (Kiên)
 
-Document owner: Nguyễn Công Kiên \| Reviewer assigned: Phan Thị Thanh Huyền \| Draft consolidation: Lê Đức Thịnh.  
-Version: 1.1 retained in the two accessible working documents; no applied PA4 specification revision has been verified.
+Document owner: Nguyễn Công Kiên \| Reviewed by: Phan Thị Thanh Huyền \| Edited by: Lê Đức Thịnh.  
+Version: 1.1 → 1.2 (two specifications, 28 November 2026). PA3 cover was 1.1 while the historical table recorded 1.0; the original row was preserved.
 
 ### Summary
 
-The PA4 model was revised for Shopping Cart and Apply Discount Code; the specification review identified remaining inconsistencies. Both linked source Docs are now located.
+Revised both linked specifications, corrected identifiers and added Backend-aligned cart/entitlement rules without replacing the intended voucher product requirement.
 
-### Open corrections (not yet applied)
+### Changes
 
-UC-023 — Manage Shopping Cart: The current working document matches the PA3 text in the reviewed flows. Remove the unsupported automatic deselection behavior or reconcile it with the actual cart contract; add the implemented Change Item Variant flow, and correct the duplicate Change Item Quantity heading used for item removal. Retain selected-item checkout and account-owned persistence.  
-UC-024 — Apply Discount Code: The linked working document already describes manual voucher-code entry and checkout extension; this is existing content, not a new PA4 edit. Correct its cover and internal heading currently labeled UC-023 Manage Shopping Cart to UC-024 Apply Discount Code, then validate voucher eligibility, retry/replacement and redemption against the implementation. The PA3 submission index did not list this separate specification.
+UC-023 — Manage Shopping Cart: Added Change Item Variant alternative (same product only; absent target resets quantity to 1, existing target stays unchanged, current variant is a no-op). Corrected duplicate quantity heading to Remove Item; documented 1–999 quantity range, explicit selection/deselection and preserved unavailable stored preferences. Excluded ineligible selected rows from totals and clarified partial checkout; skipped/unselected rows remain. Specified primary Add to cart and Checkout actions.  
+UC-024 — Apply Discount Code: Corrected cover and internal title from UC-023 to UC-024. Retained manual-code design as a target requirement, documented actual owned-wallet entitlement selection/replacement/removal and preview versus committed redemption, including invalid-selection cleanup and checkout rejection on invalid voucher. Added primary CTA guidance. The product decision between code entry and wallet selection remains open.
 
 ### Unchanged / outstanding
 
-Do not describe either specification as revised until the corrections are applied and the revision history updated. Verify the final integrated Search and Browse / Shopping Cart frontend and CTA emphasis separately.  
-Source: [UC-023 working document](https://docs.google.com/document/d/1ynPOsf3irVLofo7NSJr6Ud5q3xIGVeiMTzJM7QkpGeE/edit) \| [UC-024 working document](https://docs.google.com/document/d/1yDZ0M2HPRjfP_9Wd6ZIYkMYbFynm0rJcSj44LhJy6TA/edit)
+Retained intended shopping and voucher workflows and existing prototypes. Confirm frontend integration, final voucher product decision, visual CTA emphasis and reviewer approval. PA3 submission index did not contain a separate UC-024 file.  
+Sources: [UC-023 working document](https://docs.google.com/document/d/1ynPOsf3irVLofo7NSJr6Ud5q3xIGVeiMTzJM7QkpGeE/edit); [UC-024 working document](https://docs.google.com/document/d/1yDZ0M2HPRjfP_9Wd6ZIYkMYbFynm0rJcSj44LhJy6TA/edit); [Backend cart and voucher specifications](https://github.com/Adiff-git/Backend-SWE/tree/main/specs/007-shopping-cart).
 
 ## Cross-document review — Huyền and Gia
 
-Assigned review responsibilities: Phan Thị Thanh Huyền (specification consistency/prototypes); Nguyễn Hoàng Gia (model/change-log review). Huyền is also a co-owner of the revised model. No independent final reviewer approval is asserted.  
-The submitted model corrects duplicated group/UC identities and annotates optional/deferred scope. Remaining review gates: confirm owner/version metadata for edited specifications; reconcile IDs and relationships with the final model; verify the primary CTA is visually stronger than secondary actions using the shared design system; confirm replacement screenshots and exported Markdown/PDF. Record actual reviewer approval after review, not before.
+Assigned reviewers: Phan Thị Thanh Huyền (specifications/prototypes); Nguyễn Hoàng Gia (model/change log). No final approval is asserted.  
+All 35 targeted specifications (17 Thịnh, 9 Thành, 7 Gia and 2 Kiên) now have Version 1.2 and revision history. The remaining review gates are prototype replacement/CTA visual hierarchy, duplicate UC-022 selection, OTP limits, voucher and future moderation policy, frontend/demo integration and final export. No runtime tests or reviewer signatures were created by this documentation revision.
 
 ## Use-Case Specifications — FG-06, FG-07 and FG-10 (Thịnh)
 
@@ -158,7 +158,7 @@ References: PA3 Changes.md (https\://github.com/Adiff-git/docs-SWE/blob/77a68c47
 Status: remediation notes added to the linked Google Docs and PA4 model/specification tabs. This is a documentation change log, NOT a software implementation completion report.  
 FG-01 / UC-001,004: OTP-based implementation and link-based design conflict recorded; verification contract pending confirmation. UC-005: upcoming reset; no claim of deployed recovery.  
 FG-02 / UC-010: address-default/fallback details recorded as pending approval. UC-011: delete-account forthcoming; retention/deactivation policy open.  
-FG-03 / UC-022: canonical ID/name mapping and missing model rows flagged for reconciliation. FG-04 / UC-023: cart deselect and change-variant behavior to be included in single canonical UC; UC-024: voucher code entry rather than wallet entitlement. Both FG-04 source Docs were located on 28 November; the remaining corrections are described in the consolidated section above.  
+FG-03/04 historical finding: UC-022 identity now aligned with model; UC-023/024 Version 1.2 corrections applied on 28 November. See the consolidated sections for current status.  
 FG-05 / UC-025,026: partial checkout and idempotent placement/retry acceptance criteria recorded. UC-027,028: payment still upcoming; distinguish order/payment states.  
 FG-06 / UC-030–038: v1.2 implementation-status notes added; product administration remains partially implemented/in progress/upcoming or unverified. FG-07 / UC-040: status mapping corrected in v1.2; UC-041: cancellation rules documented in v1.2; UC-042,043: return/refund upcoming; UC-044: admin processing in progress. FG-08 / UC-046: moderation vs immediate publication open. FG-09 / UC-047–051: admin functions partially implemented. FG-10 / UC-052: incomplete frontend AI API integration; UC-056–059: automation and history planned.  
 Cross-document quality: validate headings, 1.1/1.2 revisions, review signatures, identifiers, broken links and screenshots against one authoritative UC register. Ownership and evidence are required before changing these rows to CLOSED.
