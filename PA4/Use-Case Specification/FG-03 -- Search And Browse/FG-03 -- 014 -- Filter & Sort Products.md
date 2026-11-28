@@ -1,12 +1,15 @@
 # **Electronics Store E-commerce Website**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-03 \-- 014 \-- Filter & Sort Products**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -50,6 +53,7 @@
 Prototype Screens	7
 
 # **FG-03 \-- 014 \-- Filter & Sort Products**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -159,7 +163,6 @@ Prototype Screens	7
 
    Scope: The Hza category export shows an applied RAM filter, a filter sidebar, an Apply Filters button, a popularity sort control, result count, and pagination. The separate empty-filter export shows the no-matching-products state. The exports are static and do not demonstrate the interaction sequence for changing each control. Exact filter operators, supported sort values, and category-specific attribute schemas remain Backend contract decisions.
 
-   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

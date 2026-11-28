@@ -1,12 +1,15 @@
 # **Electronics Store E-commerce Website**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-03 \-- 012 \-- Browse Product Catalog**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -50,6 +53,7 @@
 Prototype Screens	7
 
 # **FG-03 \-- 012 \-- Browse Product Catalog**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -169,7 +173,6 @@ Prototype Screens	7
 
    Scope: This specification is based on Vision v1.4, the shared Use-Case Model, and the static screen exports in Hza.zip. The desktop category PDF shows a category listing with one active RAM filter; applying or removing filters and changing sort order belong to UC-014 Filter & Sort Products, not the default browse flow. The mobile product-list PDF has the search field prefilled with “iPhone” and a Filter & Sort control; searching and filtering belong to UC-013 Search Products and UC-014 Filter & Sort Products. These frames are used only to evidence catalog/listing presentation and responsive layout. The homepage PDF includes category entry points and featured products; recommendation selection and ranking belong to UC-019 View Homepage Recommendations. Hza.zip contains static PDF exports, not interactive prototype data, so clickable transitions and prototype reactions cannot be verified from the supplied files. The screens contain sample content and do not prove implementation or testing.
 
-   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

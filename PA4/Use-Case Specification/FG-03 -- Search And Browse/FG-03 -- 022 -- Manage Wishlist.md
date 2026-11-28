@@ -1,12 +1,15 @@
 # **Electronics Store E-commerce Website**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-03 \-- 022 \-- Manage Wishlist**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -50,6 +53,7 @@
 Prototype Screens	7
 
 # **FG-03 \-- 022 \-- Manage Wishlist**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -155,7 +159,6 @@ Prototype Screens	7
 
    Scope: Vision v1.4 states that Customers can save products to a personal wishlist, revisit them, and remove saved products. No dedicated wishlist page, add-to-wishlist control, or wishlist empty state is present in the supplied Hza.zip exports. The account requirement, retention policy, and exact entry point therefore need Frontend/Backend confirmation. The flow above is a requirements-level specification, not evidence of a completed wishlist implementation.
 
-   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

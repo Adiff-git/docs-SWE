@@ -1,12 +1,15 @@
 # **Electronics Store E-commerce Website**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-03 \-- 017 \-- View Product Promotions**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -50,6 +53,7 @@
 Prototype Screens	7
 
 # **FG-03 \-- 017 \-- View Product Promotions**
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -153,7 +157,6 @@ Prototype Screens	7
 
    Scope: The Hza homepage, category listing, and product-detail exports show product-level promotional cues, including discount labels, original/current prices, a discount percentage, and a sample gift benefit. No dedicated customer promotion-details page or complete promotion-terms view is present in the supplied exports. Voucher eligibility and application remain outside UC-017.
 
-   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

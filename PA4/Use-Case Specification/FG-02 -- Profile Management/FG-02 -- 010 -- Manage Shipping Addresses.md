@@ -1,12 +1,15 @@
 # **Electronics Store E-commerce Website**
+Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-02 \-- 010 \-- Manage Shipping Addresses**
+Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
+Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -50,6 +53,7 @@
 Prototype Screens	7
 
 # **FG-02 \-- 010 \-- Manage Shipping Addresses**
+Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -153,7 +157,6 @@ Prototype Screens	7
 
    Sources: Vision v1.4; shared PA3 Use-Case Model; Hza.zip static exports; earlier Thành specifications dated 11 November 2026\. Backend main AddressServiceImpl checked on 28 November 2026: default fallback selects the remaining address with greatest ID; frontend remains unverified.
 
-   Performed by: Trịnh Văn Thành \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

@@ -1,9 +1,11 @@
 
 # C4 Level 3 — Backend Component Diagrams
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 **Project:** Chạm Tech
 
 ## Diagram Key
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The following notation applies to both component diagrams.
 
@@ -28,8 +30,10 @@ Internal relationships represent Java dependencies or framework-mediated interac
 The arrows describe architectural relationships, not chronological execution sequences.
 
 ## 1. View 1 — Customer Checkout
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ### 1.1. Component Diagram
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TD
@@ -198,6 +202,7 @@ flowchart TD
 ```
 
 ### 1.2. API and Security Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -209,6 +214,7 @@ The Security and Authentication component represents the framework-mediated auth
 The Checkout API obtains the current customer identity from the established Spring Security context rather than independently authenticating the request or trusting a customer identifier supplied by the client.
 
 ### 1.3. Checkout Orchestration and Supporting Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -222,6 +228,7 @@ Checkout validation, monetary calculation and receipt mapping are separate compo
 The Checkout Orchestrator coordinates these components through direct in-process calls.
 
 ### 1.4. Domain Services
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -240,6 +247,7 @@ The domain services belong to the same Backend API application.
 They are not remote microservices. Checkout coordinates them through Java service interfaces within the same application process.
 
 ### 1.5. Domain Persistence Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -262,6 +270,7 @@ It is not a shared repository interface or an additional application service.
 Each domain service accesses the persistence interfaces associated with its own responsibility. Checkout Receipt Persistence is accessed directly by the Checkout Orchestrator because receipt storage and idempotency belong to the checkout domain.
 
 ### 1.6. Customer Checkout Interaction
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The checkout workflow is initiated through:
 
@@ -324,6 +333,7 @@ The checkout interaction proceeds as follows:
 25. The checkout transaction commits, and the Checkout API returns HTTP 201 with the receipt and order location.
 
 ### 1.7. Transaction Management and Concurrency Control
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The Checkout Orchestrator defines the checkout transaction boundary through Spring declarative transaction management.
 
@@ -357,6 +367,7 @@ The architecture uses several concurrency-control mechanisms:
 | Transaction-local lock timeout | Bounds applicable database lock-wait behavior. |
 
 ### 1.8. Idempotency and Partial Checkout
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 Checkout Receipt Persistence supports durable idempotent execution.
 
@@ -383,8 +394,10 @@ The Backend API owns checkout authorization, pricing, inventory decisions and au
 The Web Application does not directly access PostgreSQL or independently execute authoritative checkout business logic.
 
 ## 2. View 2 — Product Catalog and Search
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ### 2.1. Component Diagram
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TD
@@ -527,6 +540,7 @@ The direct browser-to-object-storage image transfer is described separately beca
 The Image Object Storage container and its complete inter-container relationships are represented in the C4 Level 2 Container Diagram.
 
 ### 2.2. API and Security Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -538,6 +552,7 @@ This focused view represents public catalog reads.
 The shared account and authentication-session dependencies used when Bearer authentication is supplied are covered in the Customer Checkout component view and are not expanded again here.
 
 ### 2.3. Search Processing Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -554,6 +569,7 @@ The catalog service accepts structured search requests and independently validat
 The Product Catalog Service does not call the HTTP Search Parameter Parser.
 
 ### 2.4. Catalog Service
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -564,6 +580,7 @@ The Product Catalog Service is responsible for use-case coordination.
 Search execution belongs to Catalog Persistence, while response mapping, option preparation and URL distribution are delegated to their corresponding components.
 
 ### 2.5. Catalog Data Preparation Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -578,6 +595,7 @@ The pricing mapper transforms prepared pricing results rather than independently
 Product option preparation is a separate responsibility from product DTO mapping and pricing conversion.
 
 ### 2.6. Inventory Component
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -593,6 +611,7 @@ The two views use different operations of that component:
 | Product Catalog and Search | Retrieve current variant availability for display and product selection. |
 
 ### 2.7. Image URL Distribution Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -621,6 +640,7 @@ The shared storage components remain responsible for URL generation and storage-
 Other storage operations, including image upload, validation, promotion, copying and deletion, are outside this focused catalog-read view.
 
 ### 2.8. Domain Persistence Components
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Component | Technology and implementation | Responsibilities and relationships |
 |---|---|---|
@@ -638,6 +658,7 @@ The persistence components communicate with the same PostgreSQL Database contain
 The frontend and AI service do not directly access these components or the database.
 
 ### 2.9. Product Listing Interaction
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The Product Catalog API exposes the public endpoint:
 
@@ -698,6 +719,7 @@ Search conditions and pagination are coordinated by the catalog service and exec
 The API does not expose arbitrary database queries to its consumers.
 
 ### 2.10. Product Detail Interaction
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The Product Catalog API also exposes:
 
@@ -746,6 +768,7 @@ The product-detail response may include:
 Missing or non-published products are not returned as publicly accessible product details.
 
 ### 2.11. Search, Pricing and Publication Consistency
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 Product Catalog Service coordinates the retrieval of catalog data and its supporting presentation information.
 
@@ -768,6 +791,7 @@ Catalog listing and detail retrieval may use database transactions and publicati
 These transactions should not be interpreted as exclusively read-only transactions when locking operations require a write-capable transaction.
 
 ### 2.12. Image URL Signing and Direct Retrieval
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 Product image metadata and object references are maintained in PostgreSQL.
 
@@ -802,6 +826,7 @@ The storage implementation depends on the deployment environment:
 Both implementations preserve the logical Image Object Storage boundary defined in the Level 2 Container Diagram.
 
 ### 2.13. AI Catalog Integration
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The AI Service uses the existing public Backend API catalog endpoints to retrieve published product information for its shopping-agent tools.
 
@@ -827,8 +852,10 @@ The intended customer-facing chatbot request path remains:
 Customer-facing chatbot forwarding is outside the scope of this component view because its complete integration remains under development.
 
 ## 3. Architectural Characteristics
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ### 3.1. Domain-oriented Modular Monolith
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The Backend API is implemented as a domain-oriented modular monolith using Java 25 and Spring Boot 4.1.2.
 
@@ -847,6 +874,7 @@ The two representative views demonstrate this architecture through:
 The component boundaries represent internal architectural responsibilities rather than separately deployable microservices.
 
 ### 3.2. Layered Architecture
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The backend follows a layered organization within its business domains.
 
@@ -865,6 +893,7 @@ Services may also coordinate with other domain services and supporting component
 Framework-mediated security interactions are represented separately from ordinary Java service calls.
 
 ### 3.3. Component Responsibility and Encapsulation
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 Each depicted component represents a coherent architectural responsibility.
 
@@ -888,6 +917,7 @@ Logical grouping boundaries organize these components visually.
 They do not introduce additional C4 element types, runtime containers or shared service interfaces.
 
 ### 3.4. Cross-domain Communication
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The backend coordinates cross-domain operations through internal Java interfaces and service calls.
 
@@ -900,6 +930,7 @@ These interactions execute within the same Backend API container.
 They do not require HTTP communication, message brokers or independently deployed domain services.
 
 ### 3.5. Persistence and Transaction Boundaries
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 PostgreSQL is the authoritative persistent store for relational backend business data.
 
@@ -916,6 +947,7 @@ Catalog retrieval demonstrates search-oriented database access, batched retrieva
 The frontend and AI service communicate through the Backend API rather than accessing backend repositories or PostgreSQL directly.
 
 ### 3.6. Consistency with the C4 Level 2 Container Diagram
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Level 2 container | Representation in the backend component views |
 |---|---|
@@ -932,6 +964,7 @@ The Web Application, AI Service and Database are not expanded into their own int
 Other Level 2 external systems, including Google Identity, Email Transport and the LLM Provider, are not included because their interactions are outside the selected checkout and catalog workflows.
 
 ### 3.7. Scope and Maintenance
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The selected component views demonstrate important implemented backend architectural patterns without attempting to document every Java class, repository method or feature.
 
