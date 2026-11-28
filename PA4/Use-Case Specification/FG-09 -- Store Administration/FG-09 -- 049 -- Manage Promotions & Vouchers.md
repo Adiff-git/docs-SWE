@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-09 \-- 049 \-- Manage Promotions & Vouchers**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -53,7 +50,6 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 Prototype Screens	6
 
 # **FG-09 \-- 049 \-- Manage Promotions & Vouchers**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -157,6 +153,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 
    Scope: Hza provides list and edit frames; the edit frame states that adding uses the same form without prior usage. Its UC-108 label maps by function to PA3 UC-049. Checkout eligibility and atomic redemption are separate integration requirements.
 
+   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

@@ -1,6 +1,7 @@
 # F \- AI Usage Report 
-Performed by: Nguyễn Hoàng Gia, Trịnh Văn Thành, Lê Đức Thịnh, Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
+Performed by: All five members    
+Reviewed by: Nguyễn Hoàng Gia 
 
 Follow the structure already used in the PA3 AI Usage Report, but record only AI usage relevant to the PA4 work period.
 
@@ -15,10 +16,8 @@ Requirements:
 Submit: Consolidated PA4 AI Usage Report in Markdown.
 
 ## PA4 Huyen
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ## **1\. AI Usage Declaration**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Member: Phan Thị Thanh Huyền
 
@@ -29,10 +28,8 @@ Scope: Frontend coverage review against the PA3 use-case diagrams and UI prototy
 Tool/model/platform: OpenAI Codex for repository inspection, Markdown and Mermaid editing, and diagram verification. Exact historical model versions and session settings were unavailable.
 
 ## **2\. Detailed AI Usage Logs**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ### **Record 1: Frontend Coverage Review**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: To compare the PA3 use-case diagrams and UI prototypes with the Chạm Tech frontend.
 
@@ -43,7 +40,6 @@ AI Output Summary: Created a review by functional group. It distinguished flows 
 Human Contribution/Review: I supplied the PA4 requirements and confirmed the frontend coverage review as my individual deliverable.
 
 ### **Record 2: Revised Use-Case Model and Change Log**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: To produce the revised Mermaid use-case diagrams and record changes from PA3.
 
@@ -54,7 +50,6 @@ AI Output Summary: Revised and rendered 10 Mermaid diagrams covering 55 document
 Human Contribution/Review: I requested the two shared deliverables and supplied the revision criteria.
 
 ### **Record 3: C4 Level 2 Frontend Container Diagram**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: To document the frontend container and its interactions with the Backend API and supporting services.
 
@@ -65,7 +60,6 @@ AI Output Summary: Created and rendered a Mermaid diagram showing REST requests 
 Human Contribution/Review: I defined the frontend scope and supplied the requirements for container responsibilities, technologies, and protocols.
 
 ### **Record 4: C4 Level 2 and Level 3 Alignment**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: To align the new Level 2 frontend container with the existing Level 3 component views.
 
@@ -76,7 +70,6 @@ AI Output Summary: Checked that the React/Vite frontend and Backend API boundari
 Human Contribution/Review: I provided the existing Level 3 document as workspace context and requested the frontend portion of Level 2\.
 
 ### **Record 5: Frontend Architecture Document Cleanup**
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: To trim both frontend architecture documents to the material required for submission.
 
@@ -87,10 +80,8 @@ AI Output Summary: Removed hyperlinks, maintenance notes, and repeated explanati
 Human Contribution/Review: I identified excess material and asked Codex to trim both files to the submission requirements.
 
 # PA4 AI Usage Notes — Trinh Van Thanh
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ## 1\. AI Usage Declaration
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Member**: Trinh Van Thanh
 
@@ -101,10 +92,8 @@ Scope: Backend-SWE Spec Kit workflows and direct implementation, regression and 
 Access-time convention: All times below are Asia/Saigon (UTC+7), derived from recorded turn timestamps and rounded to the minute. Ranges summarize related turns and include possible gaps; they do not measure continuous usage. Prompts are original excerpts, not a claim to reproduce every full prompt. Retained chat history is the full evidence source.
 
 ## 2\. Detailed AI Usage Logs
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ### Record 1: Customer Order Management — Specification, Planning and Analysis
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 17 November 2026, 20:05–21:10 (UTC+7).
 
@@ -119,7 +108,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: “Specify customer order management”, thread 01a1e99c-807d-7b43-8bb1-a11fa48aa554; specs/008-customer-order-management/{spec.md,plan.md,tasks.md,contracts/api.md,contracts/internal-services.md}.
 
 ### Record 2: Customer Order Management — Implementation and Validation
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 17 November 2026, 21:10–22:14; 18 November, 09:38–09:48 (UTC+7).
 
@@ -134,7 +122,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Same order-management chat; specs/008-customer-order-management/implementation-validation.md and tasks.md.
 
 ### Record 3: Checkout — Specification, Idempotency Design and Analysis Remediation
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 18 November 2026, 10:19–11:01 (UTC+7).
 
@@ -149,7 +136,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; specs/009-customer-checkout/{spec.md,plan.md,tasks.md,contracts/internal-services.md}.
 
 ### Record 4: Checkout — Implementation and Full Verification
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 18 November 2026, 11:02–12:06 and 14:46–15:16 (UTC+7).
 
@@ -164,7 +150,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; specs/009-customer-checkout/implementation-validation.md, final gate T058–T060; session log demo/target/checkout-full-verify.log.
 
 ### Record 5: Inventory — Specification, Scope Corrections, Plan and Tasks
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 19 November 2026, 22:16–23:54 (UTC+7).
 
@@ -179,7 +164,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; specs/010-inventory-management/{spec.md,plan.md,tasks.md,quickstart.md} and integration-review.md.
 
 ### Record 6: Inventory — Implementation and Cross-Domain Verification
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 20 November 2026, 00:00–00:32; resumed at 09:18, 11:23 and 14:36, with final response at 14:37 (UTC+7).
 
@@ -194,7 +178,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; specs/010-inventory-management/implementation-validation.md, final completion; session log demo/target/inventory-full-verified.log. Resumption timestamps are chat events, not proof of continuous active use between them.
 
 ### Record 7: Voucher — Specification, Planning, Tasks and Temporal-Validation Fix
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 20 November 2026, 14:41–15:39 (UTC+7).
 
@@ -209,7 +192,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; specs/011-voucher-support/{spec.md,plan.md,tasks.md,contracts/internal-services.md}; custom-policy prompt attachment in the source chat.
 
 ### Record 8: Verification Policy — Constitution Amendment and Voucher Synchronization
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 20 November 2026, 15:43–15:55 (UTC+7).
 
@@ -224,7 +206,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; .specify/memory/constitution.md and specs/011-voucher-support/{plan.md,tasks.md,quickstart.md}.
 
 ### Record 9: Voucher — Implementation, Full Run and Subsequent Focused Fixes
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 20 November 2026, 15:56–16:40 and 19:53–20:50 (UTC+7).
 
@@ -239,7 +220,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Order-management chat; specs/011-voucher-support/implementation-validation.md and tasks.md, including post-full command register and closing criterion/task register.
 
 ### Record 10: Product Reviews — Specification, Planning, Tasks and Approval Corrections
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 20 November 2026, 22:00–22:29; 21 November, 08:07–08:38 (UTC+7).
 
@@ -254,7 +234,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: “Specify product reviews and ratings”, thread 01a1f979-222b-7542-a84a-23dae4976f7b; specs/012-product-reviews/{spec.md,plan.md,tasks.md,contracts/product-reviews.md}.
 
 ### Record 11: Product Reviews — Implementation and Migration-Test Compatibility
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 21 November 2026, 08:38–09:51 (UTC+7).
 
@@ -269,7 +248,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Product-reviews chat; specs/012-product-reviews/verification.md, Final outcome, and verification-summary.json.
 
 ### Record 12: Product Reviews Follow-up — CI Checkout Regression Diagnosis
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 21 November 2026, 10:16–10:18 (UTC+7).
 
@@ -284,7 +262,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Product-reviews chat; CI run https\://github.com/Adiff-git/Backend-SWE/actions/runs/44858588990; subsequent fix commit 071eb52 recorded in that chat.
 
 ### Record 13: Connected API Documentation — Generated Contract Updates
-Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Access log**: 20 November 2026, 21:33–21:47; 21 November, 14:06–14:16 (UTC+7).
 
@@ -299,11 +276,10 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 **Evidence**: Both source chats; docs/openapi.json and docs/README.md. Standalone Git push/packaging requests are outside this focused Spec Kit usage log.
 
 # PA4 AI Usage Notes — Le Duc Thinh
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
+Performed by: Lê Đức Thịnh \| Edited by: Lê Đức Thịnh
 
 ## 1\. AI Usage Declaration
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Member: Lê Đức Thịnh  
 Did this member use AI tools during the PA4 work period? Yes.  
@@ -311,10 +287,8 @@ Scope: Sprint 4 AI work allocation, AI-SWE implementation planning, debugging su
 Tool/model/platform: OpenAI ChatGPT, web interface. Exact model/version for the historical sessions is not verified. Coding-agent execution details and model information should be added from the original agent sessions if applicable.
 
 ## 2\. Detailed AI Usage Logs
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ### Record 1: Sprint 4 Planning and AI Task Allocation
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 21 November 2026 (UTC+7).  
 Purpose: To organize remaining AI work and divide responsibilities between the two AI team members.  
@@ -324,7 +298,6 @@ Human Contribution/Review: I specified the team roles, requested the task alloca
 Evidence: ChatGPT conversation “Chia task Sprint 4”; PA4 overview and AI Team task allocation in the team document.
 
 ### Record 2: AI-SWE Repository Review and Implementation Planning
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24–25 November 2026 (UTC+7).  
 Purpose: To identify remaining AI tasks, prioritize implementation, and prepare focused prompts for a coding agent.  
@@ -334,7 +307,6 @@ Human Contribution/Review: I identified the relevant repositories and Jira scope
 Evidence: ChatGPT conversation “Kiểm tra task Jira”; AI-SWE repository (https\://github.com/Adiff-git/AI-SWE); Jira SWE-165, SWE-166 and SWE-167. These references identify the work scope, not proof of completed implementation.
 
 ### Record 3: Implementation Follow-up and Debugging
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24–27 November 2026 (UTC+7; related follow-up conversation).  
 Purpose: To decide how to handle an issue encountered while following the implementation prompt sequence.  
@@ -344,7 +316,6 @@ Human Contribution/Review: I supplied a screenshot of the encountered issue and 
 Evidence: ChatGPT conversation “Kiểm tra task Jira”, follow-up screenshot after Prompt 2\.
 
 ### Record 4: Frontend Chatbox Integration and Branch Preparation
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 27 November 2026 (UTC+7).  
 Purpose: To prepare the latest frontend code before integrating the chatbox with the AI-related API.  
@@ -354,7 +325,6 @@ Human Contribution/Review: I identified that the latest frontend implementation 
 Evidence: ChatGPT conversation “Kiểm tra task Jira”; Frontend-SWE repository (https\://github.com/Adiff-git/Frontend-SWE). Branch integration and runtime results remain subject to verification.
 
 ### Record 5: PA4 Documentation and Submission Evidence Review
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 27 November 2026 (UTC+7).  
 Purpose: To review the PA4 documentation assignments, identify missing evidence, and prepare my personal AI usage declaration.  
@@ -364,16 +334,14 @@ Human Contribution/Review: I raised the missing Git log issue from PA3, selected
 Evidence: ChatGPT PA4 documentation review and AI usage report conversation; PA4 tabs in the team document.
 
 ## 3\. Evidence and Review Notes
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 The records summarize AI assistance actually evidenced in the available project conversations. They do not establish that all proposed code changes were implemented, merged, or tested. Exact historical model versions, complete agent prompts/outputs, commit references, and execution results should be supplemented from original sessions where available. Final member confirmation and independent team review are pending.
 
 # PA4 AI Usage Notes — Nguyen Hoang Gia
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
+Performed by: Nguyễn Hoàng Gia 
 
 ## 1\. AI Usage Declaration
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Member: Nguyễn Hoàng Gia  
 Did this member use AI tools during the PA4 work period? Yes.  
@@ -382,10 +350,8 @@ Tool/model/platform: OpenAI ChatGPT (this conversation) for requirements reasoni
 Access-time convention: Dates below use Vietnam time (UTC+7) based on this conversation's recorded chronology. Exact per-session start/end times are not asserted. Prompt excerpts are taken from this conversation; long agent prompts and results are summarized, not presented as complete transcripts.
 
 ## 2\. Detailed AI Usage Logs
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ### Record 1: Admin Inventory — Scope Definition and Clarification
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24 November 2026 (UTC+7).  
 Purpose: To define the Admin Inventory feature around UC-037 without rebuilding V25 Inventory or changing Checkout and Order accounting.  
@@ -395,7 +361,6 @@ Human Contribution/Review: I supplied the project scope and agent outputs, evalu
 Evidence: This conversation; specs/014-admin-inventory-management/{spec.md,decisions.md,repository-context.md,checklists/requirements.md}.
 
 ### Record 2: Business-Rule Approval and Technical Planning
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24 November 2026 (UTC+7).  
 Purpose: To approve UC-037 policies and turn them into a concrete implementation design.  
@@ -405,7 +370,6 @@ Human Contribution/Review: I explicitly approved BR-I01–BR-I13, including allo
 Evidence: This conversation; specs/014-admin-inventory-management/{spec.md,decisions.md,plan.md,data-model.md,contracts/admin-api.md,contracts/transactions.md}.
 
 ### Record 3: Task Generation, Analyze Findings and Backlog Remediation
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24 November 2026 (UTC+7).  
 Purpose: To construct a verifiable task sequence and find design/acceptance gaps before implementation.  
@@ -415,7 +379,6 @@ Human Contribution/Review: I requested detailed review and correction before imp
 Evidence: This conversation; specs/014-admin-inventory-management/{tasks.md,tasks-traceability.md,tasks-validation.md,quickstart.md}.
 
 ### Record 4: Docker Permissions and PostgreSQL Testcontainers Verification
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24 November 2026 (UTC+7).  
 Purpose: To resolve a Codex execution-environment blocker before running database integration tests.  
@@ -425,7 +388,6 @@ Human Contribution/Review: I ran and supplied host terminal diagnostics, challen
 Evidence: This conversation; Codex Docker/Testcontainers output; existing InventoryMigrationIT Failsafe evidence.
 
 ### Record 5: Admin Inventory Implementation and Full Verification
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24 November 2026 (UTC+7).  
 Purpose: To execute and verify the approved Admin Inventory backend plan.  
@@ -435,7 +397,6 @@ Human Contribution/Review: I supplied the agent completion report and sought ass
 Evidence: This conversation; specs/014-admin-inventory-management/{tasks.md,tasks-traceability.md,quickstart.md}; demo/target/uc037-evidence/full-clean-verify.log (agent-reported path).
 
 ### Record 6: T031 Release Gate and Git Integration Decisions
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 24–25 November 2026 (UTC+7).  
 Purpose: To distinguish completed backend development from target-database rollout, and decide how to integrate the feature branches.  
@@ -445,7 +406,6 @@ Human Contribution/Review: I asked for the precise rollout boundary and whether 
 Evidence: This conversation; specs/014-admin-inventory-management/tasks.md (T030–T031); Feature 1/2 branch discussions.
 
 ### Record 7: Next Functional Group — Admin Order Management Audit Planning
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 25 November 2026 (UTC+7).  
 Purpose: To select a plausible next backend use case without duplicating existing Order, Checkout or Inventory behavior.  
@@ -455,7 +415,6 @@ Human Contribution/Review: I requested the next task and retained the decision t
 Evidence: This conversation; PA3 Use-Case Model in the shared team Google Doc; candidate Feature 3 audit prompt.
 
 ### Record 8: PA4 AI Usage Report Preparation
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Access log: 27 November 2026 (UTC+7).  
 Purpose: To document my own PA4 AI assistance in the format already used by Thành and Thịnh.  
@@ -465,16 +424,13 @@ Human Contribution/Review: I selected the reporting source and style. I remain r
 Evidence: This conversation; shared Google Doc, PA4 → AI Usage Report PA4.
 
 ## 3\. Evidence and Review Notes
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 The records above describe AI assistance evidenced in this conversation and technical outcomes reported back from Codex; they are not independent inspection of every repository change. Agent-reported full-test counts refer to one reported unrestricted run and are not summed with earlier focused tests. T031 remained pending; no confirmed demo/production rollout is recorded. Git commit, push, PR approval and merge status should be verified from actual Git history before submission.  
 Before submission: Gia should review the personal declaration, attach original Codex prompt/output or repository evidence as required by the course, check any exact session timestamps or model/version metadata, and obtain independent reviewer confirmation. This entry does not substitute for frontend end-to-end evidence or other members' AI logs.
 
-# PA4 AI Usage Notes — Nguyen Cong Kien
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
+# PA5 AI Usage Notes — Nguyen Cong Kien
 
 ## 1\. AI Usage Declaration
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 * **Did this member use AI tools during the PA4 work period?** Yes.  
 * **Tool/platform** — Claude; OpenCode; Builder.io  
@@ -482,10 +438,8 @@ Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited b
 * **Access log** — The records below are based on the PA4 Claude, OpenCode and Builder.io conversation. Exact session times were unavailable. The prompts are paraphrased in English.
 
 ## 2\. Detailed AI Usage Logs
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ### Record 1: Mock Mode for the Cart API 
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: Work around the empty user database by letting the cart run on mock data without a logged-in customer.   
 Prompt: “Could you create a new mock mode that takes value from mock instead? Maybe use VITE\_USE\_MOCKS=true in the .env file.” (with cartApi.js, useCart.js and the existing /src/mocks/cart.js attached)   
@@ -493,7 +447,6 @@ AI Output Summary: Proposed a VITE\_USE\_MOCKS flag with .env and .env.example e
 Human Contribution/Review: I identified the blocker (no users in the database), chose the VITE\_USE\_MOCKS approach, provided the existing code and mock file, and decide whether and how to apply the change in the codebase.
 
 ### Record 2: ProtectedRoute Mock Bypass 
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: Make the route guard skip authentication when mock mode is on.   
 Prompt: Pasted ProtectedRoute.jsx (which already declared USE\_MOCKS but did not use it).   
@@ -501,14 +454,12 @@ AI Output Summary:  Gave a fix: an early return of \<Outlet /\> when USE\_MOCKS 
 Human Contribution/Review: I provided the actual file so the answer matched my code, and I apply and test the change. 
 
 ### Record 3: Builder.io Component Generation from Figma 
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: Turn a Figma design into a React component without hand-coding the layout and styling. Prompt: Gave Builder.io the link to the Figma frame (Chạm Tech design, node 299-1383) with these instructions: "Add a NEW screen from this Figma frame." Do not modify, rename or delete any existing files, and do not change the home screen; only add new files. Add a new route at /cart (a new route file, registered in routes.ts next to the existing home route). Put the components in a new folder, components/category/, with one component per file, its own CSS file and specific class names like category-page\_\_title. Stack: React, plain JavaScript (.jsx only, no TypeScript), no new dependencies, no loaders, actions or database; responsive, desktop-first. Do not build a header or footer, since the app provides them elsewhere, and do not add navigation links between screens. Reuse existing components if the design matches them (for example ProductCard in components/storefront/): import them, don't duplicate them. Data: mock data in a separate file (mocks/category.js), prices as numbers (VND), no fetch calls. Colors and fonts come from the existing CSS variables, with no hardcoded values.   
 AI Output Summary: Builder.io generated the /category screen from the Figma frame as new files only: a route registered next to the home route, components in components/category/ with their own CSS files, and mock data in mocks/category.js. It followed the constraints in the prompt (JSX only, no new dependencies, no header or footer, existing CSS variables, reuse of existing components where they matched).   
 Human Contribution/Review: I chose the Figma frame and wrote the constraints so the output would not touch existing files or the home screen. After generation I adjusted the wiring (props, data and connections to the rest of the app) so it fits our project.
 
 ### Record 4: GitHub Spec Kit with opencode
-Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 Purpose: Use the Spec Kit workflow (specify, plan, implement) driven through opencode to build a frontend feature from written requirements.   
 Prompt: Ran the /speckit.\* prompts, including the product detail plan prompt and the cart specify prompt, with the project conventions and API spec as inputs.   

@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-08 \-- 045 \-- View Product Reviews & Ratings**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -53,7 +50,6 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 Prototype Screens	6
 
 # **FG-08 \-- 045 \-- View Product Reviews & Ratings**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -143,6 +139,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 
    Scope: Hza provides a review section within the product-detail frame. Review-specific paging, empty and service-error screens are not included in the supplied export; their behavior is specified for review.
 
+   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

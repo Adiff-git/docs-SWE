@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-03 \-- 016 \-- Compare Products**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -53,7 +50,6 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 Prototype Screens	7
 
 # **FG-03 \-- 016 \-- Compare Products**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -163,6 +159,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 
    Scope: Vision v1.4 requires comparison of two or three products from the same category. No dedicated comparison page, compare-selection control, comparison table, or comparison empty/error state is present in the supplied Hza.zip exports. The flow above is therefore a requirements-level specification derived from Vision and the shared Use-Case Model, not a claim that the current prototype or implementation contains this feature. The compare entry point, selected-field matrix, and selection persistence must be confirmed with Frontend/Backend.
 
+   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

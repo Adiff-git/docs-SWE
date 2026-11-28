@@ -1,19 +1,19 @@
 # B - Software Architecture: System Context Diagram (20 points)
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 **Project:** Chạm Tech — Single-vendor Electronics E-commerce Website
 **Architecture model:** C4 Model, Level 1 (System Context)
 **Scope:** PA1–PA4 requirements and the implementation evidence available on 27 November 2026.
+**Performed by:** Nguyễn Hoàng Gia (system context and overall stack); Lê Đức Thịnh (AI stack and integration input).
+**Reviewed by:** Trịnh Văn Thành .
+**Edited by:** Nguyễn Hoàng Gia 
 
 ## 1. System Overview and Scope
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 Chạm Tech is a single-vendor web application for selling electronic devices and accessories. Its users can discover products, inspect technical specifications, compare alternatives, use a shopping cart, and manage the customer purchasing journey. The administrative interface supports store operations. A separate AI service supports recommendation inference and a catalog-grounded shopping assistant. Chạm Tech is the single software system at C4 Level 1; the frontend, backend, AI service, database and development storage are internal implementation details, not separate external systems.
 
 The functional scope collected across PA1–PA4 includes account registration and sign-in, profiles and addresses, catalog browsing/search/filtering/comparison, wishlist, cart, checkout and orders, product reviews, product and inventory administration, promotions/vouchers, recommendations and a conversational assistant. Scope inclusion does NOT imply every feature is integrated and deployed end-to-end. Current implementation and integration limitations are stated in Section 5.
 
 ## 2. Technology Stack
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 | Layer / responsibility | Technology verified or configured | Role in Chạm Tech |
 | --- | --- | --- |
@@ -31,7 +31,6 @@ Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Vă
 The deployed architecture is not established by these files. The verified infrastructure is primarily local: a Docker Compose backend setup with PostgreSQL, LocalStack and Mailpit, alongside separately runnable frontend and AI applications. The technology list records what exists in source/configuration, not an assertion that a production environment is already operating.
 
 ## 3. C4 Model — Level 1 System Context Diagram
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 The diagram contains one system of interest (Chạm Tech), three human actors and three configuration-dependent external services. It follows C4 Level 1 semantics and C4 person/system/external-system color conventions using Mermaid flowchart syntax for a readable left-to-right layout. Internal containers and data stores intentionally do not appear at this level. Dashed arrows indicate optional integrations enabled only by runtime configuration.
 
@@ -72,7 +71,6 @@ flowchart LR
 ```
 
 ### 3.1 Human Actors
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 **Guest:** Uses public product listing, search, filters, details and comparison to evaluate products. Guest access must not be interpreted as permission to perform private cart, order or admin operations.
 
@@ -81,7 +79,6 @@ Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Vă
 **Administrator:** Operates the store through privileged interfaces: catalog and product management, inventory, order processing, account administration and applicable promotions/review moderation. Authorization is enforced by the backend, rather than by hiding frontend pages.
 
 ### 3.2 External Systems and Relationship Arrows
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 **Google Identity:** The application's Spring Security OAuth 2.0 client delegates optional Google login to Google's identity service. Chạm Tech still owns local roles, application sessions and authorization decisions. The edge denotes authentication/redirect communication, not an external database.
 
@@ -92,12 +89,10 @@ Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Vă
 Solid arrows represent browser-to-system use; dashed arrows represent configuration-dependent integrations. The concise arrow labels identify the interaction purpose or protocol, with details given above. In local development, the browser-to-application and internal service connections may use HTTP on loopback; HTTPS/TLS is the intended secure transport for external provider connections. No network topology or deployment host is implied by this C4 Level 1 model.
 
 ## 4. Internal Boundary Clarification (for consistency with C4 Level 2)
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 React/Vite Frontend, Java/Spring Boot Backend API, Python/FastAPI AI Service, PostgreSQL and LocalStack S3 belong INSIDE the Chạm Tech system boundary. The frontend communicates with backend REST endpoints. Backend controls authoritative data and authorization and can call the AI service's protected recommendation endpoints using an internal service key. The AI service performs request-local ranking and, for shopping assistance, retrieves catalog information through Backend HTTP APIs and calls a configured external LLM. Backend-to-PostgreSQL and Backend-to-S3 relationships should be shown in the Level 2 Container Diagram, not split into multiple independent Level 1 systems.
 
 ## 5. Verified Implementation Status and Explicit Exclusions
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 - **Backend:** The `main` tree contains modules for authentication, users, catalog, cart, checkout, orders, inventory, review, vouchers, wishlist, behavior and recommendations. This establishes implemented backend domains, not complete UI-to-backend validation.
 - **Frontend:** The `main` tree contains customer/admin routes, but several page flows remain placeholder interfaces (for example, the main-branch cart page). The `feature/search-and-browse` branch contains a fuller API client and browsing implementation. A feature branch is not assumed merged into `main`; do not claim all frontend flows are live.

@@ -1,8 +1,9 @@
 
 # D — Deployment Diagram
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
+_Performed by_: Trịnh Văn Thành, Nguyễn Hoàng Gia 
 
+_Reviewed by_: Nguyễn Công Kiên
 
 **Project:** Chạm Tech — Electronics E-Commerce Platform
 
@@ -18,7 +19,6 @@ The local development environment reflects implemented runtime configurations an
 The proposed production environment represents the intended deployment topology and does not claim that a live AWS deployment has already been established.
 
 ## Diagram Key
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The following notation applies to both deployment diagrams.
 
@@ -41,10 +41,8 @@ Port numbers in the local development diagram represent default configuration va
 All infrastructure and communication paths in the proposed production diagram represent planned configurations.
 
 ## 1. Local Development Deployment
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 ### 1.1. Deployment Diagram
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TB
@@ -170,7 +168,6 @@ flowchart TB
 ```
 
 ### 1.2. Deployment Nodes and Infrastructure
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 | Deployment node | Technology / runtime | Responsibilities | Communication |
 |---|---|---|---|
@@ -190,7 +187,6 @@ Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn C
 The AI service can alternatively run as a standalone Python/Uvicorn process outside Docker. The deployment diagram represents the separate AI Compose option rather than running both AI instances simultaneously.
 
 ### 1.3. Port Mappings and Network Exposure
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 | Service | Default host endpoint | Internal endpoint | Exposure |
 |---|---|---|---|
@@ -208,7 +204,6 @@ The host port and container port are distinct. Applications inside Docker should
 For example, `127.0.0.1:8001` inside the backend container refers to that container's own network namespace, not automatically to the AI service running elsewhere.
 
 ### 1.4. Docker Network Architecture
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The Backend-SWE development Compose configuration defines two network boundaries:
 
@@ -230,7 +225,6 @@ The `storage-private` bridge is a separate Docker network, but it is not configu
 The gateway validates signed requests, including request signatures, payload integrity and expiry. Development credentials and the emulator are not substitutes for production IAM and storage-security controls.
 
 ### 1.5. Frontend and Backend Integration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The Frontend-SWE application uses React, JavaScript and Vite.
 
@@ -251,7 +245,6 @@ Image-transfer workflows use backend-issued presigned URLs and communicate direc
 The frontend and backend repositories are developed independently. The availability of backend endpoints and frontend configuration does not establish that every frontend workflow is fully integrated.
 
 ### 1.6. Backend and AI Service Integration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 Backend-SWE and AI-SWE currently maintain separate development Compose configurations.
 
@@ -307,7 +300,6 @@ The intended customer request path is:
 The frontend is not intended to bypass the backend and communicate directly with the internal AI service.
 
 ### 1.7. LLM Provider Configuration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The AI service implements a provider-independent LLM interface through an OpenAI-compatible Chat Completions adapter.
 
@@ -333,7 +325,6 @@ The AI service can start without configured LLM credentials, but generated shopp
 HTTPS should be used for remote LLM providers.
 
 ### 1.8. Local Persistent Storage and Recovery
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The local environment uses two Docker named volumes.
 
@@ -362,7 +353,6 @@ The checkpoint mechanism provides local emulator recovery rather than a producti
 Deleting the named volumes removes their retained data. Database backups and production disaster-recovery procedures must be managed separately.
 
 ### 1.9. Container Startup and Readiness
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The Backend-SWE Compose configuration defines readiness checks and startup dependencies.
 
@@ -382,7 +372,6 @@ The AI service is managed independently and is not a startup dependency in the e
 The AI health endpoint verifies process availability. It does not establish successful live LLM inference, backend connectivity or complete recommendation integration.
 
 ### 1.10. Demo Data Bootstrap
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The backend repository also provides `compose.bootstrap.yaml` and a dedicated demo-bootstrap Dockerfile.
 
@@ -399,7 +388,6 @@ The bootstrap helper is intentionally omitted from the primary runtime diagram b
 Its presence in the repository does not imply that every dataset preparation, review or import operation has already been completed.
 
 ### 1.11. External Service Configuration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 | External system | Local implementation or configuration |
 |---|---|
@@ -410,10 +398,8 @@ Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn C
 Local development supports these service interfaces without requiring every external integration to be enabled simultaneously.
 
 ## 2. Proposed AWS Production Deployment
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 ### 2.1. Deployment Scope
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The proposed production environment uses a single AWS EC2 instance to host the application runtime infrastructure.
 
@@ -434,7 +420,6 @@ It is adapted from the existing ProjectCV deployment approach and the production
 The final AWS instance type, domain name, certificate, deployment manifest, credentials, network configuration and release procedure remain subject to implementation and verification.
 
 ### 2.2. Deployment Diagram
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TB
@@ -561,7 +546,6 @@ The React production build is a deployment artifact rather than an additional ap
 The application-network boundary represents services without publicly published application ports. It does not imply that outbound internet access is disabled, because the backend and AI service require access to configured external providers.
 
 ### 2.3. Production Infrastructure Nodes
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 | Deployment node | Technology / infrastructure | Responsibilities | Communication |
 |---|---|---|---|
@@ -581,7 +565,6 @@ Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn C
 | External LLM Provider | OpenAI-compatible API | Provides chat completion and tool-calling capabilities when configured. | HTTPS/JSON with provider credentials. |
 
 ### 2.4. Production Network and Access Control
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The EC2 instance provides a public web entry point through Nginx.
 
@@ -613,7 +596,6 @@ Additional service-authentication and authorization mechanisms for future intern
 If backend and AI services are later deployed on different hosts, their communication must use an appropriately secured network and transport configuration.
 
 ### 2.5. Frontend Hosting and Reverse Proxy
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The frontend production build is generated through:
 
@@ -643,7 +625,6 @@ The final Nginx routing rules, frontend API base URL, OAuth callback paths and b
 Nginx is supporting deployment infrastructure rather than a separate business application container.
 
 ### 2.6. Production Backend Configuration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The backend repository already provides a production Spring profile.
 
@@ -673,7 +654,6 @@ Secrets must not be committed to source control or embedded in application image
 The production profile demonstrates application-level support for the intended infrastructure, but does not establish that the corresponding AWS resources or production runtime have already been configured.
 
 ### 2.7. Persistent Storage and Image Management
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 PostgreSQL remains the authoritative store for relational business data.
 
@@ -707,10 +687,8 @@ S3 browser-access configuration, including applicable CORS rules, must be coordi
 The production storage design does not depend on the local checkpoint-restoration mechanism.
 
 ### 2.8. Production External Integrations
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 #### Google Identity
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The backend supports Google OAuth 2.0 and OpenID Connect through its existing identity integration.
 
@@ -721,7 +699,6 @@ The browser performs authorization navigation, while the backend handles the cor
 The integration remains disabled unless enabled and configured.
 
 #### Email Transport
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 Mailpit is a development-only supporting service and is not included in the proposed production deployment.
 
@@ -732,7 +709,6 @@ The production Spring profile requires SMTP authentication and STARTTLS.
 Verification-mail persistence and scheduled mail processing remain internal backend functionality rather than separate deployable services.
 
 #### LLM Provider
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The AI service communicates with the configured external LLM provider through an OpenAI-compatible Chat Completions API.
 
@@ -745,10 +721,8 @@ The specific provider, model, deployment approval and applicable data-sharing po
 The complete customer-facing shopping-agent request path remains under development and must not be represented as an already deployed production feature.
 
 ## 3. Docker and CI/CD Environment
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 ### 3.1. Existing Docker Configuration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The repositories contain separate application and supporting-infrastructure configurations.
 
@@ -770,7 +744,6 @@ The frontend currently provides Vite development and build configuration rather 
 A unified production Compose configuration is not established by these separate repository configurations.
 
 ### 3.2. Existing Continuous Integration
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 Backend-SWE currently defines an automated GitHub Actions test workflow.
 
@@ -842,7 +815,6 @@ The pinned AI revision makes the associated backend verification dependency repr
 The existing workflow provides automated testing and verification. It does not build and publish production application images or deploy the system to EC2.
 
 ### 3.3. Proposed Continuous Delivery Pipeline
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The intended release pipeline extends the existing ProjectCV deployment approach to support the complete Chạm Tech system.
 
@@ -969,7 +941,6 @@ flowchart TD
 The proposed release workflow coordinates compatible revisions of the frontend, backend and AI repositories.
 
 #### Stage 1 — Source Verification
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 Each selected release revision must pass its required verification steps.
 
@@ -984,7 +955,6 @@ A failed required check blocks the release.
 The release process must also verify compatibility between the selected application revisions.
 
 #### Stage 2 — Application Build
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 After successful verification:
 
@@ -997,7 +967,6 @@ Application images should be built from the exact source revisions that passed v
 Immutable revision tags or image digests should identify deployment artifacts rather than relying exclusively on a mutable `latest` tag.
 
 #### Stage 3 — Artifact Publication
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The backend and AI images are published to Docker Hub or another approved container registry through authenticated HTTPS connections.
 
@@ -1008,7 +977,6 @@ A release manifest identifies the compatible source revisions, frontend artifact
 The release manifest must not contain runtime credentials.
 
 #### Stage 4 — Remote Deployment
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The deployment workflow connects to the EC2 host through authorized SSH.
 
@@ -1028,7 +996,6 @@ The workflow should:
 Concurrent production deployments should be serialized to avoid conflicting updates.
 
 #### Stage 5 — Deployment Verification and Recovery
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 A production release is considered successful only after its required deployment checks pass.
 
@@ -1056,7 +1023,6 @@ Database migrations require separate compatibility and recovery considerations. 
 Production backup, rollback and recovery procedures must therefore be established and tested before enabling automatic deployment.
 
 ### 3.4. Deployment Security
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The proposed delivery pipeline should apply the following security practices:
 
@@ -1076,7 +1042,6 @@ The proposed delivery pipeline should apply the following security practices:
 These practices are requirements of the proposed production delivery design rather than claims about an already implemented Chạm Tech deployment workflow.
 
 ## 4. Deployment Status Summary
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 | Capability | Current status |
 |---|---|
@@ -1107,7 +1072,6 @@ Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn C
 | Production backup, rollback and recovery verification | Pending implementation and verification. |
 
 ## 5. Architectural Consistency
-Performed by: Trịnh Văn Thành, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Trịnh Văn Thành
 
 The deployment architecture preserves the logical boundaries defined in the C4 Level 2 Container Diagram.
 

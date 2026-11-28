@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-09 \-- 047 \-- Manage Store Settings & Homepage Content**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -53,7 +50,6 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 Prototype Screens	7
 
 # **FG-09 \-- 047 \-- Manage Store Settings & Homepage Content**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -151,6 +147,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 
    Scope: Vision feature 16 defines this use case. Hza contains the resulting storefront homepage but no store-settings/homepage-editor frame. The homepage is context only and does not evidence an administrative save/publish interface.
 
+   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

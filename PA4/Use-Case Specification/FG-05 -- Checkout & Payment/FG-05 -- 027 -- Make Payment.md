@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-05 \-- 027 \-- Make Payment**
-Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -53,7 +50,6 @@ Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edit
 Prototype Screens	6
 
 # **FG-05 \-- 027 \-- Make Payment**
-Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -147,6 +143,7 @@ Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edit
 
    Sources: Vision v1.4; PA3 and PA4 Use-Case Models; Hza.zip static exports; earlier Thành specifications dated 11 November 2026\. PA4 static code audit of Backend CheckoutController/CheckoutServiceImpl and Frontend CheckoutPage establishes order creation but not independent payment execution/settlement.
 
+   Performed by: Trịnh Văn Thành \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

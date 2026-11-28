@@ -1,12 +1,11 @@
 # Chạm Tech Use Case Model
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
+Performed by (planned): Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by (planned): Nguyễn Hoàng Gia | Edited by (planned): Nguyễn Công Kiên
 
 
 
 
 ## Actors and notation
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 | Actor | Role |
 | --- | --- |
@@ -23,7 +22,6 @@ The system boundary contains frontend, backend, and shopping-agent behavior. Act
 `[Optional]` denotes specification priority. `[Deferred]` denotes delivery status. Neither label establishes implementation. Frontend evidence is summarized under each diagram.
 
 ## FG-01 — Authentication
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -62,7 +60,6 @@ Verification is required to complete the documented email registration flow. The
 **Frontend evidence.** Registration, confirmation, password login, logout, password change, and Google sign-in have API-wired paths. Recovery pages are placeholders. Administrator login routing remains unverified.
 
 ## FG-02 — Profile Management
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -82,7 +79,6 @@ flowchart LR
 **Frontend evidence.** Profile and shipping address management are API-wired. The inspected account routes provide no deletion flow.
 
 ## FG-03 — Search and Browse
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -121,7 +117,6 @@ UC-019 covers public homepage recommendations. The PA3 specification lists Custo
 **Implementation evidence.** Listing, detail, and homepage recommendations make API requests. Keyword search and filtering are partial. Comparison, recently viewed history, and wishlist UI were absent from the inspected frontend branches. Backend-SWE exposes wishlist operations. [Wishlist controller](https://github.com/Adiff-git/Backend-SWE/blob/c96d98b/demo/src/main/java/com/example/demo/wishlist/controller/WishlistController.java)
 
 ## FG-04 — Shopping Cart
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -139,7 +134,6 @@ UC-024 retains its FG-04 identifier in the specifications and appears in the che
 **Implementation evidence.** The cart route is a placeholder and the storefront add-to-cart controls use preview behavior. Backend-SWE exposes cart retrieval, item updates, and selection. [Cart controller](https://github.com/Adiff-git/Backend-SWE/blob/c96d98b/demo/src/main/java/com/example/demo/cart/controller/CartController.java)
 
 ## FG-05 — Checkout & Payment
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -167,7 +161,6 @@ The Customer explicitly confirms checkout before UC-026 creates the order. For c
 **Frontend evidence.** Checkout is a placeholder. Order previews display payment labels. Voucher application, payment execution, and gateway integration remain unverified in the frontend.
 
 ## FG-06 — Product Management
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -199,7 +192,6 @@ flowchart LR
 **Frontend evidence.** The development workspace has product editing, stock adjustment, taxonomy, reporting, and a dedicated import route. These screens operate on seeded client state.
 
 ## FG-07 — Order Management
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -228,7 +220,6 @@ UC-043 starts from an eligible order, payment, or return case. Cancellation and 
 **Frontend evidence.** Customer order screens use development fixtures. Admin order processing uses local transitions. Customer return and refund submission remain unverified.
 
 ## FG-08 — Review & Rating
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -256,7 +247,6 @@ UC-046 starts from an eligible delivered purchase. UC-050 covers moderation afte
 **Frontend evidence.** The public product-detail branch displays reviews and rating summaries with some fallback data. Purchaser submission, editing, and deletion were absent from the inspected frontend routes.
 
 ## FG-09 — Store Administration
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR
@@ -280,7 +270,6 @@ flowchart LR
 **Frontend evidence.** Settings, accounts, promotions, moderation, and statistics are available in the development workspace. Production admin access and persistence remain unverified.
 
 ## FG-10 — AI Chatbot & Shopping Automation
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart LR

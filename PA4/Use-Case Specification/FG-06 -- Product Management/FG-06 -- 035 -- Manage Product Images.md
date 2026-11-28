@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-06 \-- 035 \-- Manage Product Images**
-Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -48,7 +45,6 @@ Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edite
 6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
 
 # **FG-06 \-- 035 \-- Manage Product Images** 
-Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name** 
 
@@ -165,6 +161,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edite
 
    
 
+   *Performed by: Lê Đức Thịnh \| Assigned reviewer: Kiên / Huyền*
 
    *![][image1]*
 

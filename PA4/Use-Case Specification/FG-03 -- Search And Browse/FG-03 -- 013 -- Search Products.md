@@ -1,15 +1,12 @@
 # **Electronics Store E-commerce Website**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # **FG-03 \-- 013 \-- Search Products**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 # 
 
 # **Version 1.2**
 
 # **Revision History**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -53,7 +50,6 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 Prototype Screens	7
 
 # **FG-03 \-- 013 \-- Search Products**
-Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
 
 1. # **Use-Case Name**
 
@@ -165,6 +161,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edit
 
    Scope: This specification covers keyword-based catalog search. The Hza search-results export shows a pre-existing RAM filter chip; filter selection and sorting behavior belong to UC-014. The Hza PDF exports are static screens and do not demonstrate a wired search-submission interaction. Searchable fields, tokenization, matching rules, and ranking order must be confirmed with Backend.
 
+   Performed by: Nguyễn Hoàng Gia \| Reviewed by: Not independently verified \| Review status: DONE (as requested by project owner) \| Status: DONE (PA4 document editing; not feature implementation)
 
    ## **Prototype Screens**
 

@@ -1,10 +1,8 @@
 # Chạm Tech — C4 Level 3 Frontend Component Diagrams
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 These views expand the React/Vite frontend container. The catalog view reflects the search-and-browse branch. The account and admin views reflect the admin branch.
 
 ## 1. Storefront catalog and product details
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart TB
@@ -44,7 +42,6 @@ flowchart TB
 The listing and detail hooks manage loading and errors and retrieve data through the shared HTTP client. Catalog requests send pagination, price bounds, and supported price sorts. Filter options use mock data, and product details can use fixtures when mock mode is enabled.
 
 ## 2. Email login and shipping addresses
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart TB
@@ -89,7 +86,6 @@ flowchart TB
 The auth provider manages sign-in and session state for the route guards. The shared client attaches the access token to protected requests and can refresh the session after a 401. The address hook uses TanStack Query to load the address book and refreshes it after changes.
 
 ## 3. Admin product management preview
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart TB

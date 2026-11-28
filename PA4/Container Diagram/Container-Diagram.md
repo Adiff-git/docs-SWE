@@ -1,11 +1,9 @@
 
 # C4 Level 2 — Container Diagram
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 **Project:** Chạm Tech  
 
 ## Container diagram — Chạm Tech (C4 Level 2)
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart LR
@@ -56,7 +54,6 @@ flowchart LR
 ```
 
 ### Diagram key
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Notation | Meaning |
 |---|---|
@@ -71,7 +68,6 @@ Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguy�
 No proposed chat-request relationship is represented as an implemented connection. Pending work is described separately below.
 
 ## Container responsibilities and technologies
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Container | Technology | Responsibilities and services | Communication |
 |---|---|---|---|
@@ -82,7 +78,6 @@ Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguy�
 | Image Object Storage | S3-compatible storage: LocalStack S3 4.14.0 and Python signed gateway in the local Compose environment; AWS S3 in the production configuration | Stores image binaries separately from the relational database, including supported product, avatar and review images. The backend inspects, reads, copies and deletes objects and generates time-limited presigned GET/PUT URLs. | Backend uses the AWS SDK for Java v2 with signed S3 requests. The storage contract supports direct browser upload/download using issued URLs. Local Compose routes S3 operations through the development-only signed gateway over HTTP; production uses AWS S3 over HTTPS. |
 
 ## People and external systems
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 | Element | Responsibility and relationship |
 |---|---|
@@ -94,15 +89,12 @@ Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguy�
 | LLM Provider | Provides chat completion and tool-calling capabilities to the AI service through an OpenAI-compatible JSON API. The HTTPX adapter posts to `{LLM_BASE_URL}/chat/completions` using the configured API key and model. Provider identity is not hardcoded: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` and `LLM_TIMEOUT` control the integration. The adapter is implemented, but a particular live provider or model is not established by the reviewed source. HTTPS should be used for remote providers. |
 
 ## Communication and architecture notes
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ### Web application and backend
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The web application is designed to use the backend's REST JSON APIs, with the backend enforcing authorization and owning all business state. The Frontend-SWE README identifies the SPA architecture and the configurable `VITE_API_URL` backend base URL. Frontend main contains layouts, routes and UI foundations; feature implementation and integration are ongoing. The logical API relationship therefore does not certify that every page, protected request or image-transfer workflow is already connected to a live backend.
 
 ### Recommendation inference
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The backend exposes `GET /api/recommendations`, `GET /api/me/recommendations` and `GET /api/products/{productId}/similar`. General recommendations are computed in the backend.
 
@@ -113,7 +105,6 @@ The backend sends bounded candidate/context data, validates returned product ide
 The backend/AI request contract and client are implemented; live service configuration and frontend consumption are separate verification concerns.
 
 ### Shopping-agent integration status
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 AI-SWE implements `POST /api/v1/chat`, which invokes the application-owned shopping agent. The agent may call the existing public backend catalog endpoints (`GET /api/products`, `GET /api/products/{id}`) through read-only tools and request chat completions from the configured LLM provider.
 
@@ -126,7 +117,6 @@ At the reviewed main-branch baseline, the frontend chat widget remains a preview
 The existing Backend → AI arrow in the container diagram describes implemented recommendation inference only, not completed chatbot forwarding. The diagram intentionally omits a separate planned chat-forwarding arrow.
 
 ### Image storage across environments
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The diagram represents one logical image store. LocalStack S3 and AWS S3 are alternative implementations selected by environment; they are not two simultaneously required data stores.
 
@@ -138,7 +128,6 @@ The diagram represents one logical image store. LocalStack S3 and AWS S3 are alt
 The local gateway and environment-specific network topology belong in the deployment view. The logical storage boundary is kept stable across environments.
 
 ### Architectural boundaries
-Performed by: Trịnh Văn Thành, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The backend remains a modular monolith, and the AI service is a separate application. The reviewed configuration does not introduce Redis, a message broker, or independent payment, inventory, voucher or order services.
 
