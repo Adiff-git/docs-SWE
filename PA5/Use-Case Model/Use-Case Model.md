@@ -1,27 +1,25 @@
 # Chạm Tech Use Case Model
-
-Performed by (planned): Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by (planned): Nguyễn Hoàng Gia | Edited by (planned): Nguyễn Công Kiên
-
-
-
+Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền, Nguyễn Công Kiên
 
 ## Actors and notation
+Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 | Actor | Role |
 | --- | --- |
 | Guest | Browses public content and starts registration or sign-in. A returning user who is signed out uses the Guest entry point. |
-| Customer | Uses public catalog functions and authenticated features for their own account, cart, orders, reviews, and chat. |
-| Administrator | Manages the store through role-protected functions. Administrator access is an intended requirement. The reviewed preview uses seeded data. |
+| Customer | Uses public catalog functions and authenticated features (`ROLE_USER`) for their own account, cart, orders, reviews, and chat. |
+| Administrator | Manages the store through `ROLE_ADMIN`-protected functions after authenticating via the shared login flow (`/login`). |
 | Catalog Visitor | Abstract actor that shares public catalog behavior between Guest and Customer. |
-| Email Service | Delivers verification and recovery messages. |
-| Google Identity Provider | Supports Google sign-in. |
-| Payment Provider | VNPay handles online payment and returns the customer to the storefront. |
+| Email Service | Delivers verification and recovery messages (Mailpit SMTP in local environment). |
+| Google Identity Provider | Supports Google OAuth 2.0 / OIDC sign-in and account linking. |
+| Payment Provider | Supports online payments (VNPay Sandbox) and confirms payment callbacks. |
 
 The system boundary contains frontend, backend, and shopping-agent behavior. Actor associations use solid lines. Generalization points from the specialized actor to the shared actor. `«include»` points to behavior required for a successful base flow. `«extend»` points from conditional behavior to its base use case. A node marked `reference` repeats a use case from another group to show a relationship.
 
 `[Optional]` denotes specification priority. `[Deferred]` denotes delivery status. Neither label establishes implementation. Frontend evidence is summarized under each diagram.
 
 ## FG-01 — Authentication
+Performed by: Phan Thị Thanh Huyền, Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -60,6 +58,7 @@ Verification is required to complete the documented email registration flow. The
 **Frontend evidence.** Registration, confirmation, password login, logout, password change, and Google sign-in have API-wired paths. Recovery pages are placeholders. Administrator login routing remains unverified.
 
 ## FG-02 — Profile Management
+Performed by: Phan Thị Thanh Huyền, Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -69,18 +68,17 @@ flowchart LR
         uc009(["UC-009 Manage Profile"])
         uc010(["UC-010 Manage Shipping Addresses"])
         uc011(["UC-011 Delete Account [Optional]"])
-        points(["View Points Balance & Transaction History"])
     end
 
     customer --- uc009
     customer --- uc010
     customer --- uc011
-    customer --- points
 ```
 
-**Frontend evidence.** Customers can update their profile, manage shipping addresses and view their points balance and transaction history in the account area. Account deletion remains unimplemented.
+**Implementation evidence (Frontend & Backend).** `UC-009` (profile update and presigned S3 avatar upload via `UserController`, `ImageUploadController`, `ProfileInfoPage`) and `UC-010` (shipping address CRUD and default assignment via `AddressController`, `AddressesPage`) are fully API-wired. `UC-011` is implemented as soft-delete account deactivation (`POST /api/auth/account/deactivate` in `AuthController` and the deactivation dialog in `AccountSecurity.jsx`): it requires the current local password (Google-only accounts must first set an initial password), revokes all sessions, sets `AccountStatus.INACTIVE` (recoverable by password sign-in before scheduled purge), and explicitly rejects `ROLE_ADMIN` with `403 ADMIN_CANNOT_DEACTIVATE`.
 
 ## FG-03 — Search and Browse
+Performed by: Nguyễn Công Kiên, Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -119,6 +117,7 @@ Guests see public homepage recommendations (UC-019). Signed-in customers receive
 **Frontend evidence.** Visitors can browse, search, filter, sort and compare products. Filtering by technical specifications requires a selected category. Product cards and details show discounts through original and reduced prices (UC-017). Signed-in customers can revisit products through their viewing history.
 
 ## FG-04 — Shopping Cart
+Performed by: Nguyễn Công Kiên, Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -126,7 +125,7 @@ flowchart LR
 
     subgraph system["Chạm Tech — Shopping Cart"]
         uc023(["UC-023 Manage Shopping Cart"])
-        vouchers(["Manage Cart Voucher"])
+        vouchers(["UC-060 Manage Cart Voucher"])
         uc024(["UC-024 Apply Discount Code [Optional]"])
     end
 
@@ -140,6 +139,7 @@ Customers can select a voucher from their wallet, enter a discount code (UC-024)
 **Frontend evidence.** Customers can add and remove items, change variants and quantities, and select individual items or all items for checkout. The cart API saves these changes and the voucher selection.
 
 ## FG-05 — Checkout & Payment
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -147,8 +147,8 @@ flowchart LR
     paymentProvider["Payment Provider (VNPay)"]
 
     subgraph system["Chạm Tech — Checkout & Payment"]
-        vouchers(["Manage Cart Voucher (reference)"])
-        redeem(["Redeem Points"])
+        vouchers(["UC-060 Manage Cart Voucher (reference)"])
+        redeem(["UC-061 Redeem Points"])
         uc025(["UC-025 Checkout"])
         uc026(["UC-026 Place Order"])
         uc027(["UC-027 Make Payment"])
@@ -169,6 +169,7 @@ Customers select a shipping address and payment method, review the total and con
 **Frontend evidence.** Checkout submits the order to the API. For VNPay, the storefront redirects the customer to the provider, sends the return parameters to the backend for verification and retrieves the payment status. Customers can also check payment status on the order confirmation and detail screens.
 
 ## FG-06 — Product Management
+Performed by: Lê Đức Thịnh, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -183,7 +184,7 @@ flowchart LR
         uc035(["UC-035 Manage Product Images"])
         uc036(["UC-036 Manage Product Specifications"])
         uc037(["UC-037 Manage Product Stock"])
-        uc038(["UC-038 Import Product Data [Optional]"])
+        uc038(["UC-038 Import Product Data [Optional] [Deferred]"])
     end
 
     admin --- uc030
@@ -194,12 +195,13 @@ flowchart LR
     admin --- uc038
     uc034 -.->|"«extend» when editing variants or prices"| uc031
     uc035 -.->|"«extend» when editing images"| uc031
-    uc036 -.->|"«extend» when editing specifications"| uc031
+    uc036 -.->|"«extend» when editing specifications"| uc034
 ```
 
-**Frontend evidence.** The development workspace has product editing, stock adjustment, taxonomy, reporting, and a dedicated import route. These screens operate on seeded client state.
+**Implementation evidence (Frontend & Backend).** `UC-030` through `UC-037` are all live API-wired and `ROLE_ADMIN`-protected in `CatalogSecurityConfiguration`: `UC-030` (`AdminSalesController` `/api/admin/sales/overview`, `LiveProductOverviewScreen`), `UC-031` (`AdminProductController`, `LiveProductsScreen`, `LiveProductEditor`), `UC-032` (`AdminCategoryController`, `LiveTaxonomyScreen`), `UC-033` (`AdminBrandController`, `LiveTaxonomyScreen`), `UC-034` & `UC-036` (`AdminVariantController`, `LiveVariantPanel` — typed `schema_version: 1` technical specifications are edited per variant inside the product editor), `UC-035` (`AdminGalleryController`, `ProductImageController`, `LiveGalleryPanel`), and `UC-037` (`AdminInventoryReadController`, `AdminInventoryMutationController`, `LiveInventoryScreen`, `LiveStockDialog`). `UC-038 Import Product Data` remains unimplemented on the live Backend (`/admin/products/import` renders `LivePendingScreen`, with `ImportScreen.jsx` available only in DEV mock mode).
 
 ## FG-07 — Order Management
+Performed by: Trịnh Văn Thành, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -210,8 +212,8 @@ flowchart LR
         uc039(["UC-039 View Order History & Details"])
         uc040(["UC-040 Track Order Status"])
         uc041(["UC-041 Cancel Order (abstract)"])
-        cod(["Cancel COD Order Immediately"])
-        online(["Request VNPay Order Cancellation"])
+        cod(["UC-062 Cancel COD Order Immediately"])
+        online(["UC-063 Request VNPay Order Cancellation"])
         uc044(["UC-044 Process Customer Orders"])
     end
 
@@ -231,6 +233,7 @@ UC-041 represents two cancellation flows available from order details.
 **Frontend evidence.** Customers can filter their order history by status and open an order to see its current status and cancellation details. For completed orders, the storefront lists store locations for in-person return and refund assistance.
 
 ## FG-08 — Review & Rating
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -241,7 +244,7 @@ flowchart LR
     subgraph system["Chạm Tech — Review & Rating"]
         uc045(["UC-045 View Product Reviews & Ratings [Optional]"])
         uc046(["UC-046 Manage Product Reviews & Ratings [Optional]"])
-        myReviews(["View My Reviews & Comments"])
+        myReviews(["UC-064 View My Reviews & Comments"])
         productDetails(["UC-015 View Product Details (reference)"])
         orderDetails(["UC-039 View Order History & Details (reference)"])
     end
@@ -261,6 +264,7 @@ Customers can submit a rating, comment and photos for an eligible item in a comp
 **Frontend evidence.** Product pages load public reviews and rating summaries. Order details support review submission, and My Reviews provides links to the associated products and orders. Only development builds preview review submission for pending orders.
 
 ## FG-09 — Store Administration
+Performed by: Nguyễn Hoàng Gia, Phan Thị Thanh Huyền | Reviewed by: Trịnh Văn Thành | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
@@ -270,7 +274,7 @@ flowchart LR
         uc047(["UC-047 Manage Store Settings & Homepage Content"])
         uc048(["UC-048 Manage Customer Accounts"])
         uc049(["UC-049 Manage Promotions & Vouchers [Optional]"])
-        uc050(["UC-050 Moderate Product Reviews [Optional]"])
+        uc050(["UC-050 Moderate Product Reviews [Optional] [Deferred]"])
         uc051(["UC-051 View Sales Statistics [Optional]"])
     end
 
@@ -281,9 +285,10 @@ flowchart LR
     admin --- uc051
 ```
 
-**Frontend evidence.** Settings, accounts, promotions, moderation, and statistics are available in the development workspace. Production admin access and persistence remain unverified.
+**Implementation evidence (Frontend & Backend).** `UC-047` (`AdminStoreSettingsController` `/api/admin/store-settings`, `LiveSettingsScreen`), `UC-048` (`AdminCustomerController` `/api/admin/customers/**` suspend/reactivate + `AdminPointsController` `/api/admin/users/{userId}/points/**` loyalty-points cash-out, `LiveCustomersScreen`), `UC-049` (`AdminVoucherController` `/api/admin/vouchers/**`, `LiveVouchersScreen`), and `UC-051` (`AdminSalesController` `/api/admin/sales/statistics` & CSV `/export` + `BehaviorController` `/api/admin/behavior/overview`, `LiveStatisticsScreen`) are all live API-wired and `ROLE_ADMIN`-protected. `UC-050 Moderate Product Reviews` was dropped from the Admin workspace (`Frontend-SWE` commits `242488e`, `2206b75`) and has no Backend admin moderation endpoint (`ReviewController` exposes only customer `/api/me/reviews` operations).
 
 ## FG-10 — AI Chatbot & Shopping Automation
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ```mermaid
 flowchart LR
