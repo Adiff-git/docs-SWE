@@ -1,12 +1,12 @@
 # **Weekly Scrum Meeting Minutes — Sprint 1**
 
-**Performed by:** Phan Thi Thanh Huyen, Lê Đức Thịnh
-
-**Reviewed by:** Nguyễn Hoàng Gia
+Performed by: Phan Thị Thanh Huyền, Trịnh Văn Thành, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 ---
 
 ## **Meeting 1: Sprint 1 Planning & Task Breakdown**
+
+Performed by: Phan Thị Thanh Huyền, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Date & Time:** October 07, 2026 \| 08:30 PM – 10:30 PM  
 **Location:** Online (Discord Server: [https\://discord.gg/ubBsx5Z5z](https://discord.gg/ubBsx5Z5z))
@@ -83,11 +83,6 @@ Thịnh (Lead) & Gia: Research AI models/APIs, evaluate outputs, handle fallback
 
 All tasks were logged on Jira with explicit deadlines, creation dates, and assigned responsibilities:
 
-
-###  
-
-### 
-
 | Jira ID | Task | Assignee |
 | :---- | :---- | :---- |
 | SWE-5 | Set up Jira and PA1 Sprint | Gia, Kiên |
@@ -104,8 +99,6 @@ All tasks were logged on Jira with explicit deadlines, creation dates, and assig
 | SWE-17 | Document Scrum meeting 1 | Huyền |
 | SWE-22 | Verify development tools and AI coding account | Huyền |
 
-### 
-
 * Sub-teams and leads are officially operational under the agreed Team Contract rules.  
 * The project scope for an Electronics E-Commerce Web Application with an AI Advisor was approved unanimously.  
 * All PA1 deliverables were defined and distributed into Jira with clear ownership.  
@@ -114,6 +107,8 @@ All tasks were logged on Jira with explicit deadlines, creation dates, and assig
 ---
 
 ## **Meeting 2: PA1 Progress Review, Feedback Analysis & Scope Refinement**
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
 **Date & Time:** October 10, 2026 \| 09:00 PM – 10:00 PM  
 **Location:** Online (Discord Server: [https\://discord.gg/ubBsx5Z5z](https://discord.gg/ubBsx5Z5z))

@@ -10,10 +10,10 @@ Chọn tên tài liệu hoặc định dạng để mở file. Các liên kết 
 
 | Nội dung | Trạng thái | Mở tài liệu |
 | --- | --- | --- |
-| Test Plan | Đã có bản `.md` | [Markdown](Test%20Plan/Test-Plan.md) |
-| Test Cases | Đang thực hiện | *(Sẽ cập nhật)* |
-| Test Execution Results | Đang thực hiện | *(Sẽ cập nhật)* |
-| Bug Report & Test Summary | Đang thực hiện | *(Sẽ cập nhật)* |
+| Test Plan | Đã có bản `.md` + `.pdf` | [PDF](Test%20Plan/Test-Plan.pdf) · [Markdown](Test%20Plan/Test-Plan.md) |
+| Test Cases (`UC-G1`: Auth & Account) | Đã hoàn thành | [PDF](Test%20Cases/FG-01-Auth-Account-Test-Report.pdf) · [Markdown](Test%20Cases/FG-01-Auth-Account-Test-Report.md) |
+| Test Execution Results (`UC-G1`) | Đã hoàn thành | [FG-01 Execution](Test%20Cases/FG-01-Auth-Account-Test-Report.md#2-test-cases-and-test-execution-results-fg-01--account-security) |
+| Bug Report & Test Summary (`UC-G1`) | Đã hoàn thành | [FG-01 Bug Report](Test%20Cases/FG-01-Auth-Account-Test-Report.md#3-bug-report-fg-01--authentication--account) |
 | Reflective Report | Đang thực hiện | *(Sẽ cập nhật)* |
 | AI Usage Report | Đang thực hiện | *(Sẽ cập nhật)* |
 | Weekly Report (Sprint 5) | Đang thực hiện | *(Sẽ cập nhật)* |
@@ -25,4 +25,5 @@ Chọn tên tài liệu hoặc định dạng để mở file. Các liên kết 
 
 ## Cấu trúc thư mục PA5
 
-- [`Test Plan/Test-Plan.md`](Test%20Plan/Test-Plan.md) — Kế hoạch kiểm thử (Test objectives & scope, features to be tested, test environment & tools, schedule & responsibilities, entry & exit criteria).
+- [`Test Plan/Test-Plan.md`](Test%20Plan/Test-Plan.md) ([PDF](Test%20Plan/Test-Plan.pdf)) — Kế hoạch kiểm thử (Test objectives & scope, features to be tested, test environment & tools, schedule & responsibilities, entry & exit criteria).
+- [`Test Cases/FG-01-Auth-Account-Test-Report.md`](Test%20Cases/FG-01-Auth-Account-Test-Report.md) ([PDF](Test%20Cases/FG-01-Auth-Account-Test-Report.pdf)) — Bộ 12 Test Cases, Test Execution Results, Bug Report và Test Summary cho UC Nhóm 1: Auth & Account (`FG-01` & `UC-011`).
