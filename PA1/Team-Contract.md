@@ -1,6 +1,10 @@
 # A - Team Contract
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành, Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
+
 ## 1. Team Roles and Responsibilities
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Phan Thị Thanh Huyền
 
 All members are expected to contribute as full-stack engineers throughout the project. The roles below indicate each member's primary responsibility and leadership area rather than restricting them to a specific technical domain.
 
@@ -79,6 +83,8 @@ Documentation is a shared responsibility.
 
 ## 2. Communication Plan
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edited by: Phan Thị Thanh Huyền
+
 ### Communication Channels
 
 The team uses the following communication tools:
@@ -119,6 +125,8 @@ Meeting times are determined according to the team's weekly availability.
 
 ## 3. Work Schedule and Deadlines
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Phan Thị Thanh Huyền
+
 Each Sprint lasts approximately 2–3 weeks.
 
 At the beginning of each Sprint:
@@ -140,6 +148,8 @@ If necessary, the Project Manager and relevant technical lead may adjust task sc
 Unexpected delays should be discussed during team communication or Scrum meetings rather than being reported only after the deadline has passed.
 
 ## 4. Code and Documentation Standards
+
+Performed by: Phan Thị Thanh Huyền, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 ### Coding Standards
 
@@ -203,18 +213,13 @@ Commit messages should briefly describe the actual change and should avoid uncle
 
 The normal development workflow is:
 
-```text
-Developer
-    ↓
-Self-test
-    ↓
-Pull Request
-    ↓
-Peer Review
-    ↓
-Cross-test
-    ↓
-Merge
+```mermaid
+flowchart LR
+    A["Developer"] --> B["Self-test"]
+    B --> C["Pull Request"]
+    C --> D["Peer Review"]
+    D --> E["Cross-test"]
+    E --> F["Merge"]
 ```
 
 Rules:
@@ -253,6 +258,8 @@ Project documentation should be version-controlled in Git together with the sour
 Sensitive information such as `.env` files, API keys, passwords, credentials, and access tokens must never be committed to the repository.
 
 ## 5. Accountability and Performance
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Phan Thị Thanh Huyền
 
 ### Contribution Evaluation
 
@@ -315,6 +322,8 @@ Performance concerns should be supported by objective project evidence such as J
 
 ## 6. Decision-Making Process
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
+
 The team should attempt to reach decisions through discussion and consensus whenever possible.
 
 For decisions that affect the whole project:
@@ -335,6 +344,8 @@ No member should make a major project-wide decision independently when that deci
 
 ## 7. Conflict Resolution
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Phan Thị Thanh Huyền
+
 Team members should attempt to resolve disagreements professionally and focus on the project requirements rather than personal preferences.
 
 The conflict resolution process is:
@@ -349,6 +360,8 @@ Personal attacks, disrespectful communication, or intentional obstruction of ano
 Technical disagreements should preferably be resolved using evidence such as prototypes, tests, documentation, or project requirements rather than personal preference.
 
 ## 8. Review and Update Process
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 This Team Contract should be reviewed at least once per Sprint, approximately every 2–3 weeks.
 

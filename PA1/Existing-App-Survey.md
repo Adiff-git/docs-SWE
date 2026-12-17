@@ -1,13 +1,14 @@
 # **C \- Existing Apps Survey**
 
-**Performed by:** Nguyễn Công Kiên, Trịnh Văn Thành
-
-**Reviewed by:** Nguyễn Hoàng Gia
+Performed by: Nguyễn Công Kiên, Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành, Phan Thị Thanh Huyền
 
 ## Thế Giới Di Động *([thegioididong.com](http://thegioididong.com))*
 
-| ![][image1] ![][image2] | Homepage (flash sale): The homepage promotes time-limited deals in a tabbed section that can be filtered by category. A countdown shows the time left in the current session, and the next session's start time is displayed beside it. Product cards show the sale price, original price, discount percentage, rating, units sold, and a progress bar of remaining discounted slots, with a "Mua ngay" button for quick purchase. The countdown, limited slots, and sold counts create urgency and social proof.  |
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
+
+| Screenshot | Feature & Observation |
 | :---- | :---- |
+| ![][image1] ![][image2] | Homepage (flash sale): The homepage promotes time-limited deals in a tabbed section that can be filtered by category. A countdown shows the time left in the current session, and the next session's start time is displayed beside it. Product cards show the sale price, original price, discount percentage, rating, units sold, and a progress bar of remaining discounted slots, with a "Mua ngay" button for quick purchase. The countdown, limited slots, and sold counts create urgency and social proof. |
 | ![][image3] | **Homepage (suggestion)**  Below the promotions, the homepage shows a "Suggestions for you" grid of products across categories, and above it a row of brand-themed collections with promotional taglines. Each card shows the product name, key specs as tags (such as screen, RAM, and storage), price and discount, installment badge, rating, and units sold. Putting specs directly on the card helps shoppers compare options without opening each page.  |
 | ![][image4] | **Search suggestions and support footer:**  A "Mọi người cũng tìm kiếm" (People also search) section lists popular queries that the user can click to search instantly. The footer provides hotlines for purchasing, complaints, and warranty, and a store locator showing the number of stores. This helps users find products quickly and know where to get help.  |
 | ![][image5] ![][image6] | **Search bar dropdown:**  Clicking the search bar opens a panel with the user's recent searches (which can be cleared), a voucher the user can claim, and shortcuts to current campaigns and featured products. This helps returning users repeat searches quickly and lets the store promote offers at the moment the user is about to look for something.  **Search result**: Sort options, 0% installment badge, free gift value, and quick links to sub-categories  |
@@ -25,8 +26,11 @@
 
 ## CellphoneS ([cellphones.com.vn](https://cellphones.com.vn/))
 
-| ![][image22] | Homepage: The homepage serves as the main shopping entry point. It provides a left-side product-category menu, a global search bar, account and cart controls, and large promotional banners for featured devices and campaigns. Additional campaign blocks such as financing and flash-sale promotions help users discover products through categories, featured offers, and current deals. |
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
+
+| Screenshot | Feature & Observation |
 | :---- | :---- |
+| ![][image22] | Homepage: The homepage serves as the main shopping entry point. It provides a left-side product-category menu, a global search bar, account and cart controls, and large promotional banners for featured devices and campaigns. Additional campaign blocks such as financing and flash-sale promotions help users discover products through categories, featured offers, and current deals. |
 | ![][image23] | Product category and filtering: The phone category page organizes the catalogue with brand filters such as Apple, Samsung, OPPO, Xiaomi, TECNO, HONOR, Sony, Nokia, and others. It also provides shortcuts based on usage needs, helping users narrow the catalogue before browsing the product cards shown below. |
 | ![][image24] | Product detail page: The product detail screen presents the iPhone 17 Pro Max 256GB with its image gallery, star rating and review count, selling price, and installment estimate. Users can choose among storage versions and colour options, view promotional offers, and access actions such as favorite, Q\&A, and product comparison before deciding which configuration to purchase. |
 | ![][image25] | Product comparison: The comparison screen places the iPhone 17 Pro 256GB and iPhone 17 Pro Max 256GB side by side. For each product, users can see the current and original price, installment estimate, short promotional information, and a purchase button. A specification table below allows technical differences between the two models to be reviewed directly. |
@@ -40,11 +44,13 @@
 
 ## Summary
 
-1. ### Common features
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
+
+### 1. Common features
 
 Both Thế Giới Di Động and CellphoneS follow the same overall structure. Customers find products through a global search bar, category navigation, and brand filters or sort options, then open a product page with an image gallery, price and discount, rating, promotions, and specifications. Both let customers compare products from the same category in a side-by-side specification table. Both show customer reviews with an average score, a star distribution chart, and verified-purchase marking. The purchase flow is also shared: a cart with quantity controls and voucher entry, a checkout offering home delivery or store pickup with several payment methods (bank transfer/QR, card, e-wallet), and an account area with an address book and an order history filtered by status tabs. Both also rely on promotional banners, loyalty programs, and installment payment.
 
-2. ### What our app will do differently
+### 2. What our app will do differently
 
 Both sites are built for a large catalogue and a broad audience, so their pages carry many banners, promotions, and options. Our app targets customers who are not technically savvy and want to buy without much research:
 
@@ -56,7 +62,7 @@ Especially, our applications will integrate the use of AI system in order to enh
 * An AI-powered chatbot that helps customers search for products using natural language, provides personalized recommendations and comparisons based on their needs, budgets, and preferences, and suggests compatible accessories or suitable alternatives. It supports conversational cart management, including adding, removing, replacing, and updating product quantities while clarifying missing details and displaying changes for review.  
 * The assistant also guides customers through checkout preparation, including delivery options and order review, while leaving final order confirmation and payment to the customer. Additionally, it enables authenticated users to track orders and subscribe to restock notifications for unavailable product variants.
 
-3. ### UI/UX patterns adoption
+### 3. UI/UX patterns adoption
 
 After surveying other existing options to our future product, we recognize that there are interface elements that have been implemented in both of the surveyed app, and has functionalities that we would want to adopt and use in our own site:
 

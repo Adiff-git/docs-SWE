@@ -1,12 +1,10 @@
 # **E \- Development Tools and Process Setup**
 
-**Performed by:** Phan Thi Thanh Huyen
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
-**Reviewed by:** Nguyễn Công Kiên
+## **E.1 Development Process (Scrum)**
 
- 
-
-**E.1 Development Process (Scrum)**
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 Our team follows the Scrum process for the whole project. Each Project Assignment (PA) is one Sprint of about 2-3 weeks. Every Sprint contains four meetings:
 
@@ -28,7 +26,9 @@ Meeting notes follow the format in the "WeeklyReports" document and are stored i
 
  
 
-**E.2 Tools Overview**
+## **E.2 Tools Overview**
+
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
  
 
@@ -44,7 +44,9 @@ Meeting notes follow the format in the "WeeklyReports" document and are stored i
 
  
 
-**E.3 Task Management with Jira**
+## **E.3 Task Management with Jira**
+
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 We created one project, with a Scrum board. All team members have been invited.
 
@@ -64,13 +66,15 @@ We created one project, with a Scrum board. All team members have been invited.
 
  
 
-### **E.4 Git Repositories**
+## **E.4 Git Repositories**
+
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 * **Platform:** GitHub  
 * **Access Control:** Private (TAs/instructors will request access when needed)  
 * **Repositories:**  
-  * **Frontend:** [https\://github.com/Adiff-git/Frontend-SWE](https://github.com/Adiff-git/AI-SWE) – Web client / User interface application  
-  * **Backend:** [https\://github.com/Adiff-git/Backend-SWE](https://github.com/Adiff-git/AI-SWE) – Core business logic, database migrations, and REST/GraphQL APIs  
+  * **Frontend:** [https\://github.com/Adiff-git/Frontend-SWE](https://github.com/Adiff-git/Frontend-SWE) – Web client / User interface application  
+  * **Backend:** [https\://github.com/Adiff-git/Backend-SWE](https://github.com/Adiff-git/Backend-SWE) – Core business logic, database migrations, and REST/GraphQL APIs  
   * **AI Service:** [https\://github.com/Adiff-git/AI-SWE](https://github.com/Adiff-git/AI-SWE) – Machine learning pipelines, model artifacts, inference APIs, and data preprocessing scripts
 
 **Working conventions**
@@ -79,13 +83,17 @@ We created one project, with a Scrum board. All team members have been invited.
 * **Commit messages:** short and descriptive, in the form type: summary.  
 * **Security:** API keys, secrets, and credentials are never committed. Secrets stay in .env files listed in .gitignore; only .env.example is tracked.
 
-**E.5 Spec Kit**
+## **E.5 Spec Kit**
+
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 We will adopt specification-driven development using **Spec Kit** to manage the workflow from specification to implementation. Setup and initialization are required from PA2, so in PA1 we have only read the introductory material and agreed to install it at the start of Sprint 2\. We will follow the detailed instructions provided by the instructors.
 
  
 
-**E.6 AI Coding Accounts**
+## **E.6 AI Coding Accounts**
+
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
 Every member has registered for a free educational account on an AI coding platform.
 
