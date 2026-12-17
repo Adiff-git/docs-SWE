@@ -287,31 +287,35 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    guest["Guest"]
     customer["Customer"]
+    visitor["Catalog Visitor (abstract)"]
 
     subgraph system["Chạm Tech — AI Chatbot & Shopping Automation"]
         uc052(["UC-052 Chat with AI Assistant"])
         uc053(["UC-053 Search Products Using Natural Language"])
         uc054(["UC-054 Get AI Product Recommendations"])
         uc055(["UC-055 Compare Products Using AI"])
-        uc056(["UC-056 Manage Shopping Cart via AI [Deferred]"])
-        uc057(["UC-057 Prepare Checkout via AI [Deferred]"])
-        uc058(["UC-058 Ask AI About Order Status [Deferred]"])
+        uc056(["UC-056 Manage Shopping Cart via AI"])
+        uc057(["UC-057 Prepare Checkout via AI"])
+        uc058(["UC-058 Ask AI About Order Status"])
         uc059(["UC-059 Manage AI Conversation History [Optional] [Deferred]"])
     end
 
-    customer --- uc052
+    guest -->|"Generalization"| visitor
+    customer -->|"Generalization"| visitor
+    visitor --- uc052
     customer --- uc059
     uc053 -.->|"«extend» on a search request"| uc052
     uc054 -.->|"«extend» on a recommendation request"| uc052
     uc055 -.->|"«extend» on a comparison request"| uc052
-    uc056 -.->|"«extend» on an approved cart request"| uc052
-    uc057 -.->|"«extend» on a checkout preparation request"| uc052
-    uc058 -.->|"«extend» on an owned-order status request"| uc052
+    uc056 -.->|"«extend» on an approved cart request (Customer)"| uc052
+    uc057 -.->|"«extend» on a checkout preparation request (Customer)"| uc052
+    uc058 -.->|"«extend» on an owned-order status request (Customer)"| uc052
 ```
 
-UC-059 can start from the chat history panel and operate on a stored conversation. Checkout preparation retains explicit Customer confirmation through the normal checkout flow.
+Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Server-side conversation history management (`UC-059`) remains deferred because the AI chat API is stateless (`session_id` is echoed and the client supplies `history` per turn).
 
-**Frontend evidence.** The inspected public storefront contains a static chat preview. Conversational use and AI tool execution remain unverified. UC-056–UC-059 reflect deferred work in the PA3 Vision.
+**Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx` and `assistantApi.js`. `UC-059` remains `[Optional] [Deferred]` without server-side persistence.
 
 

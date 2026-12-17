@@ -15,7 +15,7 @@ Performed by (planned): Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewe
 | Catalog Visitor | Abstract actor that shares public catalog behavior between Guest and Customer. |
 | Email Service | Delivers verification and recovery messages. |
 | Google Identity Provider | Supports Google sign-in. |
-| Payment Provider | Participates only if the online-payment integration is approved and enabled. |
+| Payment Provider | VNPay handles online payment and returns the customer to the storefront. |
 
 The system boundary contains frontend, backend, and shopping-agent behavior. Actor associations use solid lines. Generalization points from the specialized actor to the shared actor. `«include»` points to behavior required for a successful base flow. `«extend»` points from conditional behavior to its base use case. A node marked `reference` repeats a use case from another group to show a relationship.
 
@@ -69,14 +69,16 @@ flowchart LR
         uc009(["UC-009 Manage Profile"])
         uc010(["UC-010 Manage Shipping Addresses"])
         uc011(["UC-011 Delete Account [Optional]"])
+        points(["View Points Balance & Transaction History"])
     end
 
     customer --- uc009
     customer --- uc010
     customer --- uc011
+    customer --- points
 ```
 
-**Frontend evidence.** Profile and shipping address management are API-wired. The inspected account routes provide no deletion flow.
+**Frontend evidence.** Customers can update their profile, manage shipping addresses and view their points balance and transaction history in the account area. Account deletion remains unimplemented.
 
 ## FG-03 — Search and Browse
 
@@ -95,7 +97,7 @@ flowchart LR
         uc017(["UC-017 View Product Promotions [Optional]"])
         uc018(["UC-018 View Recently Viewed Products [Optional]"])
         uc019(["UC-019 View Homepage Recommendations"])
-        uc022(["UC-022 Manage Wishlist [Optional]"])
+        uc020(["UC-020 View Personalized Recommendations [Optional]"])
     end
 
     guest -->|"Generalization"| visitor
@@ -107,14 +109,14 @@ flowchart LR
     visitor --- uc017
     visitor --- uc019
     customer --- uc018
-    customer --- uc022
+    customer --- uc020
     uc014 -.->|"«extend» when filters or sort are selected"| uc012
     uc014 -.->|"«extend» when filters or sort are selected"| uc013
 ```
 
-UC-019 covers public homepage recommendations. The PA3 specification lists Customer and the inspected homepage exposes these recommendations to Guest as well. UC-017 is available from several catalog surfaces in the specification. The UC-014 relationship with UC-013 represents the intended search-results flow.
+Guests see public homepage recommendations (UC-019). Signed-in customers receive personalized recommendations (UC-020), with public recommendations as a fallback if the personalized request fails.
 
-**Implementation evidence.** Listing, detail, and homepage recommendations make API requests. Keyword search and filtering are partial. Comparison, recently viewed history, and wishlist UI were absent from the inspected frontend branches. Backend-SWE exposes wishlist operations. [Wishlist controller](https://github.com/Adiff-git/Backend-SWE/blob/c96d98b/demo/src/main/java/com/example/demo/wishlist/controller/WishlistController.java)
+**Frontend evidence.** Visitors can browse, search, filter, sort and compare products. Filtering by technical specifications requires a selected category. Product cards and details show discounts through original and reduced prices (UC-017). Signed-in customers can revisit products through their viewing history.
 
 ## FG-04 — Shopping Cart
 
@@ -124,24 +126,29 @@ flowchart LR
 
     subgraph system["Chạm Tech — Shopping Cart"]
         uc023(["UC-023 Manage Shopping Cart"])
+        vouchers(["Manage Cart Voucher"])
+        uc024(["UC-024 Apply Discount Code [Optional]"])
     end
 
     customer --- uc023
+    vouchers -.->|"«extend» when choosing or removing a voucher"| uc023
+    uc024 -.->|"«extend» when entering a code"| vouchers
 ```
 
-UC-024 retains its FG-04 identifier in the specifications and appears in the checkout diagram at its extension point.
+Customers can select a voucher from their wallet, enter a discount code (UC-024) or remove the applied voucher. The cart and checkout share the same voucher selection.
 
-**Implementation evidence.** The cart route is a placeholder and the storefront add-to-cart controls use preview behavior. Backend-SWE exposes cart retrieval, item updates, and selection. [Cart controller](https://github.com/Adiff-git/Backend-SWE/blob/c96d98b/demo/src/main/java/com/example/demo/cart/controller/CartController.java)
+**Frontend evidence.** Customers can add and remove items, change variants and quantities, and select individual items or all items for checkout. The cart API saves these changes and the voucher selection.
 
 ## FG-05 — Checkout & Payment
 
 ```mermaid
 flowchart LR
     customer["Customer"]
-    paymentProvider["Payment Provider"]
+    paymentProvider["Payment Provider (VNPay)"]
 
     subgraph system["Chạm Tech — Checkout & Payment"]
-        uc024(["UC-024 Apply Discount Code [Optional]"])
+        vouchers(["Manage Cart Voucher (reference)"])
+        redeem(["Redeem Points"])
         uc025(["UC-025 Checkout"])
         uc026(["UC-026 Place Order"])
         uc027(["UC-027 Make Payment"])
@@ -151,14 +158,15 @@ flowchart LR
     customer --- uc025
     customer --- uc027
     customer --- uc028
-    paymentProvider ---|"If online payment is enabled"| uc027
-    uc024 -.->|"«extend» when a voucher is entered at order review"| uc025
+    paymentProvider ---|"Online payment"| uc027
+    vouchers -.->|"«extend» when applying or removing a voucher"| uc025
+    redeem -.->|"«extend» when the customer uses points"| uc025
     uc025 -.->|"«include» on successful checkout"| uc026
 ```
 
-The Customer explicitly confirms checkout before UC-026 creates the order. For cash on delivery (COD), the order starts unpaid and collection occurs after placement. UC-028 reads the recorded payment state from confirmation or My Orders. An authorized collection confirmation must follow the agreed backend contract. The available specification leaves the confirmation actor and interface open.
+Customers select a shipping address and payment method, review the total and confirm the order. They can change the cart voucher, enter a discount code (UC-024) or redeem points before confirmation. Cash on delivery (COD) orders start unpaid, with payment collected at delivery.
 
-**Frontend evidence.** Checkout is a placeholder. Order previews display payment labels. Voucher application, payment execution, and gateway integration remain unverified in the frontend.
+**Frontend evidence.** Checkout submits the order to the API. For VNPay, the storefront redirects the customer to the provider, sends the return parameters to the backend for verification and retrieves the payment status. Customers can also check payment status on the order confirmation and detail screens.
 
 ## FG-06 — Product Management
 
@@ -201,23 +209,26 @@ flowchart LR
     subgraph system["Chạm Tech — Order Management"]
         uc039(["UC-039 View Order History & Details"])
         uc040(["UC-040 Track Order Status"])
-        uc041(["UC-041 Cancel Order"])
-        uc042(["UC-042 Request Return [Optional]"])
-        uc043(["UC-043 Request Refund [Optional]"])
+        uc041(["UC-041 Cancel Order (abstract)"])
+        cod(["Cancel COD Order Immediately"])
+        online(["Request VNPay Order Cancellation"])
         uc044(["UC-044 Process Customer Orders"])
     end
 
     customer --- uc039
-    customer --- uc043
+    cod -->|"Generalization"| uc041
+    online -->|"Generalization"| uc041
     admin --- uc044
     uc040 -.->|"«extend» when checking order progress"| uc039
     uc041 -.->|"«extend» for an eligible cancellation"| uc039
-    uc042 -.->|"«extend» for an eligible delivered item"| uc039
 ```
 
-UC-043 starts from an eligible order, payment, or return case. Cancellation and a return request may provide context for refund eligibility.
+UC-041 represents two cancellation flows available from order details.
 
-**Frontend evidence.** Customer order screens use development fixtures. Admin order processing uses local transitions. Customer return and refund submission remain unverified.
+- **COD.** Customers can cancel a pending or confirmed order immediately after confirming their choice. A reason is optional.
+- **VNPay.** Customers must provide a reason to request cancellation of a confirmed order. The request requires approval. Customers can check the decision in order details and retry after rejection while the order remains eligible.
+
+**Frontend evidence.** Customers can filter their order history by status and open an order to see its current status and cancellation details. For completed orders, the storefront lists store locations for in-person return and refund assistance.
 
 ## FG-08 — Review & Rating
 
@@ -230,6 +241,7 @@ flowchart LR
     subgraph system["Chạm Tech — Review & Rating"]
         uc045(["UC-045 View Product Reviews & Ratings [Optional]"])
         uc046(["UC-046 Manage Product Reviews & Ratings [Optional]"])
+        myReviews(["View My Reviews & Comments"])
         productDetails(["UC-015 View Product Details (reference)"])
         orderDetails(["UC-039 View Order History & Details (reference)"])
     end
@@ -238,13 +250,15 @@ flowchart LR
     customer -->|"Generalization"| visitor
     visitor --- uc045
     customer --- uc046
+    customer --- myReviews
+    uc046 -.->|"«extend» when editing or deleting a review"| myReviews
     uc045 -.->|"«extend» when the review section is viewed"| productDetails
     uc046 -.->|"«extend» when an eligible purchaser selects Review"| orderDetails
 ```
 
-UC-046 starts from an eligible delivered purchase. UC-050 covers moderation after submission. Review editing and deletion depend on the approved ownership and moderation policy.
+Customers can submit a rating, comment and photos for an eligible item in a completed order. From My Reviews, they can view their own ratings, comments and photos, then edit or delete a review. UC-050 covers moderation after submission.
 
-**Frontend evidence.** The public product-detail branch displays reviews and rating summaries with some fallback data. Purchaser submission, editing, and deletion were absent from the inspected frontend routes.
+**Frontend evidence.** Product pages load public reviews and rating summaries. Order details support review submission, and My Reviews provides links to the associated products and orders. Only development builds preview review submission for pending orders.
 
 ## FG-09 — Store Administration
 
@@ -273,31 +287,35 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    guest["Guest"]
     customer["Customer"]
+    visitor["Catalog Visitor (abstract)"]
 
     subgraph system["Chạm Tech — AI Chatbot & Shopping Automation"]
         uc052(["UC-052 Chat with AI Assistant"])
         uc053(["UC-053 Search Products Using Natural Language"])
         uc054(["UC-054 Get AI Product Recommendations"])
         uc055(["UC-055 Compare Products Using AI"])
-        uc056(["UC-056 Manage Shopping Cart via AI [Deferred]"])
-        uc057(["UC-057 Prepare Checkout via AI [Deferred]"])
-        uc058(["UC-058 Ask AI About Order Status [Deferred]"])
+        uc056(["UC-056 Manage Shopping Cart via AI"])
+        uc057(["UC-057 Prepare Checkout via AI"])
+        uc058(["UC-058 Ask AI About Order Status"])
         uc059(["UC-059 Manage AI Conversation History [Optional] [Deferred]"])
     end
 
-    customer --- uc052
+    guest -->|"Generalization"| visitor
+    customer -->|"Generalization"| visitor
+    visitor --- uc052
     customer --- uc059
     uc053 -.->|"«extend» on a search request"| uc052
     uc054 -.->|"«extend» on a recommendation request"| uc052
     uc055 -.->|"«extend» on a comparison request"| uc052
-    uc056 -.->|"«extend» on an approved cart request"| uc052
-    uc057 -.->|"«extend» on a checkout preparation request"| uc052
-    uc058 -.->|"«extend» on an owned-order status request"| uc052
+    uc056 -.->|"«extend» on an approved cart request (Customer)"| uc052
+    uc057 -.->|"«extend» on a checkout preparation request (Customer)"| uc052
+    uc058 -.->|"«extend» on an owned-order status request (Customer)"| uc052
 ```
 
-UC-059 can start from the chat history panel and operate on a stored conversation. Checkout preparation retains explicit Customer confirmation through the normal checkout flow.
+Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Server-side conversation history management (`UC-059`) remains deferred because the AI chat API is stateless (`session_id` is echoed and the client supplies `history` per turn).
 
-**Frontend evidence.** The inspected public storefront contains a static chat preview. Conversational use and AI tool execution remain unverified. UC-056–UC-059 reflect deferred work in the PA3 Vision.
+**Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx` and `assistantApi.js`. `UC-059` remains `[Optional] [Deferred]` without server-side persistence.
 
 
