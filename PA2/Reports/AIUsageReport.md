@@ -126,7 +126,7 @@
 
 **Status:** The wishlist work was local and uncommitted on feature/wishlist when checked; no merge into main is claimed.
 
-### **Member 3: Nguyen Cong Kien**
+### **Member 3: Nguyễn Công Kiên**
 
 #### Record 1: Frontend Routing Setup and Page Structure 
 
@@ -245,7 +245,7 @@ Human Verification/Modifications: I selected the concepts relevant to our projec
 This section supplements the detailed records above. The “Prompts Provided” entries are summaries, not verified verbatim transcripts. For each record, the contributor must confirm the AI model/version and platform, actual access date and time, original prompt(s), and a chat-history link or genuine screenshot. Where code or outputs were produced, supporting commits, tests, or revised artifacts should be linked if available. Do not invent missing details or claim unperformed verification.  
 Member 1 – Phan Thi Thanh Huyen: R1 User Flow Specification \[access time / platform / original prompt / evidence: pending\]; R2 User Flow Review \[model / access time / platform / original prompt / evidence: pending\]; R3 UI Wireframes \[model / access time / platform / original prompt / evidence: pending\]. R1 currently lists Gemini 3.8 Flash; contributor should confirm that this was the actual selected model.  
 Member 2 – Trinh Van Thanh: The five records above cover only Backend-SWE Spec Kit command workflows in Codex for Visual Studio Code. They include recorded access times, model/platform, original prompt excerpts, AI outputs and contributor decisions. Codex Desktop and unrelated conversations are excluded. No separate screenshot or chat-history attachment is supplied; this scoped summary alone does not fulfill the guideline’s evidence requirement or the sprint-wide requirement to disclose all AI usage.  
-Member 3 – Nguyen Cong Kien: R1 Frontend Routing \[Claude model / platform / time / original prompt / evidence: pending\]; R2 API Client and Authentication \[same: pending\].  
+Member 3 – Nguyễn Công Kiên: R1 Frontend Routing \[Claude model / platform / time / original prompt / evidence: pending\]; R2 API Client and Authentication \[same: pending\].  
 Member 4 – Nguyen Hoang Gia: R1 AI Constitution \[ChatGPT/Codex model(s) / platform(s) / time(s) / prompt / evidence: pending\]; R2 Product Dataset \[same: pending\]; R3 Catalog Import and Images \[same: pending\]; R4 Dataset Distribution \[same: pending\].  
 Member 5 – Le Duc Thinh: R1 Vision Document \[ChatGPT model / platform / time / original prompt / evidence: pending\]; R2 AI/LLM Foundation \[tool/model actually used / platform / time / original prompt / evidence: pending\]; R3 AI Repository and Spec Kit \[same: pending\]; R4 Chatbox UI Planning \[same: pending\].  
 Submission check: Each contributor should verify their Human Verification/Modifications statements against actual work, attach or link source evidence, and fill the pending fields before the report is treated as fully compliant. This supplementary register is not itself evidence of the underlying AI sessions.  
