@@ -1,0 +1,897 @@
+73b14be | 2026-12-18 | DerZz | fix(assistant,category): persist chat in localStorage, widen expanded panel, and fix default minPrice
+ src/features/assistant/ChatWidget.css               |  4 ++--
+ src/features/assistant/ChatWidget.jsx               | 10 +++++-----
+ src/features/customer/category/CategoryPage.jsx     |  4 ++--
+ src/features/customer/category/PriceRangeFilter.jsx |  2 +-
+ src/features/customer/category/categoryDefault.js   |  2 +-
+ tests/components/ChatWidget.test.jsx                |  1 +
+ 6 files changed, 12 insertions(+), 11 deletions(-)
+
+5f8dd5d | 2026-12-17 | DerZz | feat(product-detail): display AI review summary card above customer reviews
+ .../customer/product-detail/ProductDetailPage.jsx  |  2 +-
+ .../customer/product-detail/ProductReviews.css     | 68 ++++++++++++++++++++
+ .../customer/product-detail/ProductReviews.jsx     | 73 +++++++++++++++++++++-
+ 3 files changed, 141 insertions(+), 2 deletions(-)
+
+47c3f9e | 2026-12-17 | DerZz | feat(assistant): add expand toggle, strip tech notices, and scope express checkout
+ src/features/assistant/ChatWidget.css  | 82 ++++++++++++++++++++++++++++++++++
+ src/features/assistant/ChatWidget.jsx  | 47 +++++++++++++++++--
+ src/features/assistant/assistantApi.js | 41 ++++++++++++++---
+ 3 files changed, 161 insertions(+), 9 deletions(-)
+
+3ec5d35 | 2026-12-15 | DerZz | feat(assistant): add progressive SSE chat streaming with automatic JSON fallback
+ src/features/assistant/ChatWidget.jsx  |  25 +++++-
+ src/features/assistant/assistantApi.js | 139 ++++++++++++++++++++++++++++++++-
+ tests/components/ChatWidget.test.jsx   |  31 ++++++++
+ 3 files changed, 189 insertions(+), 6 deletions(-)
+
+4154526 | 2026-12-15 | DerZz | Merge branch 'feat/shopping-action-cards' into main
+82aec5e | 2026-12-15 | DerZz | feat(assistant): add 1-click express checkout confirmation for chained actions
+ src/features/assistant/ChatWidget.css |   9 ++
+ src/features/assistant/ChatWidget.jsx | 205 +++++++++++++++++++++++++---------
+ tests/components/ChatWidget.test.jsx  |  67 ++++++++++-
+ 3 files changed, 226 insertions(+), 55 deletions(-)
+
+266379d | 2026-12-14 | DerZz | fix(assistant): strip and extract inline quickReplies suffix on last line
+ src/features/assistant/assistantApi.js | 15 ++++++++++-----
+ tests/components/ChatWidget.test.jsx   |  8 ++++++++
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+
+6563d6d | 2026-12-14 | Nguyễn Công Kiên | Merge pull request #11 from Adiff-git/feature/order-api
+43e949a | 2026-12-13 | DerZz | feat(assistant): render clickable quickReplies suggestion chips in ChatWidget
+ src/features/assistant/ChatWidget.jsx  | 18 +++++++++++
+ src/features/assistant/assistantApi.js | 56 +++++++++++++++++++++++++++++++++-
+ tests/components/ChatWidget.test.jsx   | 52 +++++++++++++++++++++++++++++++
+ 3 files changed, 125 insertions(+), 1 deletion(-)
+
+22c2a74 | 2026-12-13 | Ng Cong Kien | feat: connect actual api endpoint for the order management
+ src/App.jsx                                        |   1 +
+ src/features/customer/orders/OrderConfirmation.css |   2 +
+ src/features/customer/orders/OrderConfirmation.jsx |  59 ++++-
+ src/features/customer/orders/OrdersScreen.css      | 115 +---------
+ src/features/customer/orders/OrdersScreen.jsx      | 249 +++++----------------
+ src/features/customer/orders/orderDisplay.js       |  11 +
+ src/features/customer/orders/ordersApi.js          |   6 +-
+ src/features/customer/orders/ordersFixture.js      |  65 ------
+ src/features/customer/orders/useOrder.js           |  28 +--
+ src/pages/Customer/OrderConfirmationPage.jsx       |   8 +-
+ tests/components/orders.test.jsx                   |  53 +++++
+ 11 files changed, 203 insertions(+), 394 deletions(-)
+
+960b942 | 2026-12-13 | Ng Cong Kien | feat: add the ability to copy and share the link to the product
+ .../customer/product-detail/ProductDetailPage.jsx  |  2 +
+ .../customer/product-detail/ShareProduct.css       | 32 +++++++++++
+ .../customer/product-detail/ShareProduct.jsx       | 64 ++++++++++++++++++++++
+ .../customer/product-detail/productDetailApi.js    |  8 +++
+ 4 files changed, 106 insertions(+)
+
+9e71844 | 2026-12-13 | Ng Cong Kien | fea: fix the mismatch comparison card
+ src/features/customer/comparison/ComparisonProductCard.css | 7 ++++---
+ src/features/customer/comparison/ComparisonProductCard.jsx | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+1f3b630 | 2026-12-13 | Ng Cong Kien | feat: fix the mismatch product card
+ src/features/customer/products/ProductCard.css | 10 +++++-----
+ src/features/customer/products/ProductCard.jsx |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+2b14938 | 2026-12-12 | Ng Cong Kien | [B5] Share product cards and listing fields across customer features
+ .../customer/category/CategoryProductGrid.jsx      |  2 +-
+ src/features/customer/category/categoryApi.js      |  8 ++-----
+ .../customer/comparison/comparisonMapper.js        |  7 +++---
+ .../customer/product-detail/SimilarProducts.jsx    |  2 +-
+ .../{storefront => products}/ProductCard.css       |  0
+ .../{storefront => products}/ProductCard.jsx       |  0
+ src/features/customer/products/productMappers.js   | 17 ++++++++++++++
+ .../customer/storefront/FeaturedProducts.jsx       |  2 +-
+ src/features/customer/storefront/storefrontApi.js  |  8 ++-----
+ tests/components/productListings.test.jsx          | 27 ++++++++++++++++++++++
+ 10 files changed, 54 insertions(+), 19 deletions(-)
+
+097878b | 2026-12-12 | Ng Cong Kien | [C4] Share public product listing requests
+ src/api/products.js                               |  4 +++
+ src/features/customer/category/categoryApi.js     | 29 +++++++--------
+ src/features/customer/comparison/comparisonApi.js |  6 ++--
+ tests/components/productListings.test.jsx         | 43 +++++++++++++++++++++++
+ 4 files changed, 63 insertions(+), 19 deletions(-)
+
+e8c1fa1 | 2026-12-12 | Ng Cong Kien | [B4] Share quantity controls across cart and product detail
+ src/components/QuantityStepper.css                 | 13 +++++++++
+ src/components/QuantityStepper.jsx                 | 34 ++++++++++++++++++++++
+ src/features/customer/cart/CartItem.css            |  5 ++--
+ src/features/customer/cart/CartItem.jsx            | 29 +++++++-----------
+ .../customer/product-detail/ProductHero.css        |  6 ++--
+ .../customer/product-detail/ProductHero.jsx        | 12 +++++++-
+ tests/components/ProductHeroAddToCart.test.jsx     | 16 ++++++++++
+ 7 files changed, 89 insertions(+), 26 deletions(-)
+
+15c9769 | 2026-12-12 | Ng Cong Kien | [A4] Share cart query options and cache keys
+ src/features/customer/cart/cartQueries.js            | 15 +++++++++++++++
+ src/features/customer/cart/useAddToCart.js           |  3 ++-
+ src/features/customer/cart/useCart.js                | 19 ++++++++-----------
+ src/features/customer/cart/useCartCount.js           |  8 ++------
+ src/features/customer/product-detail/ProductHero.jsx |  5 +++--
+ 5 files changed, 30 insertions(+), 20 deletions(-)
+
+6ecd1e7 | 2026-12-12 | Nguyen Hoang Gia | fix(assistant): invalidate cart cache and clarify action card error alerts
+ src/features/assistant/ChatWidget.jsx | 18 +++++++++++++--
+ tests/components/ChatWidget.test.jsx  | 41 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+), 2 deletions(-)
+
+374047e | 2026-12-12 | Ng Cong Kien | [B1] Share notice dismissal across account and auth
+ src/features/customer/account/AvatarControls.jsx | 32 +++----------
+ src/features/customer/account/useProfileForm.js  | 32 +++----------
+ src/features/customer/auth/AuthForm.jsx          | 28 +++---------
+ src/features/customer/auth/useSignupVerify.js    | 31 +++----------
+ src/hooks/useAutoDismiss.js                      | 34 ++++++++++++++
+ tests/components/useAutoDismiss.test.jsx         | 57 ++++++++++++++++++++++++
+ 6 files changed, 119 insertions(+), 95 deletions(-)
+
+e579aaa | 2026-12-12 | Ng Cong Kien | [A1] Share add-to-cart behavior across product listings
+ src/features/customer/cart/useAddToCart.js         | 42 ++++++++++++++++
+ .../customer/category/CategoryProductGrid.jsx      | 39 +--------------
+ .../customer/product-detail/SimilarProducts.jsx    | 37 +-------------
+ .../customer/storefront/StorefrontPage.jsx         | 41 +--------------
+ tests/components/useAddToCart.test.jsx             | 58 ++++++++++++++++++++++
+ 5 files changed, 106 insertions(+), 111 deletions(-)
+
+0f0aae2 | 2026-12-12 | Ng Cong Kien | [D7] Share variant descriptions across checkout and orders
+ src/features/customer/checkout/CheckoutSummary.jsx | 5 +++--
+ src/features/customer/orders/OrderConfirmation.jsx | 5 +++--
+ src/features/customer/products/productUtils.js     | 3 +++
+ 3 files changed, 9 insertions(+), 4 deletions(-)
+
+3d27ad4 | 2026-12-12 | Ng Cong Kien | [D6] Centralize cart quantity validation and limits
+ src/features/customer/cart/CartItem.jsx              | 3 ++-
+ src/features/customer/cart/cartApi.mock.js           | 8 ++++----
+ src/features/customer/cart/cartValidation.js         | 4 +++-
+ src/features/customer/product-detail/ProductHero.jsx | 3 ++-
+ 4 files changed, 11 insertions(+), 7 deletions(-)
+
+2b53404 | 2026-12-12 | Ng Cong Kien | [C3] Share product detail requests
+ src/api/products.js                                         | 8 ++++++++
+ src/features/customer/comparison/comparisonApi.js           | 7 +------
+ src/features/customer/comparison/useComparisonCandidates.js | 5 +++--
+ src/features/customer/product-detail/productDetailApi.js    | 5 +----
+ 4 files changed, 13 insertions(+), 12 deletions(-)
+
+8d88c01 | 2026-12-12 | Ng Cong Kien | [C2] Reuse the shared address API in checkout
+ src/features/customer/checkout/checkoutApi.js | 4 +---
+ src/features/customer/checkout/useCheckout.js | 7 ++++---
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+93df178 | 2026-12-12 | Ng Cong Kien | [A3] Share category filter selection logic
+ src/features/customer/category/FilterCheckGroup.jsx  | 4 ++--
+ src/features/customer/category/FilterToggleGroup.jsx | 4 ++--
+ src/features/customer/category/filterUtils.js        | 5 +++++
+ 3 files changed, 9 insertions(+), 4 deletions(-)
+
+f81eb19 | 2026-12-12 | Ng Cong Kien | [A2] Share Unicode character counting
+ src/features/customer/account/addressValidation.js | 9 ++++-----
+ src/features/customer/account/profileValidation.js | 9 ++++-----
+ src/features/customer/auth/authValidation.js       | 9 +++++----
+ src/features/customer/utils/stringUtils.js         | 7 +++++++
+ 4 files changed, 20 insertions(+), 14 deletions(-)
+
+aaf7b7a | 2026-12-12 | DerZz | feat(assistant): add shopping action confirm cards for pendingActions
+ src/features/assistant/ChatWidget.css  | 69 ++++++++++++++++++++++++++
+ src/features/assistant/ChatWidget.jsx  | 90 +++++++++++++++++++++++++++++++++-
+ src/features/assistant/assistantApi.js | 36 ++++++++++++++
+ tests/components/ChatWidget.test.jsx   | 86 ++++++++++++++++++++++++++++++++
+ 4 files changed, 280 insertions(+), 1 deletion(-)
+
+d13fda3 | 2026-12-10 | DerZz | Merge branch 'feat/ai-assistant-ui'
+87897a5 | 2026-12-09 | Ng Cong Kien | feat: add comparision picker when there only one product chosen
+ .../customer/comparison/ComparisonPage.jsx         | 34 +++++++++++--
+ .../comparison/ComparisonProductPicker.css         | 56 ++++++++++++++++++++++
+ .../comparison/ComparisonProductPicker.jsx         | 40 ++++++++++++++++
+ src/features/customer/comparison/comparisonApi.js  | 15 ++++++
+ .../customer/comparison/comparisonMapper.js        | 15 ++++++
+ .../customer/comparison/useComparisonCandidates.js | 45 +++++++++++++++++
+ 6 files changed, 201 insertions(+), 4 deletions(-)
+
+3cebaaf | 2026-12-09 | DerZz | feat(assistant): support recommendedProductIds metadata in assistantApi
+ src/features/assistant/assistantApi.js |  4 ++++
+ tests/components/ChatWidget.test.jsx   | 16 ++++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+93046ea | 2026-12-08 | DerZz | feat(assistant): add Markdown formatting and sessionStorage persistence
+ src/features/assistant/ChatWidget.css    | 26 ++++++++++++
+ src/features/assistant/ChatWidget.jsx    | 69 +++++++++++++++++++++++++++-----
+ src/features/assistant/formatMessage.jsx | 63 +++++++++++++++++++++++++++++
+ tests/components/ChatWidget.test.jsx     | 26 ++++++++++++
+ 4 files changed, 174 insertions(+), 10 deletions(-)
+
+50267bc | 2026-12-08 | Ng Cong Kien | Merge branch 'fix/filter_v2' into feature/polish-product
+e5e9b11 | 2026-12-08 | Ng Cong Kien | feat: add api endpoint. currently cannot access from flow
+ .../customer/comparison/ComparisonPage.jsx         | 47 +++++++++++++++++---
+ src/features/customer/comparison/comparisonApi.js  | 11 +++++
+ .../customer/comparison/comparisonMapper.js        | 50 ++++++++++++++++++++++
+ src/features/customer/comparison/useComparison.js  | 42 ++++++++++++++++++
+ 4 files changed, 143 insertions(+), 7 deletions(-)
+
+9d4d26f | 2026-12-08 | Ng Cong Kien | feat: ui implementation of the product comparison page. no api yet
+ src/App.jsx                                        |  2 +
+ .../customer/comparison/ComparisonBreadcrumb.css   |  5 ++
+ .../customer/comparison/ComparisonBreadcrumb.jsx   | 18 ++++++
+ .../customer/comparison/ComparisonPage.css         | 19 ++++++
+ .../customer/comparison/ComparisonPage.jsx         | 26 +++++++++
+ .../customer/comparison/ComparisonProductCard.css  | 16 ++++++
+ .../customer/comparison/ComparisonProductCard.jsx  | 36 ++++++++++++
+ .../customer/comparison/ComparisonSpec.css         |  3 +
+ .../customer/comparison/ComparisonSpec.jsx         | 10 ++++
+ src/mocks/comparison.js                            | 67 ++++++++++++++++++++++
+ src/pages/Customer/ComparisonPage.jsx              | 11 ++++
+ 11 files changed, 213 insertions(+)
+
+b62f2d5 | 2026-12-08 | Nguyễn Công Kiên | Merge pull request #10 from Adiff-git/fix/filter_v2
+984493a | 2026-12-07 | Nguyễn Công Kiên | Merge pull request #9 from Adiff-git/feature/checkout
+3d1ff04 | 2026-12-07 | Ng Cong Kien | fix: resolve npm run lint issue in hook. update api in checkout
+ src/features/customer/category/CategoryFilters.jsx |  1 -
+ src/features/customer/category/categoryId.js       |  7 ---
+ src/features/customer/checkout/checkoutApi.js      |  5 +-
+ src/features/customer/checkout/useCheckout.js      | 57 ++++++++++++++--------
+ src/features/customer/orders/useOrder.js           | 16 +++---
+ 5 files changed, 49 insertions(+), 37 deletions(-)
+
+e9aac9e | 2026-12-07 | Ng Cong Kien | fix: heading and pagination are no longer hardcoded
+ src/features/customer/category/CategoryHeading.jsx   |  4 ++--
+ src/features/customer/category/CategoryPage.jsx      |  3 ++-
+ .../customer/category/CategoryPagination.jsx         | 20 +++++++++++++++-----
+ src/features/customer/category/categoryApi.js        |  2 +-
+ 4 files changed, 20 insertions(+), 9 deletions(-)
+
+f6c08e6 | 2026-12-07 | Ng Cong Kien | fix: breadcrumb no longer hardcoded
+ src/features/customer/category/BreadcrumbNav.css |  1 +
+ src/features/customer/category/BreadcrumbNav.jsx | 33 ++++++++++++++++++++----
+ src/features/customer/category/CategoryPage.jsx  |  2 +-
+ 3 files changed, 30 insertions(+), 6 deletions(-)
+
+12ae0b7 | 2026-12-07 | Ng Cong Kien | fix: add category filter. page can be accessed without adding the uuid in url
+ src/features/customer/category/CategoryFilters.css |  2 +
+ src/features/customer/category/CategoryFilters.jsx | 37 ++++++-----
+ src/features/customer/category/CategoryPage.jsx    | 47 +++++++++-----
+ .../customer/category/PriceRangeFilter.jsx         |  2 +-
+ src/features/customer/category/categoryApi.js      | 71 +++++++++-------------
+ src/features/customer/category/useCategories.js    | 16 +++++
+ src/features/customer/category/useCategory.js      | 29 ++++-----
+ 7 files changed, 113 insertions(+), 91 deletions(-)
+
+3dc523f | 2026-12-06 | Ng Cong Kien | feat: add order confirmation screen
+ src/App.jsx                                        |  2 +
+ src/features/customer/orders/OrderConfirmation.css | 85 ++++++++++++++++++++++
+ src/features/customer/orders/OrderConfirmation.jsx | 66 +++++++++++++++++
+ src/features/customer/orders/ordersApi.js          |  3 +
+ src/features/customer/orders/useOrder.js           | 21 ++++++
+ src/pages/Customer/OrderConfirmationPage.jsx       | 17 +++++
+ 6 files changed, 194 insertions(+)
+
+c7ef987 | 2026-12-06 | DerZz | feat(assistant): upgrade AI chat widget UI, API client, and product cards
+ src/features/assistant/ChatWidget.css   | 151 ++++++++++++++++
+ src/features/assistant/ChatWidget.jsx   | 302 +++++++++++++++++++++++++++-----
+ src/features/assistant/assistantApi.js  |  87 +++++++++
+ src/features/assistant/mockAssistant.js |  78 +++++++--
+ tests/components/ChatWidget.test.jsx    | 131 ++++++++++++++
+ 5 files changed, 691 insertions(+), 58 deletions(-)
+
+99b4be3 | 2026-12-06 | Ng Cong Kien | feature: connect api to checkout. error in displaying address
+ src/features/customer/checkout/CheckoutPage.jsx    |  56 +++++++++--
+ src/features/customer/checkout/CheckoutSummary.jsx |  34 +++++--
+ src/features/customer/checkout/VoucherPicker.css   |  65 +++++++++++++
+ src/features/customer/checkout/VoucherPicker.jsx   |  65 +++++++++++++
+ src/features/customer/checkout/checkoutApi.js      |  14 +++
+ src/features/customer/checkout/useCheckout.js      | 106 +++++++++++++++++++++
+ 6 files changed, 324 insertions(+), 16 deletions(-)
+
+a9eef44 | 2026-12-06 | Ng Cong Kien | feat: UI implementation for checkout page. mock data
+ .../customer/checkout/CheckoutDelivery.css         | 23 ++++++++++++++++
+ .../customer/checkout/CheckoutDelivery.jsx         | 21 +++++++++++++++
+ src/features/customer/checkout/CheckoutPage.css    | 11 ++++++++
+ src/features/customer/checkout/CheckoutPage.jsx    | 31 ++++++++++++++++++++++
+ src/features/customer/checkout/CheckoutPayment.css |  9 +++++++
+ src/features/customer/checkout/CheckoutPayment.jsx |  9 +++++++
+ src/features/customer/checkout/CheckoutSummary.css | 24 +++++++++++++++++
+ src/features/customer/checkout/CheckoutSummary.jsx | 20 ++++++++++++++
+ src/features/customer/checkout/CheckoutTrust.css   |  9 +++++++
+ src/features/customer/checkout/CheckoutTrust.jsx   | 10 +++++++
+ src/mocks/checkout.js                              | 29 ++++++++++++++++++++
+ src/pages/Customer/CheckoutPage.jsx                |  5 ++--
+ 12 files changed, 199 insertions(+), 2 deletions(-)
+
+2632c98 | 2026-12-05 | Nguyễn Công Kiên | Rename  to _thinh_artifact
+ "\030" => _thinh_artifact | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+b06306b | 2026-11-28 | Nguyễn Công Kiên | Merge pull request #8 from Adiff-git/fix/filter
+60f37c3 | 2026-11-28 | Lê Đức Thịnh | Merge pull request #7 from Adiff-git/integration/pa4-profile-search
+44b7bdf | 2026-11-28 | Ng Cong Kien | fix: temp, wait for fix
+ src/features/customer/category/categoryApi.js     | 6 ++++--
+ src/features/customer/category/categoryId.js      | 7 +++++++
+ src/features/customer/category/useFilterOption.js | 4 ++--
+ 3 files changed, 13 insertions(+), 4 deletions(-)
+
+bbb2be5 | 2026-11-28 | Lê Đức Thịnh | Merge pull request #6 from Adiff-git/feat/sprint4-chatbox
+b64cddb | 2026-11-28 | DerZz | Add git log
+ git_log.txt | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+4a42fb8 | 2026-11-28 | DerZz | feat: complete UI for chatbox
+ src/components/CustomerLayout.jsx       |   2 -
+ src/features/assistant/ChatWidget.css   | 102 ++++++++++++++++++++++
+ src/features/assistant/ChatWidget.jsx   | 150 ++++++++++++++++++++++++++++++--
+ src/features/assistant/mockAssistant.js |  34 ++++++++
+ 4 files changed, 277 insertions(+), 11 deletions(-)
+
+99f3ef6 | 2026-11-28 | Ng Cong Kien | fix: temporary fix for filter
+ src/api/client.js                                  |  8 +++--
+ src/features/customer/category/CategoryFilters.jsx |  8 +++--
+ src/features/customer/category/CategoryPage.jsx    |  6 ++--
+ src/features/customer/category/categoryApi.js      | 41 +++++++++++++++++++---
+ src/features/customer/category/useFilterOption.js  | 18 ++++++----
+ 5 files changed, 63 insertions(+), 18 deletions(-)
+
+4d157d3 | 2026-11-28 | Ng Cong Kien | fix: fix data persistency issue; item now flow properly through different screen
+ .../customer/category/CategoryProductGrid.css      |  1 +
+ .../customer/category/CategoryProductGrid.jsx      | 39 +++++++++++++--
+ src/features/customer/category/categoryApi.js      |  1 +
+ .../customer/product-detail/ProductHero.jsx        | 35 ++++++++++++--
+ .../customer/product-detail/SimilarProducts.jsx    | 39 ++++++++++++++-
+ .../customer/product-detail/productDetailApi.js    |  1 +
+ .../customer/storefront/FeaturedProducts.jsx       |  5 +-
+ src/features/customer/storefront/HeroSection.jsx   | 13 +++--
+ src/features/customer/storefront/ProductCard.css   |  6 ++-
+ src/features/customer/storefront/ProductCard.jsx   | 56 +++++++++++++++-------
+ .../customer/storefront/StorefrontPage.css         |  1 +
+ .../customer/storefront/StorefrontPage.jsx         | 44 ++++++++++++++---
+ src/features/customer/storefront/storefrontApi.js  |  7 ++-
+ 13 files changed, 212 insertions(+), 36 deletions(-)
+
+dd94bb7 | 2026-11-28 | Ng Cong Kien | fix: change js to be more adaptive to the shape of api response
+ src/features/customer/storefront/ProductCard.jsx | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+191220b | 2026-11-28 | DerZz | Merge remote-tracking branch 'origin/main' into feat/sprint4-chatbox
+44c0f0b | 2026-11-28 | Ng Cong Kien | feat: UI implemtation for cart using mock. API is connected
+ .gitignore                                         |   1 +
+ eslint.config.js                                   |   8 +-
+ package-lock.json                                  | 867 ++++++++++++++++++++-
+ package.json                                       |  11 +-
+ .../checklists/data-integrity.md                   |  95 +++
+ .../checklists/requirements.md                     |  35 +
+ .../003-cart-api-integration/contracts/cart-api.md |  69 ++
+ .../contracts/frontend-module.md                   |  69 ++
+ specs/003-cart-api-integration/data-model.md       | 139 ++++
+ specs/003-cart-api-integration/plan.md             | 135 ++++
+ specs/003-cart-api-integration/quickstart.md       |  46 ++
+ specs/003-cart-api-integration/research.md         |  67 ++
+ specs/003-cart-api-integration/spec.md             | 272 +++++++
+ specs/003-cart-api-integration/tasks.md            | 423 ++++++++++
+ src/App.jsx                                        |   7 +-
+ src/api/client.js                                  |  10 +-
+ src/components/CustomerLayout.jsx                  |   4 +-
+ src/components/Header.css                          |  18 +
+ src/components/Header.jsx                          |   9 +-
+ src/components/ProtectedRoute.jsx                  |   6 +
+ src/features/customer/auth/AuthProvider.jsx        |  12 +-
+ src/features/customer/auth/AuthScreen.jsx          |   5 +-
+ src/features/customer/cart/CartItem.css            |  27 +
+ src/features/customer/cart/CartItem.jsx            | 108 +++
+ src/features/customer/cart/CartItems.css           |  10 +
+ src/features/customer/cart/CartItems.jsx           |  61 ++
+ src/features/customer/cart/CartNotice.css          |  13 +
+ src/features/customer/cart/CartNotice.jsx          |   8 +
+ src/features/customer/cart/CartPage.css            |  12 +
+ src/features/customer/cart/CartPage.jsx            |  87 +++
+ src/features/customer/cart/CartSummary.css         |  16 +
+ src/features/customer/cart/CartSummary.jsx         |  43 +
+ src/features/customer/cart/VariantPicker.css       |  29 +
+ src/features/customer/cart/VariantPicker.jsx       |  25 +
+ src/features/customer/cart/VoucherPicker.css       |  13 +
+ src/features/customer/cart/VoucherPicker.jsx       |  58 ++
+ src/features/customer/cart/cartApi.js              |  15 +
+ src/features/customer/cart/cartApi.mock.js         | 369 +++++++++
+ src/features/customer/cart/cartApi.real.js         |  48 ++
+ src/features/customer/cart/cartIntent.js           |  21 +
+ src/features/customer/cart/cartMappers.js          |  95 +++
+ src/features/customer/cart/cartReasons.js          |  60 ++
+ src/features/customer/cart/cartValidation.js       |   8 +
+ src/features/customer/cart/exactMoneyJson.js       |  36 +
+ src/features/customer/cart/useCart.js              | 122 +++
+ src/features/customer/cart/useCartCount.js         |  19 +
+ src/features/customer/cart/useVoucherWallet.js     |  33 +
+ .../customer/product-detail/ProductHero.jsx        |  59 +-
+ .../customer/product-detail/productDetailApi.js    |  10 +
+ src/mocks/cart.js                                  |  24 +
+ src/pages/Customer/CartPage.jsx                    |   5 +-
+ tests/cartApi.test.js                              | 104 +++
+ tests/cartIntent.test.js                           |  20 +
+ tests/cartMappers.test.js                          |  37 +
+ tests/cartValidation.test.js                       |  20 +
+ tests/components/CartAccess.test.jsx               |  44 ++
+ tests/components/CartItemQuantity.test.jsx         |  36 +
+ tests/components/CartItemVariant.test.jsx          |  38 +
+ tests/components/CartPage.test.jsx                 |  44 ++
+ tests/components/CartRemove.test.jsx               |  26 +
+ tests/components/CartSelection.test.jsx            |  29 +
+ tests/components/ProductHeroAddToCart.test.jsx     |  81 ++
+ tests/components/VoucherPicker.test.jsx            |  35 +
+ tests/exactMoneyJson.test.js                       |  20 +
+ tests/mocks/authFixtures.js                        |  23 +
+ tests/mocks/cartApiMocks.js                        |  18 +
+ tests/mocks/cartFixtures.js                        | 146 ++++
+ tests/mocks/renderWithProviders.jsx                |  28 +
+ tests/setup.js                                     |   7 +
+ vitest.config.js                                   |  13 +
+ 70 files changed, 4488 insertions(+), 23 deletions(-)
+
+8e074a7 | 2026-11-25 | Ng Cong Kien | feat: ui and api connect for product detail screen include mock using VITE_USE_MOCKS=true in .env file
+ .../python/__pycache__/common.cpython-311.pyc      | Bin 34715 -> 34715 bytes
+ .../contracts/frontend-module.md                   |  92 +++++++
+ .../contracts/product-detail-api.md                | 132 +++++++++
+ specs/002-product-detail-api/data-model.md         | 216 +++++++++++++++
+ specs/002-product-detail-api/plan.md               | 181 +++++++++++++
+ specs/002-product-detail-api/quickstart.md         | 105 ++++++++
+ specs/002-product-detail-api/research.md           | 148 ++++++++++
+ specs/002-product-detail-api/spec.md               | 109 ++++++++
+ specs/002-product-detail-api/tasks.md              | 214 +++++++++++++++
+ src/features/customer/category/CategoryFilters.jsx |   2 +-
+ src/features/customer/category/categoryApi.js      |   3 +-
+ src/features/customer/category/useCategory.js      |  26 +-
+ .../customer/product-detail/ProductDetailPage.css  |  12 +
+ .../customer/product-detail/ProductDetailPage.jsx  |  60 +++++
+ .../customer/product-detail/ProductHero.css        |  41 +++
+ .../customer/product-detail/ProductHero.jsx        |  47 ++++
+ .../customer/product-detail/ProductHighlights.css  |   9 +
+ .../customer/product-detail/ProductHighlights.jsx  |  15 ++
+ .../customer/product-detail/ProductReviews.css     |  29 ++
+ .../customer/product-detail/ProductReviews.jsx     |  22 ++
+ .../product-detail/ProductSpecifications.css       |  20 ++
+ .../product-detail/ProductSpecifications.jsx       |  19 ++
+ .../customer/product-detail/SimilarProducts.jsx    |  10 +
+ .../customer/product-detail/productDetailApi.js    | 298 +++++++++++++++++++++
+ .../customer/product-detail/useProductDetail.js    |  89 ++++++
+ .../customer/storefront/StorefrontPage.jsx         |   6 +-
+ src/features/customer/storefront/storefrontApi.js  |   2 +-
+ src/mocks/product-detail.js                        |  32 +++
+ src/pages/Customer/ProductPage.jsx                 |   5 +-
+ tests/productDetailApi.test.js                     | 229 ++++++++++++++++
+ 30 files changed, 2156 insertions(+), 17 deletions(-)
+
+f147b33 | 2026-11-25 | Ng Cong Kien | Merge branch 'feature/user-profile-management' into feature/homepage
+c596fd9 | 2026-11-24 | Ng Cong Kien | feat: homepage and category api, missing a few element. need backend
+ src/features/customer/category/CategoryPage.css   | 14 +++++++
+ src/features/customer/category/CategoryPage.jsx   | 24 +++++++++---
+ src/features/customer/category/categoryApi.js     | 47 +++++++++++++++--------
+ src/features/customer/category/useCategory.js     |  3 +-
+ src/features/customer/storefront/storefrontApi.js | 29 +++++++++++++-
+ 5 files changed, 94 insertions(+), 23 deletions(-)
+
+6c8164a | 2026-11-20 | Ng Cong Kien | feature: ui implementation for homepage and catagory had not hook up with api, using mock info for now
+ package-lock.json                                  |  27 +++++
+ package.json                                       |   1 +
+ src/features/customer/category/ActiveFilterBar.css |  12 +++
+ src/features/customer/category/ActiveFilterBar.jsx |  18 ++++
+ src/features/customer/category/BreadcrumbNav.css   |   3 +
+ src/features/customer/category/BreadcrumbNav.jsx   |  12 +++
+ src/features/customer/category/CategoryFilters.css |  13 +++
+ src/features/customer/category/CategoryFilters.jsx |  32 ++++++
+ src/features/customer/category/CategoryHeading.css |  17 +++
+ src/features/customer/category/CategoryHeading.jsx |  27 +++++
+ src/features/customer/category/CategoryPage.css    |  38 +++++++
+ src/features/customer/category/CategoryPage.jsx    |  77 ++++++++++++++
+ .../customer/category/CategoryPagination.css       |  13 +++
+ .../customer/category/CategoryPagination.jsx       |  18 ++++
+ .../customer/category/CategoryProductGrid.css      |   2 +
+ .../customer/category/CategoryProductGrid.jsx      |  27 +++++
+ .../customer/category/FilterCheckGroup.css         |   6 ++
+ .../customer/category/FilterCheckGroup.jsx         |  23 +++++
+ .../customer/category/FilterToggleGroup.css        |  10 ++
+ .../customer/category/FilterToggleGroup.jsx        |  36 +++++++
+ .../customer/category/PriceRangeFilter.css         |   9 ++
+ .../customer/category/PriceRangeFilter.jsx         |  66 ++++++++++++
+ src/features/customer/category/categoryApi.js      |  23 +++++
+ src/features/customer/category/categoryDefault.js  |   9 ++
+ src/features/customer/category/useCategory.js      |  29 ++++++
+ src/features/customer/category/useFilterOption.js  |  12 +++
+ src/features/customer/storefront/BrandPartners.css |  17 +++
+ src/features/customer/storefront/BrandPartners.jsx |  16 +++
+ .../customer/storefront/CategorySection.css        |  22 ++++
+ .../customer/storefront/CategorySection.jsx        |  49 +++++++++
+ .../customer/storefront/DiscoveryBanner.css        |  21 ++++
+ .../customer/storefront/DiscoveryBanner.jsx        |  21 ++++
+ .../customer/storefront/FeaturedProducts.css       |  34 ++++++
+ .../customer/storefront/FeaturedProducts.jsx       |  39 +++++++
+ src/features/customer/storefront/HeroSection.css   | 114 ++++++++++++++++++++
+ src/features/customer/storefront/HeroSection.jsx   |  54 ++++++++++
+ src/features/customer/storefront/ProductCard.css   |  29 ++++++
+ src/features/customer/storefront/ProductCard.jsx   |  29 ++++++
+ .../customer/storefront/ServiceCommitments.css     |  10 ++
+ .../customer/storefront/ServiceCommitments.jsx     |  17 +++
+ .../customer/storefront/StorefrontFooter.css       |  22 ++++
+ .../customer/storefront/StorefrontFooter.jsx       |  26 +++++
+ .../customer/storefront/StorefrontPage.css         |  48 +++++++++
+ .../customer/storefront/StorefrontPage.jsx         |  81 +++++++++++++++
+ src/features/customer/storefront/storefrontApi.js  |   6 ++
+ src/features/customer/storefront/useStorefront.js  |  14 +++
+ src/hooks/useDebounce.js                           |  13 +++
+ src/mocks/category.js                              | 111 ++++++++++++++++++++
+ src/mocks/storefront.js                            | 115 +++++++++++++++++++++
+ src/pages/Customer/HomePage.jsx                    |   5 +-
+ src/pages/Customer/ProductListingPage.jsx          |   5 +-
+ 51 files changed, 1474 insertions(+), 4 deletions(-)
+
+eed4193 | 2026-11-14 | Lê Đức Thịnh | Merge pull request #5 from Adiff-git/feat/chatboxdesign
+ab5600a | 2026-11-14 | DerZz | build chat widget open/close interaction
+ src/components/CustomerLayout.jsx     |   2 +
+ src/features/assistant/ChatWidget.css | 178 ++++++++++++++++++++++++++++++++++
+ src/features/assistant/ChatWidget.jsx | 148 ++++++++++++++++++++++++++++
+ 3 files changed, 328 insertions(+)
+
+595743b | 2026-11-14 | DerZz | feat: finalize chatbox design
+ docs/SWE-150-CHATBOX-DESIGN.md | 234 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 234 insertions(+)
+
+a467a06 | 2026-11-14 | H | specs doc
+ .gitignore                                         |   5 +-
+ .../checklists/auth-security.md                    |  43 ++++
+ .../checklists/requirements.md                     |  33 +++
+ .../contracts/auth-api.md                          | 187 +++++++++++++++++
+ .../contracts/user-profile-api.md                  | 219 ++++++++++++++++++++
+ .../001-auth-user-profile-management/data-model.md | 211 +++++++++++++++++++
+ specs/001-auth-user-profile-management/plan.md     | 225 +++++++++++++++++++++
+ .../001-auth-user-profile-management/quickstart.md | 161 +++++++++++++++
+ specs/001-auth-user-profile-management/research.md | 102 ++++++++++
+ specs/001-auth-user-profile-management/review.md   |  73 +++++++
+ specs/001-auth-user-profile-management/spec.md     | 172 ++++++++++++++++
+ specs/001-auth-user-profile-management/tasks.md    | 128 ++++++++++++
+ 12 files changed, 1558 insertions(+), 1 deletion(-)
+
+633aa14 | 2026-11-13 | H | feat(auth): streamline signup form to transition directly to verification page
+ src/features/customer/auth/AuthForm.jsx   |  59 ++++++++++++---
+ src/features/customer/auth/useAuthForm.js | 121 ++++++++++++++++++++----------
+ 2 files changed, 127 insertions(+), 53 deletions(-)
+
+ce4d3a9 | 2026-11-13 | H | feat(auth): implement dedicated OTP verification screen and state machine
+ src/features/customer/auth/SignupVerifyScreen.css | 132 ++++++++++
+ src/features/customer/auth/SignupVerifyScreen.jsx | 176 +++++++++++++
+ src/features/customer/auth/useSignupVerify.js     | 301 ++++++++++++++++++++++
+ 3 files changed, 609 insertions(+)
+
+a3278d5 | 2026-11-13 | H | feat(auth): register /signup/verify route with guest protection and safe redirects
+ src/App.jsx                              | 6 ++++++
+ src/features/customer/auth/navigation.js | 2 +-
+ src/pages/Auth/SignupVerifyPage.jsx      | 6 ++++++
+ tests/navigation.test.js                 | 1 +
+ 4 files changed, 14 insertions(+), 1 deletion(-)
+
+01ef555 | 2026-11-13 | H | feat(auth): add in-memory signup session store with route-based cleanup
+ src/api/auth.js                                    |  5 +-
+ .../customer/auth/SignupSessionCleanup.jsx         | 19 ++++++
+ src/features/customer/auth/signupSessionStore.js   | 40 +++++++++++++
+ tests/signupVerify.test.js                         | 68 ++++++++++++++++++++++
+ 4 files changed, 131 insertions(+), 1 deletion(-)
+
+00c32e0 | 2026-11-13 | H | feat(profile): auto-dismiss notification banners and refine orders notice
+ src/features/customer/account/AvatarControls.jsx | 27 ++++++++++++++++++++++-
+ src/features/customer/account/useProfileForm.js  | 28 +++++++++++++++++++++++-
+ src/features/customer/orders/OrdersScreen.jsx    |  2 +-
+ 3 files changed, 54 insertions(+), 3 deletions(-)
+
+cc0b578 | 2026-11-10 | H | update git ignore
+ .gitignore            |  5 ++---
+ docs/auth-ui.md       | 45 ---------------------------------------------
+ docs/design-tokens.md | 49 -------------------------------------------------
+ 3 files changed, 2 insertions(+), 97 deletions(-)
+
+555ed91 | 2026-11-10 | H | fix(layout): extend store footer to full viewport width
+ src/components/CustomerLayout.css               | 10 ++++++++++
+ src/components/StoreFooter.css                  |  8 +++++++-
+ src/features/customer/account/AccountLayout.css |  4 +++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+
+175dc4b | 2026-11-10 | H | fix(header): align avatar field with backend profileImageUrl and handle image fallback
+ src/components/Header.jsx | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+e2c21bf | 2026-11-10 | H | fix(auth): improve Google auth error message and preserve pending signup
+ src/features/customer/auth/authValidation.js | 10 ++++++++++
+ src/features/customer/auth/useAuthForm.js    |  9 +++++----
+ tests/auth.test.js                           | 14 +++++++++++++-
+ 3 files changed, 28 insertions(+), 5 deletions(-)
+
+1751a14 | 2026-11-05 | H | feat(account): implement address book CRUD and orders preview
+ src/api/addresses.js                               |  16 +
+ src/assets/account/badge-check.svg                 |  10 +
+ src/assets/account/building-2.svg                  |   5 +
+ src/assets/account/calendar-days.svg               |   5 +
+ src/assets/account/chevron-right.svg               |   5 +
+ src/assets/account/circle-check.svg                |  10 +
+ src/assets/account/headset.svg                     |   5 +
+ src/assets/account/house.svg                       |  10 +
+ src/assets/account/info.svg                        |  10 +
+ src/assets/account/log-out.svg                     |   5 +
+ src/assets/account/mail.svg                        |   5 +
+ src/assets/account/map-pin.svg                     |   5 +
+ src/assets/account/order-item-charger.png          | Bin 0 -> 600 bytes
+ src/assets/account/order-item-iphone.png           | Bin 0 -> 1302 bytes
+ src/assets/account/package.svg                     |   5 +
+ src/assets/account/plus.svg                        |   5 +
+ src/assets/account/shield-check.svg                |   5 +
+ src/assets/account/truck.svg                       |   5 +
+ src/assets/account/x.svg                           |   5 +
+ .../customer/account/AddressBookScreen.css         | 401 +++++++++++++++++++++
+ .../customer/account/AddressBookScreen.jsx         | 251 +++++++++++++
+ src/features/customer/account/AddressCard.jsx      |  74 ++++
+ .../customer/account/AddressDeleteDialog.jsx       |  60 +++
+ .../customer/account/AddressFormDialog.jsx         | 206 +++++++++++
+ src/features/customer/account/addressValidation.js |  33 ++
+ src/features/customer/account/useAddresses.js      | 108 ++++++
+ src/features/customer/orders/OrdersScreen.css      | 397 ++++++++++++++++++++
+ src/features/customer/orders/OrdersScreen.jsx      | 241 +++++++++++++
+ src/features/customer/orders/ordersFixture.js      |  65 ++++
+ src/pages/Customer/AddressesPage.jsx               |   6 +
+ src/pages/Customer/OrdersPage.jsx                  |  13 +-
+ tests/address.test.js                              | 234 ++++++++++++
+ 32 files changed, 2196 insertions(+), 9 deletions(-)
+
+4657de5 | 2026-11-05 | H | feat(account): implement customer profile, account shell, and shared dialogs
+ src/App.jsx                                        |  74 +++--
+ src/components/Dialog.css                          |  73 +++++
+ src/components/Dialog.jsx                          | 118 +++++++
+ src/components/Header.jsx                          |  16 +-
+ src/components/StoreFooter.css                     |  99 ++++++
+ src/components/StoreFooter.jsx                     |  34 ++
+ src/features/customer/account/AccountLayout.css    |  84 +++++
+ src/features/customer/account/AccountLayout.jsx    |  50 +++
+ src/features/customer/account/AccountSecurity.css  |  13 +
+ src/features/customer/account/AccountSecurity.jsx  | 144 +++++++++
+ src/features/customer/account/AccountSidebar.css   | 188 +++++++++++
+ src/features/customer/account/AccountSidebar.jsx   | 113 +++++++
+ src/features/customer/account/AvatarControls.jsx   |  65 ++++
+ .../customer/account/LogoutConfirmDialog.css       |  45 +++
+ .../customer/account/LogoutConfirmDialog.jsx       |  33 ++
+ .../customer/account/LogoutConfirmationContext.js  |   4 +
+ .../account/LogoutConfirmationProvider.jsx         |  46 +++
+ src/features/customer/account/ProfileScreen.css    | 345 +++++++++++++++++++++
+ src/features/customer/account/ProfileScreen.jsx    | 302 ++++++++++++++++++
+ src/features/customer/account/accountUtils.js      |   8 +
+ src/features/customer/account/profileValidation.js | 120 +++++++
+ .../customer/account/useLogoutConfirmation.js      |  11 +
+ src/features/customer/account/useProfileForm.js    | 151 +++++++++
+ src/pages/Customer/ProfileInfoPage.jsx             |  13 +-
+ tests/profile.test.js                              | 237 ++++++++++++++
+ 25 files changed, 2342 insertions(+), 44 deletions(-)
+
+f3b9d36 | 2026-11-05 | H | feat(dev): support email verification, OAuth, and address mock in Vite plugin
+ dev/mockApiPlugin.js  | 597 +++++++++++++++++++++++++++++++++++++++++---------
+ tests/mockApi.test.js |  66 ++++--
+ 2 files changed, 539 insertions(+), 124 deletions(-)
+
+3acae53 | 2026-11-05 | H | feat(auth): update authentication forms, validation, and AuthProvider
+ src/components/GuestRoute.jsx                |   2 +
+ src/features/customer/auth/AuthForm.jsx      |  33 +++-
+ src/features/customer/auth/AuthProvider.jsx  | 265 +++++++++------------------
+ src/features/customer/auth/AuthScreen.css    |  13 ++
+ src/features/customer/auth/authValidation.js |   5 +-
+ src/features/customer/auth/navigation.js     |   2 +-
+ src/features/customer/auth/useAuthForm.js    | 165 +++++++++--------
+ tests/auth.test.js                           |   2 +-
+ 8 files changed, 215 insertions(+), 272 deletions(-)
+
+1d46692 | 2026-11-05 | H | feat(auth): implement Google OAuth PKCE flow and callback
+ src/features/customer/auth/googleFlow.js |  96 +++++++++++++++++
+ src/main.jsx                             |   4 +-
+ src/pages/Auth/GoogleCallbackPage.jsx    |  28 +++++
+ tests/identity.test.js                   | 172 +++++++++++++++++++++++++++++++
+ 4 files changed, 299 insertions(+), 1 deletion(-)
+
+1b70eb8 | 2026-11-05 | H | feat(auth): add OpenAPI authentication and identity endpoints
+ src/api/auth.js     | 53 +++++++++++++++++++++++++----------------------------
+ src/api/identity.js | 17 +++++++++++++++++
+ src/api/media.js    | 17 +++++++++++++++++
+ src/api/profile.js  | 17 +++++++++++++++++
+ 4 files changed, 76 insertions(+), 28 deletions(-)
+
+216fd55 | 2026-11-05 | H | feat(api): enhance HTTP client, token store, and session transport
+ .gitignore            |   6 ++-
+ package.json          |   1 +
+ src/api/client.js     | 107 +++++++++++++++++++++++++++++---------------------
+ src/api/tokenStore.js |  18 +++++++++
+ vite.config.js        |   7 +++-
+ 5 files changed, 93 insertions(+), 46 deletions(-)
+
+82db894 | 2026-11-05 | H | fix(api): prevent stale refresh rejection from clearing new session
+ src/api/client.js  | 11 ++++---
+ tests/auth.test.js | 85 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 92 insertions(+), 4 deletions(-)
+
+5f5bb08 | 2026-11-05 | H | fix(auth): redirect to home page immediately after login and signup
+ src/features/customer/auth/AuthForm.jsx     | 26 ++------------------------
+ src/features/customer/auth/AuthProvider.jsx |  2 --
+ src/features/customer/auth/useAuthForm.js   | 27 ++++++++++++++++++---------
+ 3 files changed, 20 insertions(+), 35 deletions(-)
+
+340ae18 | 2026-11-04 | H | feat(auth): update login and signup to use email and add google button
+ dev/mockApiPlugin.js                         |  32 ++--
+ src/api/auth.js                              |   8 +-
+ src/assets/auth/google.svg                   |  13 ++
+ src/assets/auth/product.png                  | Bin 1061 -> 53201 bytes
+ src/features/customer/auth/AuthFooter.jsx    |  16 +-
+ src/features/customer/auth/AuthForm.jsx      |  25 ++-
+ src/features/customer/auth/AuthScreen.css    | 266 +++++++++++++++++++++++----
+ src/features/customer/auth/AuthScreen.jsx    |  10 +-
+ src/features/customer/auth/authValidation.js |  63 ++++---
+ src/features/customer/auth/useAuthForm.js    |   6 +-
+ tests/auth.test.js                           |  22 ++-
+ tests/mockApi.test.js                        |   8 +-
+ 12 files changed, 363 insertions(+), 106 deletions(-)
+
+8ff82f0 | 2026-11-04 | H | test: add tests for navigation and mock api
+ tests/mockApi.test.js    | 290 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/navigation.test.js |  45 ++++++++
+ 2 files changed, 335 insertions(+)
+
+049632f | 2026-11-04 | H | feat(dev): add mock api for local development
+ .env.example         |   6 +
+ dev/mockApiPlugin.js | 441 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ vite.config.js       |  29 +++-
+ 3 files changed, 469 insertions(+), 7 deletions(-)
+
+23729b1 | 2026-11-04 | H | feat(layout): add header with user profile dropdown
+ src/components/AuthLayout.jsx             |  22 +-
+ src/components/CustomerLayout.css         |  50 +----
+ src/components/CustomerLayout.jsx         |  36 +---
+ src/components/Header.css                 | 336 ++++++++++++++++++++++++++++++
+ src/components/Header.jsx                 | 209 +++++++++++++++++++
+ src/features/customer/auth/AuthHeader.jsx |  33 +--
+ src/main.jsx                              |  21 +-
+ 7 files changed, 590 insertions(+), 117 deletions(-)
+
+bb52b77 | 2026-11-04 | H | feat(routes): add protected routes and redirect guest
+ src/App.jsx                               | 71 +++++++++++++++++--------------
+ src/components/AdminBoundary.jsx          | 23 ++++++++++
+ src/components/GuestRoute.jsx             | 51 ++++++++++++++++++++++
+ src/components/ProtectedRoute.css         | 67 +++++++++++++++++++++++++++++
+ src/components/ProtectedRoute.jsx         | 45 ++++++++++++++++++++
+ src/features/customer/auth/AuthScreen.jsx | 39 ++++++++++-------
+ src/features/customer/auth/navigation.js  | 64 ++++++++++++++++++++++++++++
+ 7 files changed, 312 insertions(+), 48 deletions(-)
+
+84d15cc | 2026-11-04 | H | feat(auth): add auth provider and connect with auth forms
+ src/features/customer/auth/AuthForm.jsx     | 139 ++++++++++++++----
+ src/features/customer/auth/AuthProvider.jsx | 216 ++++++++++++++++++++++++++++
+ src/features/customer/auth/authContext.js   |   4 +
+ src/features/customer/auth/useAuthForm.js   | 110 +++++++++-----
+ src/hooks/useAuth.js                        |  11 ++
+ 5 files changed, 414 insertions(+), 66 deletions(-)
+
+6bdebd1 | 2026-11-04 | H | feat(api): update token store and api client for session handling
+ src/api/auth.js       | 29 ++++++++++------
+ src/api/client.js     | 91 +++++++++++++++++++++++++++++++++------------------
+ src/api/tokenStore.js | 58 +++++++++++++++++++++++++++-----
+ 3 files changed, 128 insertions(+), 50 deletions(-)
+
+4454571 | 2026-11-03 | H | test(auth): add credentials validation tests and document figma adaptation
+ docs/auth-ui.md    | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/auth.test.js | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+
+2d025dc | 2026-11-03 | H | feat(auth): integrate login and signup pages with auth screens
+ src/pages/Auth/LoginPage.jsx  | 11 +++--------
+ src/pages/Auth/SignupPage.jsx | 11 +++--------
+ 2 files changed, 6 insertions(+), 16 deletions(-)
+
+2aad16d | 2026-11-03 | H | feat(auth): implement auth screen, form validation, and state hook
+ src/features/customer/auth/AuthFooter.jsx    | 29 ++++++++++++
+ src/features/customer/auth/AuthForm.jsx      | 70 ++++++++++++++++++++++++++++
+ src/features/customer/auth/AuthHeader.jsx    | 32 +++++++++++++
+ src/features/customer/auth/AuthScreen.css    | 52 +++++++++++++++++++++
+ src/features/customer/auth/AuthScreen.jsx    | 33 +++++++++++++
+ src/features/customer/auth/PasswordField.jsx | 17 +++++++
+ src/features/customer/auth/authValidation.js | 28 +++++++++++
+ src/features/customer/auth/useAuthForm.js    | 59 +++++++++++++++++++++++
+ 8 files changed, 320 insertions(+)
+
+3622a35 | 2026-11-03 | H | feat(api): support session persistence policy and display name update
+ src/api/auth.js       | 16 +++++++++-------
+ src/api/client.js     |  6 +++---
+ src/api/tokenStore.js | 23 +++++++++++++++--------
+ 3 files changed, 27 insertions(+), 18 deletions(-)
+
+8fdb00d | 2026-11-03 | H | feat(ui): add shared button, form field, and auth layout components
+ src/assets/auth/bag.svg       |   5 +++
+ src/assets/auth/check.svg     |   5 +++
+ src/assets/auth/eye.svg       |   5 +++
+ src/assets/auth/grid.svg      |   5 +++
+ src/assets/auth/logo.png      | Bin 0 -> 289982 bytes
+ src/assets/auth/product.png   | Bin 0 -> 1061 bytes
+ src/assets/auth/search.svg    |   5 +++
+ src/assets/auth/user.svg      |   5 +++
+ src/components/AuthLayout.css |  86 +++++++++++++++++++++---------------------
+ src/components/AuthLayout.jsx |  35 ++++-------------
+ src/components/Button.css     |  30 +++++++++++++++
+ src/components/Button.jsx     |  12 ++++++
+ src/components/FormField.css  |  30 +++++++++++++++
+ src/components/FormField.jsx  |  22 +++++++++++
+ 14 files changed, 175 insertions(+), 70 deletions(-)
+
+29bfc92 | 2026-11-03 | H | feat(styles): add figma design tokens, typography, and css variables
+ docs/design-tokens.md |  49 ++++++++++
+ index.html            |   6 ++
+ src/index.css         | 244 ++++++++++++++++++++++++++++++++++----------------
+ 3 files changed, 224 insertions(+), 75 deletions(-)
+
+376fbd5 | 2026-10-31 | DerZz | add git log
+ git_log.txt | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+45d3d1c | 2026-10-30 | Ng Cong Kien | feat: implement the api layer, with api endpoint for auth
+ src/api/auth.js       |  30 +++++++++++++
+ src/api/client.js     | 121 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/api/tokenStore.js |  16 +++++++
+ 3 files changed, 167 insertions(+)
+
+b62b3a8 | 2026-10-27 | Nguyễn Công Kiên | Merge pull request #1 from Adiff-git/chore/add-speckit
+c7ca273 | 2026-10-26 | Ng Cong Kien | chore: add speckit setup and constitution
+ .opencode/commands/speckit.analyze.md              | 251 +++++++
+ .opencode/commands/speckit.checklist.md            | 375 ++++++++++
+ .opencode/commands/speckit.clarify.md              | 287 ++++++++
+ .opencode/commands/speckit.constitution.md         | 175 +++++
+ .opencode/commands/speckit.converge.md             | 275 +++++++
+ .opencode/commands/speckit.implement.md            | 218 ++++++
+ .opencode/commands/speckit.plan.md                 | 166 +++++
+ .opencode/commands/speckit.specify.md              | 345 +++++++++
+ .opencode/commands/speckit.tasks.md                | 216 ++++++
+ .opencode/commands/speckit.taskstoissues.md        | 110 +++
+ .specify/.gitignore                                |  14 +
+ .specify/init-options.json                         |   9 +
+ .specify/integration.json                          |  15 +
+ .specify/integrations/opencode.manifest.json       |  17 +
+ .specify/integrations/speckit.manifest.json        |  25 +
+ .specify/memory/.constitution-template.json        |   4 +
+ .specify/memory/constitution.md                    | 130 ++++
+ .../scripts/powershell/check-prerequisites.ps1     | 194 +++++
+ .specify/scripts/powershell/common.ps1             | 813 +++++++++++++++++++++
+ .specify/scripts/powershell/create-new-feature.ps1 | 357 +++++++++
+ .specify/scripts/powershell/resolve-template.ps1   |  38 +
+ .specify/scripts/powershell/setup-plan.ps1         |  90 +++
+ .specify/scripts/powershell/setup-tasks.ps1        |  93 +++
+ .../python/__pycache__/common.cpython-311.pyc      | Bin 0 -> 34715 bytes
+ .specify/scripts/python/check_prerequisites.py     | 300 ++++++++
+ .specify/scripts/python/common.py                  | 721 ++++++++++++++++++
+ .specify/scripts/python/create_new_feature.py      | 466 ++++++++++++
+ .specify/scripts/python/resolve_template.py        |  64 ++
+ .specify/scripts/python/setup_plan.py              | 117 +++
+ .specify/scripts/python/setup_tasks.py             | 176 +++++
+ .specify/templates/checklist-template.md           |  45 ++
+ .specify/templates/constitution-template.md        |  50 ++
+ .specify/templates/plan-template.md                | 113 +++
+ .specify/templates/spec-template.md                | 131 ++++
+ .specify/templates/tasks-template.md               | 252 +++++++
+ .specify/workflows/speckit/workflow.yml            |  74 ++
+ .specify/workflows/workflow-registry.json          |  13 +
+ 37 files changed, 6739 insertions(+)
+
+777b021 | 2026-10-25 | Ng Cong Kien | chore: routing setup
+ src/App.jsx                                       | 43 +++++++++++++++++++--
+ src/components/AdminLayout.css                    | 46 +++++++++++++++++++++++
+ src/components/AdminLayout.jsx                    | 36 ++++++++++++++++++
+ src/components/AuthLayout.css                     | 46 +++++++++++++++++++++++
+ src/components/{Layout.jsx => AuthLayout.jsx}     |  6 +--
+ src/components/{Layout.css => CustomerLayout.css} |  0
+ src/components/CustomerLayout.jsx                 | 36 ++++++++++++++++++
+ src/pages/{ => Admin}/AdminPage.jsx               |  0
+ src/pages/Admin/AdminProductPage.jsx              | 10 +++++
+ src/pages/Auth/ForgotPassPage.jsx                 | 10 +++++
+ src/pages/Auth/LoginPage.jsx                      | 10 +++++
+ src/pages/Auth/ResetPassPage.jsx                  | 10 +++++
+ src/pages/Auth/SignupPage.jsx                     | 10 +++++
+ src/pages/Customer/CartPage.jsx                   | 10 +++++
+ src/pages/Customer/CheckoutPage.jsx               | 10 +++++
+ src/pages/{ => Customer}/HomePage.jsx             |  0
+ src/pages/Customer/NotFoundPage.jsx               | 10 +++++
+ src/pages/Customer/OrdersPage.jsx                 | 10 +++++
+ src/pages/Customer/ProductListingPage.jsx         | 10 +++++
+ src/pages/Customer/ProductPage.jsx                | 10 +++++
+ src/pages/Customer/ProfileInfoPage.jsx            | 10 +++++
+ 21 files changed, 326 insertions(+), 7 deletions(-)
