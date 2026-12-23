@@ -36,7 +36,7 @@ flowchart LR
         uc004(["UC-004 Verify Email"])
         uc005(["UC-005 Reset Password"])
         uc006(["UC-006 Change Password"])
-        uc007(["UC-007 Login with Google [Optional]"])
+        uc007(["UC-007 Login with Google"])
     end
 
     guest --- uc001
@@ -67,7 +67,7 @@ flowchart LR
     subgraph system["Chạm Tech — Profile Management"]
         uc009(["UC-009 Manage Profile"])
         uc010(["UC-010 Manage Shipping Addresses"])
-        uc011(["UC-011 Delete Account [Optional]"])
+        uc011(["UC-011 Delete Account"])
     end
 
     customer --- uc009
@@ -92,10 +92,10 @@ flowchart LR
         uc014(["UC-014 Filter & Sort Products"])
         uc015(["UC-015 View Product Details"])
         uc016(["UC-016 Compare Products"])
-        uc017(["UC-017 View Product Promotions [Optional]"])
-        uc018(["UC-018 View Recently Viewed Products [Optional]"])
+        uc017(["UC-017 View Product Promotions"])
+        uc018(["UC-018 View Recently Viewed Products"])
         uc019(["UC-019 View Homepage Recommendations"])
-        uc020(["UC-020 View Personalized Recommendations [Optional]"])
+        uc020(["UC-020 View Personalized Recommendations"])
     end
 
     guest -->|"Generalization"| visitor
@@ -126,7 +126,7 @@ flowchart LR
     subgraph system["Chạm Tech — Shopping Cart"]
         uc023(["UC-023 Manage Shopping Cart"])
         vouchers(["UC-060 Manage Cart Voucher"])
-        uc024(["UC-024 Apply Discount Code [Optional]"])
+        uc024(["UC-024 Apply Discount Code"])
     end
 
     customer --- uc023
@@ -242,8 +242,8 @@ flowchart LR
     visitor["Catalog Visitor (abstract)"]
 
     subgraph system["Chạm Tech — Review & Rating"]
-        uc045(["UC-045 View Product Reviews & Ratings [Optional]"])
-        uc046(["UC-046 Manage Product Reviews & Ratings [Optional]"])
+        uc045(["UC-045 View Product Reviews & Ratings"])
+        uc046(["UC-046 Manage Product Reviews & Ratings"])
         myReviews(["UC-064 View My Reviews & Comments"])
         productDetails(["UC-015 View Product Details (reference)"])
         orderDetails(["UC-039 View Order History & Details (reference)"])
@@ -273,9 +273,9 @@ flowchart LR
     subgraph system["Chạm Tech — Store Administration"]
         uc047(["UC-047 Manage Store Settings & Homepage Content"])
         uc048(["UC-048 Manage Customer Accounts"])
-        uc049(["UC-049 Manage Promotions & Vouchers [Optional]"])
+        uc049(["UC-049 Manage Promotions & Vouchers"])
         uc050(["UC-050 Moderate Product Reviews [Optional] [Deferred]"])
-        uc051(["UC-051 View Sales Statistics [Optional]"])
+        uc051(["UC-051 View Sales Statistics"])
     end
 
     admin --- uc047
