@@ -16,7 +16,7 @@ Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguy
 
 The system boundary contains frontend, backend, and shopping-agent behavior. Actor associations use solid lines. Generalization points from the specialized actor to the shared actor. `«include»` points to behavior required for a successful base flow. `«extend»` points from conditional behavior to its base use case. A node marked `reference` repeats a use case from another group to show a relationship.
 
-`[Optional]` denotes specification priority. `[Deferred]` denotes delivery status. Neither label establishes implementation. Frontend evidence is summarized under each diagram.
+Frontend evidence is summarized under each diagram.
 
 ## FG-01 — Authentication
 Performed by: Phan Thị Thanh Huyền, Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
@@ -53,7 +53,7 @@ flowchart LR
     uc001 -.->|"«include» for email registration"| uc004
 ```
 
-Verification is required to complete the documented email registration flow. The PA3 UC-004 priority field says Optional and needs reconciliation with that requirement. Signed-in Customers can also initiate email verification from account security in the inspected frontend. That path needs to be reconciled with the registration-specific UC-004 and the profile specification. The reset entry point is signed out. The UC-005 specification also lists Customer, whose role in that recovery flow needs confirmation.
+Verification is required to complete the documented email registration flow. Signed-in Customers can also initiate email verification from account security in the inspected frontend. That path needs to be reconciled with the registration-specific UC-004 and the profile specification. The reset entry point is signed out. The UC-005 specification also lists Customer, whose role in that recovery flow needs confirmation.
 
 **Frontend evidence.** Registration, confirmation, password login, logout, password change, and Google sign-in have API-wired paths. Recovery pages are placeholders. Administrator login routing remains unverified.
 
@@ -184,7 +184,6 @@ flowchart LR
         uc035(["UC-035 Manage Product Images"])
         uc036(["UC-036 Manage Product Specifications"])
         uc037(["UC-037 Manage Product Stock"])
-        uc038(["UC-038 Import Product Data [Optional] [Deferred]"])
     end
 
     admin --- uc030
@@ -192,13 +191,12 @@ flowchart LR
     admin --- uc032
     admin --- uc033
     admin --- uc037
-    admin --- uc038
     uc034 -.->|"«extend» when editing variants or prices"| uc031
     uc035 -.->|"«extend» when editing images"| uc031
     uc036 -.->|"«extend» when editing specifications"| uc034
 ```
 
-**Implementation evidence (Frontend & Backend).** `UC-030` through `UC-037` are all live API-wired and `ROLE_ADMIN`-protected in `CatalogSecurityConfiguration`: `UC-030` (`AdminSalesController` `/api/admin/sales/overview`, `LiveProductOverviewScreen`), `UC-031` (`AdminProductController`, `LiveProductsScreen`, `LiveProductEditor`), `UC-032` (`AdminCategoryController`, `LiveTaxonomyScreen`), `UC-033` (`AdminBrandController`, `LiveTaxonomyScreen`), `UC-034` & `UC-036` (`AdminVariantController`, `LiveVariantPanel` — typed `schema_version: 1` technical specifications are edited per variant inside the product editor), `UC-035` (`AdminGalleryController`, `ProductImageController`, `LiveGalleryPanel`), and `UC-037` (`AdminInventoryReadController`, `AdminInventoryMutationController`, `LiveInventoryScreen`, `LiveStockDialog`). `UC-038 Import Product Data` remains unimplemented on the live Backend (`/admin/products/import` renders `LivePendingScreen`, with `ImportScreen.jsx` available only in DEV mock mode).
+**Implementation evidence (Frontend & Backend).** `UC-030` through `UC-037` are all live API-wired and `ROLE_ADMIN`-protected in `CatalogSecurityConfiguration`: `UC-030` (`AdminSalesController` `/api/admin/sales/overview`, `LiveProductOverviewScreen`), `UC-031` (`AdminProductController`, `LiveProductsScreen`, `LiveProductEditor`), `UC-032` (`AdminCategoryController`, `LiveTaxonomyScreen`), `UC-033` (`AdminBrandController`, `LiveTaxonomyScreen`), `UC-034` & `UC-036` (`AdminVariantController`, `LiveVariantPanel` — typed `schema_version: 1` technical specifications are edited per variant inside the product editor), `UC-035` (`AdminGalleryController`, `ProductImageController`, `LiveGalleryPanel`), and `UC-037` (`AdminInventoryReadController`, `AdminInventoryMutationController`, `LiveInventoryScreen`, `LiveStockDialog`).
 
 ## FG-07 — Order Management
 Performed by: Trịnh Văn Thành, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
@@ -259,7 +257,7 @@ flowchart LR
     uc046 -.->|"«extend» when an eligible purchaser selects Review"| orderDetails
 ```
 
-Customers can submit a rating, comment and photos for an eligible item in a completed order. From My Reviews, they can view their own ratings, comments and photos, then edit or delete a review. UC-050 covers moderation after submission.
+Customers can submit a rating, comment and photos for an eligible item in a completed order. From My Reviews, they can view their own ratings, comments and photos, then edit or delete a review.
 
 **Frontend evidence.** Product pages load public reviews and rating summaries. Order details support review submission, and My Reviews provides links to the associated products and orders. Only development builds preview review submission for pending orders.
 
@@ -274,18 +272,16 @@ flowchart LR
         uc047(["UC-047 Manage Store Settings & Homepage Content"])
         uc048(["UC-048 Manage Customer Accounts"])
         uc049(["UC-049 Manage Promotions & Vouchers"])
-        uc050(["UC-050 Moderate Product Reviews [Optional] [Deferred]"])
         uc051(["UC-051 View Sales Statistics"])
     end
 
     admin --- uc047
     admin --- uc048
     admin --- uc049
-    admin --- uc050
     admin --- uc051
 ```
 
-**Implementation evidence (Frontend & Backend).** `UC-047` (`AdminStoreSettingsController` `/api/admin/store-settings`, `LiveSettingsScreen`), `UC-048` (`AdminCustomerController` `/api/admin/customers/**` suspend/reactivate + `AdminPointsController` `/api/admin/users/{userId}/points/**` loyalty-points cash-out, `LiveCustomersScreen`), `UC-049` (`AdminVoucherController` `/api/admin/vouchers/**`, `LiveVouchersScreen`), and `UC-051` (`AdminSalesController` `/api/admin/sales/statistics` & CSV `/export` + `BehaviorController` `/api/admin/behavior/overview`, `LiveStatisticsScreen`) are all live API-wired and `ROLE_ADMIN`-protected. `UC-050 Moderate Product Reviews` was dropped from the Admin workspace (`Frontend-SWE` commits `242488e`, `2206b75`) and has no Backend admin moderation endpoint (`ReviewController` exposes only customer `/api/me/reviews` operations).
+**Implementation evidence (Frontend & Backend).** `UC-047` (`AdminStoreSettingsController` `/api/admin/store-settings`, `LiveSettingsScreen`), `UC-048` (`AdminCustomerController` `/api/admin/customers/**` suspend/reactivate + `AdminPointsController` `/api/admin/users/{userId}/points/**` loyalty-points cash-out, `LiveCustomersScreen`), `UC-049` (`AdminVoucherController` `/api/admin/vouchers/**`, `LiveVouchersScreen`), and `UC-051` (`AdminSalesController` `/api/admin/sales/statistics` & CSV `/export` + `BehaviorController` `/api/admin/behavior/overview`, `LiveStatisticsScreen`) are all live API-wired and `ROLE_ADMIN`-protected.
 
 ## FG-10 — AI Chatbot & Shopping Automation
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
@@ -304,13 +300,11 @@ flowchart LR
         uc056(["UC-056 Manage Shopping Cart via AI"])
         uc057(["UC-057 Prepare Checkout via AI"])
         uc058(["UC-058 Ask AI About Order Status"])
-        uc059(["UC-059 Manage AI Conversation History [Optional] [Deferred]"])
     end
 
     guest -->|"Generalization"| visitor
     customer -->|"Generalization"| visitor
     visitor --- uc052
-    customer --- uc059
     uc053 -.->|"«extend» on a search request"| uc052
     uc054 -.->|"«extend» on a recommendation request"| uc052
     uc055 -.->|"«extend» on a comparison request"| uc052
@@ -319,8 +313,8 @@ flowchart LR
     uc058 -.->|"«extend» on an owned-order status request (Customer)"| uc052
 ```
 
-Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Server-side conversation history management (`UC-059`) remains deferred because the AI chat API is stateless (`session_id` is echoed and the client supplies `history` per turn).
+Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Guests and signed-in Customers can review the current conversation, resume it after refreshing the same tab, or clear it to start a new chat (`UC-059`). This use case excludes browsing saved conversations across sessions.
 
-**Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx` and `assistantApi.js`. `UC-059` remains `[Optional] [Deferred]` without server-side persistence.
+**Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx` and `assistantApi.js`. For `UC-059`, `ChatWidget.jsx` stores one conversation per guest or customer key in `sessionStorage`. The **Làm mới** button clears the current conversation.
 
 

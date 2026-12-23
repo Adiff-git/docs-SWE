@@ -428,7 +428,7 @@ Evidence: This conversation; shared Google Doc, PA4 → AI Usage Report PA4.
 The records above describe AI assistance evidenced in this conversation and technical outcomes reported back from Codex; they are not independent inspection of every repository change. Agent-reported full-test counts refer to one reported unrestricted run and are not summed with earlier focused tests. T031 remained pending; no confirmed demo/production rollout is recorded. Git commit, push, PR approval and merge status should be verified from actual Git history before submission.  
 Before submission: Gia should review the personal declaration, attach original Codex prompt/output or repository evidence as required by the course, check any exact session timestamps or model/version metadata, and obtain independent reviewer confirmation. This entry does not substitute for frontend end-to-end evidence or other members' AI logs.
 
-# PA5 AI Usage Notes — Nguyen Cong Kien
+# PA5 AI Usage Notes — Nguyễn Công Kiên
 
 ## 1\. AI Usage Declaration
 
