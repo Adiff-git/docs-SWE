@@ -300,13 +300,11 @@ flowchart LR
         uc056(["UC-056 Manage Shopping Cart via AI"])
         uc057(["UC-057 Prepare Checkout via AI"])
         uc058(["UC-058 Ask AI About Order Status"])
-        uc059(["UC-059 Manage AI Conversation History"])
     end
 
     guest -->|"Generalization"| visitor
     customer -->|"Generalization"| visitor
     visitor --- uc052
-    visitor --- uc059
     uc053 -.->|"«extend» on a search request"| uc052
     uc054 -.->|"«extend» on a recommendation request"| uc052
     uc055 -.->|"«extend» on a comparison request"| uc052
