@@ -5,7 +5,7 @@
 **Functional Group / Use Cases:** `FG-10` (`UC-052`–`UC-059`), `UC-019` (Recommendations), and Product Detail AI Review Summary  
 **Assigned Owner:** Lê Đức Thịnh  
 **Peer Reviewers:** Nguyễn Hoàng Gia, Trịnh Văn Thành  
-**Last Updated:** December 21, 2026  
+**Last Updated:** December 24, 2026  
 **Performed by:** Lê Đức Thịnh | **Reviewed by:** Nguyễn Hoàng Gia, Trịnh Văn Thành | **Edited by:** Lê Đức Thịnh
 
 ---
@@ -34,12 +34,12 @@ In accordance with PA5 Test Plan policy, Spec Kit rules and automated tests for 
 ## 2. Test Cases and Test Execution Results (FG-10 & UC-019)
 
 **Execution Environment:**  
-- `AI-SWE`: branch `feat/bundle-planner-multimodal` (commits `dd54fcf`, `5fc0910`, `00b99e0`), Python 3.12 + FastAPI (`http://127.0.0.1:8000`), `gpt-4.1-mini`.  
-- `Backend-SWE`: `main` (`61daa0c`, `demo-v10`, Flyway V55, `http://127.0.0.1:18081`).  
-- `Frontend-SWE`: branch `feat/bundle-planner-multimodal` (commits `47c3f9e`, `5f8dd5d`, `73b14be`), Vite + React (`http://localhost:5173/`).
+- `AI-SWE`: `main` @ `07064c8` (Python 3.12 + FastAPI, `http://127.0.0.1:8000`, `gpt-4.1-mini`).  
+- `Backend-SWE`: `main` @ `6072c1e` (`demo-v13`, Flyway V57, `http://127.0.0.1:18081`, forwards `quickReplies` per PR #62).  
+- `Frontend-SWE`: `main` @ `7314188` (Vite + React, `http://localhost:5173/`).
 
 **Automated Baseline Checks:**  
-- `AI-SWE`: `uv run ruff check .` (0 errors), `uv run ruff format --check .` (clean), `tests/test_bundle_and_multimodal.py` (5/5), `tests/test_review_summary.py` (2/2), `tests/test_agent_tools.py` + `tests/test_shopping_actions.py` (31/31), `tests/test_shopping_pipeline.py` (passed), `tests/test_backend_products.py` + `tests/test_tools.py` (passed), `scripts/evaluate_agent.py` (9/9 deterministic prior to branch additions).  
+- `AI-SWE`: `uv run ruff check .` (0 errors), `uv run ruff format --check .` (105 files clean), `uv run pytest -q` (**504 passed, 1 warning**), `scripts/evaluate_agent.py` (9/9 `AUTOMATED_PASS`).  
 - `Frontend-SWE`: `npx eslint` (0 errors on assistant & product detail files), `npx vitest run tests/components/ChatWidget.test.jsx` (**11/11 passed**).
 
 | Test Case ID | Use Case | Title | Preconditions | Test Steps | Expected Result | Execution Date | Status | Actual Result | Linked Bug ID |
@@ -71,3 +71,5 @@ In accordance with PA5 Test Plan policy, Spec Kit rules and automated tests for 
 | `BUG-AI-04` | Medium | `Frontend-SWE` (`categoryDefault.js`, `PriceRangeFilter.jsx`, `CategoryPage.jsx`) | Default `minPrice` was hardcoded to `15000000`, so `15tr–20tr` filter omitted `minPrice` from API request and returned items under `15tr`. | Changed default `minPrice` to `0` across category filter defaults and active-chip comparisons. | `73b14be`; `eslint` 0 errors. | Fixed |
 | `BUG-AI-05` | Low | `Frontend-SWE` (`ChatWidget.jsx`, `assistantApi.js`) | Chat used `sessionStorage` (lost on tab close/network reset) and displayed internal `"Đã tra cứu Backend..."` prefixes to shoppers. | Migrated to `localStorage`, added `stripInternalCatalogNotice` (JSON & SSE), widened expanded panel to `860px × 88vh`. | `47c3f9e`, `73b14be`; `ChatWidget.test.jsx` 11/11. | Fixed |
 | `BUG-AI-06` | Medium | `Frontend-SWE` (`ChatWidget.jsx`, `assistantApi.js`) | Express Checkout navigated to `/checkout` with previously selected cart items still selected, causing unintended multi-item checkout. | Added default-checked **"Chỉ thanh toán sản phẩm này"** option that clears old selections before adding/re-selecting the requested item. | `47c3f9e`; `ChatWidget.test.jsx` 11/11. | Fixed |
+| `BUG-AI-07` | High | `AI-SWE` (`system.py`) | Agent answered non-shopping / off-topic questions (e.g., *"giảng cho tôi về linked list"*) without refusing. | Added strict scope guard in `system.py` refusing off-topic prompts in 1–2 sentences and steering back with `Gợi ý chọn nhanh:`. | `07064c8`; live verified against `/api/chat`. | Fixed |
+| `BUG-AI-08` | Low | `AI-SWE` (`review_summary.py`, `service.py`) & `Frontend-SWE` (`ChatWidget.css`) | Review summary occasionally emitted literal `"! []"` pill; ambiguous `"Tư vấn giúp mình"` had empty `quickReplies`; compact header wrapped awkwardly with 3 buttons. | Filtered empty/placeholder bullets in `_clean_bullets`, added fallback `quick_replies` for unverified `?` replies, and enforced `flex-wrap: nowrap` / ellipsis on compact header. | `07064c8`, `7314188`; live & unit verified. | Fixed |

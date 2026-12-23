@@ -1,3 +1,163 @@
+6072c1e | 2026-12-23 | Trịnh Văn Thành | Merge pull request #62 from Adiff-git/fix/pa5-bug01-bug06-csv-and-chat-quick-replies
+337c46b | 2026-12-23 | Nguyen Hoang Gia | fix(api,chat): return 406 on unacceptable Accept header and forward AI quickReplies
+ .../java/com/example/demo/chat/ChatAiClient.java   | 22 +++++++++++++++++-
+ .../java/com/example/demo/chat/ChatContract.java   | 27 +++++++++++++++++++---
+ .../java/com/example/demo/chat/ChatService.java    |  3 ++-
+ .../common/exception/GlobalExceptionHandler.java   |  5 ++++
+ 4 files changed, 52 insertions(+), 5 deletions(-)
+
+11c00a9 | 2026-12-21 | Trịnh Văn Thành | Merge pull request #61 from Adiff-git/draft/version-1
+5c48143 | 2026-12-21 | Trịnh Văn Thành | Merge branch 'main' into draft/version-1
+70c6d06 | 2026-12-21 | TrinhThanh-25 | Merge origin/draft/version-1 into local draft/version-1
+03fc3ce | 2026-12-21 | TrinhThanh-25 | Use demo-v13 bootstrap artifact and update auth/catalog changes
+ .env.example                                       |   2 +-
+ .../demo/auth/config/GoogleOidcConfiguration.java  |   6 +-
+ .../auth/config/IdentitySecurityConfiguration.java |   8 +-
+ .../auth/controller/InitialPasswordController.java |  15 ++-
+ .../GoogleReauthenticationAttemptRequest.java      |   2 +-
+ .../auth/dto/request/InitialPasswordRequest.java   |   4 +-
+ .../auth/exception/IdentityExceptionHandler.java   |   2 +-
+ .../demo/auth/service/InitialPasswordService.java  |   4 +-
+ .../service/impl/GoogleAttemptServiceImpl.java     |   5 +-
+ .../impl/GoogleReauthenticationServiceImpl.java    |   3 +-
+ .../service/impl/InitialPasswordServiceImpl.java   | 108 +++++++++++++++++----
+ .../auth/service/impl/PasswordResetMailer.java     |  20 +++-
+ .../service/impl/PasswordResetRateLimiter.java     |   9 ++
+ .../service/impl/PasswordResetTokenService.java    |   4 +-
+ .../repository/CatalogApplicabilitySql.java        |  26 +++--
+ .../catalog/repository/CatalogTaxonomyQueries.java |   2 +-
+ .../GoogleConnectionAttemptValidatorTest.java      |   2 +-
+ .../repository/CatalogApplicabilitySqlTest.java    |  15 ++-
+ .../example/demo/e2e/GoogleConnectionFlowIT.java   |  95 ++++++++++++++----
+ specs/006-email-google-auth/contracts/http.md      |   6 +-
+ tools/demo-bootstrap/README.md                     |  30 ++++++
+ tools/demo-bootstrap/catalog.py                    |   6 +-
+ tools/demo-bootstrap/endpoint_fixtures.py          |   4 +-
+ tools/demo-bootstrap/prepare.py                    |  17 +++-
+ tools/demo-bootstrap/rules/category-labels.json    |  12 +++
+ tools/demo-bootstrap/rules/enrichment-prompt.md    |   3 +
+ tools/demo-bootstrap/scenarios.py                  |  61 +++++++++---
+ tools/demo-bootstrap/sql/endpoint_fixtures.sql     |  18 ++--
+ tools/demo-bootstrap/sql/verify.sql                |   7 ++
+ 29 files changed, 385 insertions(+), 111 deletions(-)
+
+d336314 | 2026-12-21 | TrinhThanh-25 | Support Vietnamese demo category names in catalog filters
+ .../repository/CatalogApplicabilitySql.java        | 26 +++++++++++++++++-----
+ .../catalog/repository/CatalogTaxonomyQueries.java |  2 +-
+ .../repository/CatalogApplicabilitySqlTest.java    | 15 +++++--------
+ 3 files changed, 27 insertions(+), 16 deletions(-)
+
+9f0ede7 | 2026-12-21 | TrinhThanh-25 | Set the first password through a verified email link
+ .../demo/auth/config/GoogleOidcConfiguration.java  |   6 +-
+ .../auth/config/IdentitySecurityConfiguration.java |   8 +-
+ .../auth/controller/InitialPasswordController.java |  15 ++-
+ .../GoogleReauthenticationAttemptRequest.java      |   2 +-
+ .../auth/dto/request/InitialPasswordRequest.java   |   4 +-
+ .../auth/exception/IdentityExceptionHandler.java   |   2 +-
+ .../demo/auth/service/InitialPasswordService.java  |   4 +-
+ .../service/impl/GoogleAttemptServiceImpl.java     |   5 +-
+ .../impl/GoogleReauthenticationServiceImpl.java    |   3 +-
+ .../service/impl/InitialPasswordServiceImpl.java   | 108 +++++++++++++++++----
+ .../auth/service/impl/PasswordResetMailer.java     |  20 +++-
+ .../service/impl/PasswordResetRateLimiter.java     |  13 +++
+ .../GoogleConnectionAttemptValidatorTest.java      |   2 +-
+ .../example/demo/e2e/GoogleConnectionFlowIT.java   |  95 ++++++++++++++----
+ docs/openapi.json                                  |  83 +++++++++++-----
+ specs/006-email-google-auth/contracts/http.md      |   6 +-
+ 16 files changed, 292 insertions(+), 84 deletions(-)
+
+a875ee3 | 2026-12-17 | Trịnh Văn Thành | Merge pull request #58 from Adiff-git/draft/version-1
+1d4b6ee | 2026-12-17 | TrinhThanh-25 | Keep the auth test database alive across idle connections
+ .../com/example/demo/auth/integration/AuthPostgresTestSupport.java  | 3 ++-
+ .../example/demo/auth/security/GoogleSecurityConfigurationIT.java   | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+0528f91 | 2026-12-17 | TrinhThanh-25 | Assert V57 purge state in order migration test
+ .../java/com/example/demo/order/repository/OrderMigrationIT.java     | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+4d8122a | 2026-12-17 | TrinhThanh-25 | Prepare demo bootstrap for Flyway V57
+ .env.example                    |  4 ++--
+ README.md                       | 25 +++++++++++++------------
+ tools/demo-bootstrap/README.md  |  3 +--
+ tools/demo-bootstrap/prepare.py |  4 ++--
+ 4 files changed, 18 insertions(+), 18 deletions(-)
+
+907350d | 2026-12-17 | TrinhThanh-25 | Fix backend account recovery, purge, and order reads
+ .env.example                                       |   6 +-
+ .../demo/auth/config/AuthCleanupScheduler.java     |   9 ++
+ .../auth/config/InactiveAccountPurgeScheduler.java |   5 +
+ .../repository/PasswordResetTokenRepository.java   |   9 +-
+ .../auth/service/impl/AccountRetentionPolicy.java  |  24 +++++
+ .../service/impl/AuthTransactionServiceImpl.java   |  15 ++-
+ .../service/impl/EmailVerificationServiceImpl.java |   2 +
+ .../service/impl/InactiveAccountPurgeService.java  | 118 ++++++++++++++++-----
+ .../service/impl/PasswordResetRateLimiter.java     |  52 +++++----
+ .../service/impl/PasswordResetTokenService.java    |  15 ++-
+ .../demo/order/service/impl/OrderServiceImpl.java  |  59 ++++++++---
+ .../demo/storage/service/ObjectStorageService.java |   1 +
+ .../service/impl/ObjectStorageServiceImpl.java     |   6 ++
+ .../java/com/example/demo/user/entity/User.java    |   3 +-
+ .../com/example/demo/user/service/UserService.java |   2 +-
+ .../demo/user/service/impl/UserServiceImpl.java    |   4 +-
+ .../main/resources/application-local.properties    |   6 +-
+ .../db/migration/V57__purged_accounts.sql          |  42 ++++++++
+ .../auth/integration/AccountDeactivationApiIT.java |  68 +++++++++---
+ .../demo/auth/integration/AuthCleanupIT.java       |  20 +++-
+ .../auth/integration/EmailVerificationFlowIT.java  |   4 +
+ .../demo/auth/integration/PasswordResetApiIT.java  |  23 ++++
+ .../demo/auth/service/AuthCommandTestSupport.java  |   3 +-
+ .../demo/order/service/OrderServiceImplTest.java   |   3 +-
+ 24 files changed, 398 insertions(+), 101 deletions(-)
+
+6251cf9 | 2026-12-17 | Trịnh Văn Thành | Merge pull request #57 from Adiff-git/fix/admin-issues-batch
+f9f1f66 | 2026-12-17 | Nguyen Hoang Gia | test(cors): align CheckoutControllerIT exposed headers with Content-Disposition (BE-08)
+ .../java/com/example/demo/checkout/controller/CheckoutControllerIT.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+09b7302 | 2026-12-17 | Nguyen Hoang Gia | fix(admin): resolve 12 admin issues (#14, BE-01..06, BE-08, BE-10, BE-11, BE-14, BE-15)
+ .../catalog/repository/CatalogTaxonomyQueries.java |  2 +-
+ .../catalog/service/AdminCategoryServiceImpl.java  |  2 +-
+ .../common/exception/AdminCatalogErrorSupport.java |  5 +-
+ .../common/security/SharedCorsConfiguration.java   |  2 +-
+ .../repository/AdminInventoryReadRepository.java   |  9 ++-
+ .../service/AdminInventoryMutationService.java     | 16 +++--
+ .../controller/admin/AdminOrderRequestReader.java  |  2 +-
+ .../order/dto/request/AdminOrderStatusRequest.java |  8 ++-
+ .../demo/order/dto/request/CancelOrderRequest.java |  2 +-
+ .../java/com/example/demo/order/entity/Order.java  | 10 ++++
+ .../demo/order/repository/AdminOrderQueries.java   |  8 +++
+ .../OrderCancellationRequestRepository.java        | 11 ++++
+ .../order/service/OrderCancellationService.java    |  6 ++
+ .../example/demo/order/service/OrderService.java   |  3 +
+ .../demo/order/service/impl/AdminOrderService.java | 58 ++++++++++++++----
+ .../order/service/impl/AdminSalesCsvExporter.java  |  4 +-
+ .../service/impl/OrderCancellationServiceImpl.java | 33 ++++++++++-
+ .../demo/order/service/impl/OrderServiceImpl.java  | 21 ++++++-
+ .../points/controller/AdminPointsController.java   |  6 +-
+ .../demo/points/service/PointWalletService.java    |  5 ++
+ .../service/impl/PointWalletServiceImpl.java       |  9 ++-
+ .../service/impl/StoreSettingsServiceImpl.java     |  8 ++-
+ .../example/demo/user/converter/UserConverter.java |  4 ++
+ .../user/dto/response/PrivateUserResponse.java     |  1 +
+ .../demo/user/service/impl/UserServiceImpl.java    | 11 +++-
+ .../db/migration/V56__admin_order_workflow.sql     | 11 ++++
+ .../example/demo/Pa4MissingFunctionalitiesIT.java  | 39 +++++++++++-
+ .../controller/admin/AdminCatalogApiIT.java        |  8 ++-
+ .../catalog/service/AdminTaxonomyServiceIT.java    | 13 ++++
+ .../exception/AdminCatalogErrorSupportTest.java    | 17 ++++++
+ .../repository/AdminInventoryQueryBudgetIT.java    |  2 +-
+ .../service/AdminInventoryConcurrencyIT.java       | 56 ++++++++++++++++++
+ .../demo/order/controller/VnpayCancellationIT.java | 69 +++++++++++++++++++++-
+ .../admin/AdminOrderRequestReaderTest.java         | 14 ++++-
+ .../demo/order/service/AdminOrderProcessingIT.java | 69 ++++++++++++++++++++++
+ .../impl/AdminSalesStatisticsServiceTest.java      | 19 +++++-
+ .../com/example/demo/points/AdminPointsIT.java     | 31 ++++++++++
+ .../example/demo/user/integration/UserApiIT.java   | 19 +++++-
+ .../demo/user/service/UserServiceImplTest.java     |  8 +++
+ docs/openapi.json                                  | 43 ++++++++++----
+ 40 files changed, 604 insertions(+), 60 deletions(-)
+
 61daa0c | 2026-12-16 | Trịnh Văn Thành | Merge pull request #40 from Adiff-git/draft/version-1
 ffb8329 | 2026-12-16 | TrinhThanh-25 | Update V55 demo bootstrap and OpenAPI documentation
  .env.example                                       |    5 +-
@@ -1034,468 +1194,3 @@ bfb8f19 | 2026-11-27 | TrinhThanh-25 | docs(plan): record bootstrap design and d
  specs/014-demo-data-bootstrap/research.md          |  91 ++++++++++
  specs/014-demo-data-bootstrap/tasks.md             | 183 +++++++++++++++++++++
  4 files changed, 604 insertions(+)
-
-bef047c | 2026-11-27 | TrinhThanh-25 | docs(spec): define reproducible demo bootstrap contracts
- .../checklists/requirements.md                     |  51 +++
- .../014-demo-data-bootstrap/contracts/artifact.md  |  66 ++++
- specs/014-demo-data-bootstrap/contracts/startup.md |  67 ++++
- .../contracts/verification.md                      |  63 ++++
- specs/014-demo-data-bootstrap/data-model.md        |  97 ++++++
- specs/014-demo-data-bootstrap/spec.md              | 385 +++++++++++++++++++++
- 6 files changed, 729 insertions(+)
-
-c8c74f8 | 2026-11-27 | TrinhThanh-25 | chore(git): ignore private datasets and generated review artifacts
- .gitignore | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-3acfa1f | 2026-11-27 | TrinhThanh-25 | docs: add collaborator setup and Swagger usage guide
- README.md | 240 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 240 insertions(+)
-
-8e095b4 | 2026-11-27 | Trịnh Văn Thành | Merge pull request #23 from Adiff-git/feature/product-detail-additional-infor
-5344364 | 2026-11-26 | Trịnh Văn Thành | Merge pull request #22 from Adiff-git/feature/product-detail-additional-infor
-4156f9b | 2026-11-26 | TrinhThanh-25 | test: fix recommendation card comparisons with controlled pricing time
- .../java/com/example/demo/recommendation/RecommendationHttpIT.java    | 4 ++++
- 1 file changed, 4 insertions(+)
-
-f9b745d | 2026-11-26 | TrinhThanh-25 | feat: add variant options, direct sale pricing and review filters
- .../example/demo/cart/converter/CartConverter.java |   2 +-
- .../demo/cart/dto/response/CartItemResponse.java   |   8 +
- .../demo/cart/dto/response/CartWalletContext.java  |   3 +
- .../demo/cart/service/CartPreviewService.java      |   4 +-
- .../demo/cart/service/CartWalletReadService.java   |   2 +-
- .../cart/service/impl/CartPreviewServiceImpl.java  |   9 +-
- .../service/impl/CartTransactionServiceImpl.java   |  50 +-
- .../cart/service/impl/CartVoucherServiceImpl.java  |   4 +-
- .../impl/CartVoucherTransactionServiceImpl.java    |  11 +-
- .../service/impl/CartWalletReadServiceImpl.java    |  12 +-
- .../catalog/converter/ProductCatalogConverter.java |  53 ++-
- .../catalog/converter/VariantPricingConverter.java |  38 ++
- .../catalog/dto/response/CartVariantState.java     |  15 +
- .../catalog/dto/response/CheckoutCatalogView.java  |  17 +
- .../catalog/dto/response/CheckoutVariantState.java |   7 +
- .../demo/catalog/dto/response/OptionDimension.java |  17 +
- .../demo/catalog/dto/response/OptionValue.java     |   9 +
- .../dto/response/PreparedOperationPricing.java     |  15 +
- .../demo/catalog/dto/response/ProductDetail.java   |  17 +
- .../catalog/dto/response/ProductListingItem.java   |  12 +
- .../catalog/dto/response/ProductPriceRange.java    |  16 +
- .../demo/catalog/dto/response/VariantPricing.java  |  35 ++
- .../demo/catalog/dto/response/VariantSummary.java  |  14 +
- .../com/example/demo/catalog/entity/Product.java   |  14 +
- .../demo/catalog/entity/ProductVariant.java        |  27 +-
- .../repository/CatalogDetailVariantRow.java        |  11 +
- .../repository/CatalogPricingRepository.java       |  12 +
- .../repository/CatalogPricingRepositoryImpl.java   |  88 ++++
- .../demo/catalog/repository/CatalogPricingRow.java |  16 +
- .../demo/catalog/repository/CatalogSearchSql.java  |  20 +-
- .../demo/catalog/repository/ProductRepository.java |   2 +
- .../repository/ProductSearchRepositoryImpl.java    |  15 +-
- .../repository/ProductVariantRepository.java       |   9 +-
- .../demo/catalog/search/ProductCandidatePage.java  |  29 ++
- .../demo/catalog/search/ProductSearchCriteria.java |   2 +
- .../catalog/service/CatalogCartReadService.java    |   3 +
- .../service/CatalogCartReadServiceImpl.java        |  76 ++--
- .../catalog/service/CatalogCheckoutService.java    |   1 +
- .../service/CatalogCheckoutServiceImpl.java        |  21 +-
- .../catalog/service/ProductCatalogService.java     |   2 +
- .../catalog/service/ProductCatalogServiceImpl.java |  66 ++-
- .../demo/catalog/service/ProductOptionService.java |  10 +
- .../catalog/service/ProductOptionServiceImpl.java  |  42 ++
- .../demo/checkout/converter/CheckoutConverter.java |  50 +-
- .../checkout/dto/response/CheckoutItemReceipt.java |   1 +
- .../dto/response/CheckoutItemReceiptV3.java        |  20 +
- .../repository/CheckoutReceiptRepository.java      |   2 +-
- .../checkout/service/impl/CheckoutServiceImpl.java |  13 +-
- .../demo/checkout/validator/CheckoutValidator.java |   2 +-
- .../demo/order/converter/OrderConverter.java       |   6 +-
- .../demo/order/dto/request/CreateOrderCommand.java |   7 +
- .../order/dto/response/DirectSaleSnapshot.java     |   6 +
- .../demo/order/dto/response/OrderItemResponse.java |   9 +
- .../demo/order/dto/response/OrderReadSeed.java     |  18 +
- .../com/example/demo/order/entity/OrderItem.java   |  12 +
- .../repository/OrderCreationRepositoryImpl.java    |  11 +-
- .../demo/order/repository/OrderItemRepository.java |  11 +-
- .../demo/order/service/OrderReviewReadService.java |   1 +
- .../order/service/impl/OrderReadServiceImpl.java   |   2 +-
- .../service/impl/OrderReviewReadServiceImpl.java   |  13 +
- .../demo/order/validator/OrderValidator.java       |  18 +
- .../recommendation/RecommendationHydrator.java     |  22 +-
- .../demo/review/converter/ReviewConverter.java     |   6 +-
- .../demo/review/dto/request/ReviewListRequest.java |  17 +-
- .../review/dto/response/ProductRatingSummary.java  |   5 +
- .../demo/review/dto/response/ReviewResponse.java   |   6 +
- .../repository/ProductReviewQueryRepository.java   |   9 +
- .../ProductReviewQueryRepositoryImpl.java          |  53 +++
- .../review/repository/ProductReviewRepository.java |   5 +-
- .../review/service/impl/ReviewReadServiceImpl.java |   8 +-
- .../review/service/impl/ReviewServiceImpl.java     |   3 +-
- .../service/impl/ReviewStatisticsServiceImpl.java  |   5 +-
- .../demo/voucher/service/VoucherService.java       |   3 +
- .../voucher/service/impl/VoucherServiceImpl.java   |  24 +-
- .../db/migration/V28__catalog_sale_pricing.sql     |  86 ++++
- .../db/migration/V29__variant_option_identity.sql  |  80 ++++
- .../migration/V30__direct_sale_order_snapshots.sql | 156 +++++++
- .../demo/cart/controller/CartControllerIT.java     |   4 +-
- .../demo/cart/service/CartPreparedPricingIT.java   |  87 ++++
- .../example/demo/cart/service/CartServiceIT.java   |  19 +-
- .../service/CartTransactionServiceImplTest.java    |  25 +-
- .../demo/cart/service/CartVoucherServiceIT.java    |  38 ++
- .../cart/service/CartVoucherServiceImplTest.java   |   5 +-
- .../example/demo/catalog/CatalogContractIT.java    |  10 +-
- .../com/example/demo/catalog/CatalogFixtures.java  |   2 +-
- .../example/demo/catalog/CatalogMigrationsIT.java  |  20 +-
- .../demo/catalog/CatalogSaleMigrationIT.java       | 164 +++++++
- .../demo/catalog/ProductSearchPerformanceIT.java   |   2 +-
- .../ProductSourceWorkloadPerformanceIT.java        |   2 +-
- .../catalog/controller/ProductDetailApiIT.java     |  22 +
- .../controller/ProductDetailControllerTest.java    |   6 +
- .../catalog/controller/ProductListingApiIT.java    |   2 +
- .../controller/ProductListingControllerTest.java   |  15 +
- .../converter/ProductCatalogConverterTest.java     |   2 +-
- .../catalog/repository/CatalogConstraintsIT.java   |  13 +-
- .../repository/CatalogPricingRepositoryIT.java     |  88 ++++
- .../catalog/repository/CatalogRelationshipsIT.java |   2 +-
- .../repository/ProductDetailRepositoryIT.java      |   2 +-
- .../ProductSearchBaselineRepositoryIT.java         |  10 +-
- .../repository/ProductSearchRepositoryIT.java      |  14 +-
- .../demo/catalog/repository/SearchQueryPlanIT.java |   6 +-
- .../repository/VariantOptionIntegrityIT.java       | 149 ++++++
- .../catalog/service/CatalogCartReadServiceIT.java  |  13 +-
- .../service/CatalogCartReadServiceImplTest.java    |  19 +-
- .../catalog/service/CatalogCheckoutServiceIT.java  |  12 +-
- .../demo/catalog/service/CatalogQueryCountIT.java  |  10 +-
- .../service/ProductCatalogServiceImplTest.java     |   5 +-
- .../ProductKeywordSearchServiceImplTest.java       |   3 +-
- .../service/ProductOptionServiceImplTest.java      |  53 +++
- .../storage/CatalogPublicReadPerformanceIT.java    |   2 +-
- .../checkout/converter/CheckoutConverterTest.java  |  17 +
- .../CheckoutFoundationCompatibilityIT.java         | 109 +++++
- .../checkout/repository/CheckoutMigrationIT.java   |   4 +
- .../checkout/service/CheckoutConcurrencyIT.java    |  46 +-
- .../demo/checkout/service/CheckoutServiceIT.java   |  10 +-
- .../checkout/service/CheckoutServiceImplTest.java  |  12 +-
- .../test/java/com/example/demo/e2e/CartFlowIT.java |   2 +-
- .../java/com/example/demo/e2e/CheckoutFlowIT.java  |   2 +-
- .../java/com/example/demo/e2e/VoucherFlowIT.java   |  30 ++
- .../demo/fixture/catalog/CatalogSaleFixtures.java  |  30 ++
- .../inventory/repository/InventoryMigrationIT.java |  13 +-
- .../demo/order/service/OrderCreationServiceIT.java |   9 +-
- .../order/service/OrderReviewReadServiceIT.java    |  11 +
- .../demo/order/service/OrderSaleSnapshotIT.java    |  62 +++
- .../example/demo/order/service/OrderServiceIT.java |   2 +-
- .../demo/order/validator/OrderValidatorTest.java   |   4 +-
- .../demo/recommendation/RecommendationHttpIT.java  |   2 +-
- .../demo/recommendation/RecommendationIT.java      |  25 +-
- .../controller/ProductReviewControllerIT.java      |   6 +-
- .../controller/ProductReviewControllerTest.java    |   7 +-
- .../repository/ProductReviewReadRepositoryIT.java  |  40 ++
- .../demo/review/service/ReviewHistoryIT.java       |  17 +
- .../demo/review/service/ReviewReadServiceIT.java   |  27 ++
- .../review/service/ReviewReadServiceImplTest.java  |   2 +-
- .../demo/review/service/ReviewServiceImplTest.java |   4 +-
- .../service/ReviewStatisticsServiceImplTest.java   |   7 +
- .../voucher/repository/VoucherMigrationIT.java     |   2 +-
- .../demo/voucher/service/VoucherConcurrencyIT.java |  31 +-
- .../demo/voucher/service/VoucherServiceIT.java     |  13 +
- .../voucher/service/VoucherServiceImplTest.java    |   7 +-
- docs/openapi.json                                  | 504 ++++++++++++++++++++-
- .../checklists/requirements.md                     |  36 ++
- specs/013-variant-review-sale/contracts/api.md     |  58 +++
- .../contracts/engineering.md                       |  56 +++
- specs/013-variant-review-sale/data-model.md        |  77 ++++
- .../implementation-validation.md                   | 216 +++++++++
- specs/013-variant-review-sale/plan.md              | 154 +++++++
- specs/013-variant-review-sale/quickstart.md        |  94 ++++
- .../013-variant-review-sale/repository-context.md  |  46 ++
- specs/013-variant-review-sale/research.md          |  81 ++++
- specs/013-variant-review-sale/spec.md              | 173 +++++++
- specs/013-variant-review-sale/tasks.md             | 231 ++++++++++
- .../validation/preflight.sql                       |  49 ++
- 153 files changed, 4398 insertions(+), 282 deletions(-)
-
-a9e15b9 | 2026-11-25 | Nguyen Hoang Gia | feat(inventory): implement admin stock management
- .../service/CatalogInventoryTargetService.java     |  30 +
- .../security/CatalogSecurityConfiguration.java     |  10 +-
- .../admin/AdminInventoryMutationController.java    |  52 ++
- .../admin/AdminInventoryReadController.java        |  69 +++
- .../AdminInventoryStockStatusConverter.java        |  12 +
- .../dto/request/AdminInventoryCommand.java         |  17 +
- .../dto/response/AdminInventoryOperation.java      |  28 +
- .../inventory/dto/response/AdminInventoryPage.java |  23 +
- .../dto/response/AdminInventoryVariant.java        |  28 +
- .../exception/AdminInventoryException.java         |  22 +
- .../AdminInventoryOperationRepository.java         |  57 ++
- .../repository/AdminInventoryReadRepository.java   |  99 ++++
- .../service/AdminInventoryMutationService.java     | 119 ++++
- .../service/AdminInventoryReadService.java         |  29 +
- .../validator/AdminInventoryValidator.java         |  83 +++
- .../db/migration/V29__admin_inventory_journal.sql  |  50 ++
- .../fixture/inventory/AdminInventoryFixtures.java  |  42 ++
- .../controller/admin/AdminInventorySecurityIT.java | 175 ++++++
- .../AdminInventoryStockStatusConverterTest.java    |  14 +
- .../repository/AdminInventoryMigrationIT.java      |  76 +++
- .../repository/AdminInventoryQueryBudgetIT.java    |  58 ++
- .../repository/AdminInventoryUpgradeIT.java        | 133 +++++
- .../service/AdminInventoryConcurrencyIT.java       | 398 +++++++++++++
- .../validator/AdminInventoryValidatorTest.java     |  46 ++
- .../voucher/repository/VoucherMigrationIT.java     |   2 +-
- docs/openapi.json                                  | 640 ++++++++++++++++++++-
- .../checklists/requirements.md                     |  40 ++
- .../contracts/admin-api.md                         |  31 +
- .../contracts/transactions.md                      |  22 +
- specs/014-admin-inventory-management/data-model.md |  33 ++
- specs/014-admin-inventory-management/decisions.md  |  19 +
- specs/014-admin-inventory-management/plan.md       |  53 ++
- specs/014-admin-inventory-management/quickstart.md |  81 +++
- .../repository-context.md                          |  40 ++
- specs/014-admin-inventory-management/research.md   |  13 +
- specs/014-admin-inventory-management/spec.md       | 155 +++++
- .../tasks-traceability.md                          |  94 +++
- .../tasks-validation.md                            |  35 ++
- specs/014-admin-inventory-management/tasks.md      |  75 +++
- 39 files changed, 2999 insertions(+), 4 deletions(-)
-
-1e79c3a | 2026-11-23 | Nguyen Hoang Gia | feat(catalog): implement admin catalog management
- demo/README.md                                     |   28 +
- .../example/demo/cart/converter/CartConverter.java |    2 +-
- .../example/demo/cart/validator/CartValidator.java |    4 +-
- .../demo/catalog/audit/AuditImageReader.java       |  104 ++
- .../catalog/audit/CatalogCompatibilityAudit.java   |  431 +++++++
- .../catalog/controller/ProductImageController.java |   41 +-
- .../controller/admin/AdminBrandController.java     |   37 +
- .../controller/admin/AdminCategoryController.java  |   38 +
- .../controller/admin/AdminGalleryController.java   |   50 +
- .../controller/admin/AdminProductController.java   |   51 +
- .../controller/admin/AdminVariantController.java   |   52 +
- .../catalog/converter/AdminCatalogConverter.java   |   38 +
- .../catalog/converter/ProductCatalogConverter.java |   19 +
- .../dto/request/AdminCatalogRequestReader.java     |  173 +++
- .../catalog/dto/request/AdminGalleryRequests.java  |   46 +
- .../catalog/dto/request/AdminProductRequests.java  |   77 ++
- .../catalog/dto/request/AdminTaxonomyRequests.java |   52 +
- .../catalog/dto/request/AdminVariantRequests.java  |   49 +
- .../demo/catalog/dto/request/CatalogField.java     |   12 +
- .../dto/response/AdminCatalogResponses.java        |   64 +
- .../catalog/dto/response/CartVariantState.java     |   21 +-
- .../catalog/dto/response/CheckoutVariantState.java |    7 +
- .../com/example/demo/catalog/entity/Brand.java     |    3 +
- .../demo/catalog/entity/CatalogTaxonomyState.java  |   23 +
- .../com/example/demo/catalog/entity/Category.java  |    4 +
- .../com/example/demo/catalog/entity/Product.java   |    7 +
- .../example/demo/catalog/entity/ProductImage.java  |    6 +
- .../example/demo/catalog/entity/ProductStatus.java |    1 +
- .../demo/catalog/entity/ProductVariant.java        |    3 +
- .../catalog/exception/AdminCatalogException.java   |   23 +
- .../catalog/repository/AdminProductRepository.java |    9 +
- .../repository/AdminProductRepositoryImpl.java     |   63 +
- .../demo/catalog/repository/CartVariantView.java   |    1 +
- .../repository/CatalogApplicabilitySql.java        |   34 +
- .../repository/CatalogMutationRepository.java      |  114 ++
- .../catalog/repository/CatalogPublicViews.java     |   22 +
- .../demo/catalog/repository/CatalogSearchSql.java  |   34 +-
- .../CatalogSpecificationContextRepository.java     |   28 +
- .../catalog/repository/CatalogTaxonomyQueries.java |   76 ++
- .../catalog/repository/ProductImageRepository.java |   28 +-
- .../demo/catalog/repository/ProductRepository.java |   13 +-
- .../repository/ProductSearchRepository.java        |    4 +
- .../repository/ProductSearchRepositoryImpl.java    |   21 +
- .../repository/ProductVariantRepository.java       |   13 +-
- .../demo/catalog/service/AdminBrandService.java    |   16 +
- .../catalog/service/AdminBrandServiceImpl.java     |   57 +
- .../demo/catalog/service/AdminCategoryService.java |   17 +
- .../catalog/service/AdminCategoryServiceImpl.java  |  104 ++
- .../demo/catalog/service/AdminGalleryService.java  |   15 +
- .../catalog/service/AdminGalleryServiceImpl.java   |  145 +++
- .../demo/catalog/service/AdminProductService.java  |   13 +
- .../catalog/service/AdminProductServiceImpl.java   |  129 ++
- .../demo/catalog/service/AdminVariantService.java  |   14 +
- .../catalog/service/AdminVariantServiceImpl.java   |  110 ++
- .../service/CatalogAdminAggregateReader.java       |   94 ++
- .../catalog/service/CatalogAggregateMutation.java  |   84 ++
- .../service/CatalogCartReadServiceImpl.java        |   59 +-
- .../service/CatalogCheckoutServiceImpl.java        |    2 +-
- .../service/CatalogImageAttachmentPreparer.java    |   47 +
- .../catalog/service/ProductCatalogServiceImpl.java |  186 +--
- .../demo/catalog/service/ProductImageService.java  |  110 +-
- .../catalog/validator/AdminCatalogValidator.java   |   45 +
- .../catalog/validator/CatalogDataValidator.java    |    2 +-
- .../validator/PersistedSpecificationValidator.java |   58 +
- .../validator/ProductImageContentValidator.java    |   12 +-
- .../validator/ProductPublicationValidator.java     |   52 +
- .../validator/TechnicalSpecificationValidator.java |   10 +
- .../demo/checkout/validator/CheckoutValidator.java |    4 +-
- .../common/exception/AdminCatalogErrorSupport.java |   92 ++
- .../exception/AdminCatalogExceptionHandler.java    |   31 +
- .../demo/common/exception/ApiErrorFactory.java     |    2 +-
- .../demo/common/exception/ApiExceptionHandler.java |    2 +-
- .../security/CatalogSecurityConfiguration.java     |   21 +-
- .../media/dto/response/PreparedProductImage.java   |   14 +
- .../media/repository/ImageUploadRepository.java    |    4 +
- .../example/demo/media/service/MediaService.java   |    3 +
- .../demo/media/service/impl/MediaServiceImpl.java  |   21 +
- .../recommendation/RecommendationHydrator.java     |   25 +-
- .../demo/recommendation/RecommendationStore.java   |    4 +-
- .../db/migration/V28__admin_catalog_management.sql |  160 +++
- .../java/com/example/demo/behavior/BehaviorIT.java |    4 +-
- .../demo/cart/controller/CartControllerIT.java     |    6 +-
- .../demo/cart/repository/CartItemRepositoryIT.java |    4 +-
- .../example/demo/cart/service/CartServiceIT.java   |   18 +-
- .../example/demo/catalog/CatalogContractIT.java    |   56 +-
- .../catalog/CatalogEnhancementMigrationIT.java     |   43 +
- .../com/example/demo/catalog/CatalogFixtures.java  |    7 +
- .../example/demo/catalog/CatalogFixturesTest.java  |   31 +
- .../example/demo/catalog/CatalogMigrationsIT.java  |    2 +-
- .../demo/catalog/CatalogRelationshipApiIT.java     |    9 +-
- .../demo/catalog/ProductImageAttachmentIT.java     |   40 +-
- .../demo/catalog/ProductSearchPerformanceIT.java   |    1 +
- .../ProductSourceWorkloadPerformanceIT.java        |    2 +-
- .../demo/catalog/audit/AuditImageReaderTest.java   |  112 ++
- .../audit/CatalogAllocationPreflightIT.java        |  107 ++
- .../catalog/audit/CatalogCompatibilityAuditIT.java |  146 +++
- .../audit/CatalogCompatibilityAuditTest.java       |  349 ++++++
- .../demo/catalog/audit/CatalogDemoPreparation.java |  212 ++++
- .../demo/catalog/audit/CatalogDemoRehearsal.java   |  139 +++
- .../catalog/audit/CatalogLocalReferenceIT.java     |  116 ++
- .../demo/catalog/audit/V27AuditDatabase.java       |  156 +++
- .../controller/CatalogSecurityBaselineTest.java    |   16 +
- .../catalog/controller/ProductDetailApiIT.java     |   15 +-
- .../controller/ProductImageControllerTest.java     |   27 +-
- .../catalog/controller/ProductListingApiIT.java    |   37 +-
- .../controller/admin/AdminBrandControllerTest.java |   54 +
- .../controller/admin/AdminCatalogApiIT.java        |  328 +++++
- .../controller/admin/AdminCatalogSecurityTest.java |  100 ++
- .../admin/AdminCategoryControllerTest.java         |   58 +
- .../admin/AdminGalleryControllerTest.java          |   74 ++
- .../admin/AdminProductControllerTest.java          |   88 ++
- .../admin/AdminVariantControllerTest.java          |   97 ++
- .../converter/AdminCatalogConverterTest.java       |   29 +
- .../dto/request/AdminCatalogRequestReaderTest.java |   89 ++
- .../entity/CatalogAdministrationMappingTest.java   |   37 +
- .../entity/CatalogEnhancementMappingsIT.java       |    2 +-
- .../repository/AdminCatalogMigrationIT.java        |  140 +++
- .../AdminCatalogMigrationSourceTest.java           |   45 +
- .../repository/AdminCatalogRepositoryIT.java       |  138 +++
- .../repository/AdminProductRepositoryTest.java     |   28 +
- .../repository/CatalogApplicabilitySqlTest.java    |   41 +
- .../catalog/repository/CatalogConstraintsIT.java   |   13 +-
- .../repository/CatalogMutationRepositoryTest.java  |   66 +
- .../catalog/repository/CatalogRelationshipsIT.java |   13 +
- .../catalog/repository/CatalogSearchSqlTest.java   |   31 +
- .../CatalogSpecificationContextRepositoryTest.java |   47 +
- .../repository/CatalogTaxonomyQueriesTest.java     |   41 +
- .../repository/ProductDetailRepositoryIT.java      |    5 +-
- .../repository/ProductListingRepositoryIT.java     |    3 +-
- .../ProductSearchBaselineRepositoryIT.java         |   16 +-
- .../repository/ProductSearchRepositoryIT.java      |   34 +-
- .../demo/catalog/repository/SearchQueryPlanIT.java |    2 +
- .../catalog/service/AdminBrandServiceImplTest.java |   50 +
- .../catalog/service/AdminCatalogConcurrencyIT.java |  231 ++++
- .../service/AdminCatalogIntegrationSupport.java    |   67 ++
- .../service/AdminCatalogPublicEligibilityIT.java   |   57 +
- .../service/AdminCatalogQueryObservationIT.java    |   36 +
- .../service/AdminCategoryServiceImplTest.java      |   97 ++
- .../catalog/service/AdminGalleryServiceIT.java     |  119 ++
- .../service/AdminGalleryServiceImplTest.java       |  148 +++
- .../catalog/service/AdminProductServiceIT.java     |   67 ++
- .../service/AdminProductServiceImplTest.java       |  135 +++
- .../catalog/service/AdminTaxonomyServiceIT.java    |   99 ++
- .../catalog/service/AdminVariantServiceIT.java     |   62 +
- .../service/AdminVariantServiceImplTest.java       |   99 ++
- .../service/CatalogAdminAggregateReaderTest.java   |   51 +
- .../service/CatalogAggregateMutationTest.java      |  146 +++
- .../catalog/service/CatalogCartReadServiceIT.java  |   16 +-
- .../service/CatalogCartReadServiceImplTest.java    |   51 +-
- .../catalog/service/CatalogCheckoutServiceIT.java  |   21 +-
- .../service/CatalogCheckoutServiceImplTest.java    |   53 +
- .../CatalogImageAttachmentPreparerTest.java        |   74 ++
- .../LegacyProductImageUploadCleanupTest.java       |   33 +
- .../service/ProductCatalogServiceImplTest.java     |  113 +-
- .../catalog/service/ProductImageServiceTest.java   |  149 +--
- .../ProductKeywordSearchServiceImplTest.java       |   62 +-
- .../storage/CatalogPublicReadPerformanceIT.java    |    7 +-
- .../validator/AdminCatalogValidatorTest.java       |   85 ++
- .../PersistedSpecificationValidatorTest.java       |  116 ++
- .../validator/ProductPublicationValidatorTest.java |   71 ++
- .../checkout/converter/CheckoutConverterTest.java  |    8 +
- .../checkout/service/CheckoutConcurrencyIT.java    |   76 ++
- .../demo/checkout/service/CheckoutServiceIT.java   |   27 +-
- .../checkout/validator/CheckoutValidatorTest.java  |   13 +-
- .../exception/AdminCatalogErrorSupportTest.java    |   39 +
- .../e2e/AdminCatalogConsumerCompatibilityIT.java   |  153 +++
- .../com/example/demo/e2e/AdminCatalogFlowIT.java   |   89 ++
- .../test/java/com/example/demo/e2e/CartFlowIT.java |    5 +-
- .../java/com/example/demo/e2e/CheckoutFlowIT.java  |    7 +-
- .../demo/fixture/checkout/CheckoutFixtures.java    |   20 +-
- .../demo/fixture/review/ReviewFixtures.java        |    2 +-
- .../demo/fixture/wishlist/WishlistFixtures.java    |    5 +
- .../inventory/repository/InventoryMigrationIT.java |    3 +-
- .../demo/media/service/MediaServiceTest.java       |   22 +
- .../example/demo/order/service/OrderServiceIT.java |    4 +-
- .../demo/recommendation/RecommendationHttpIT.java  |    3 +
- .../recommendation/RecommendationHydratorTest.java |   77 ++
- .../demo/recommendation/RecommendationIT.java      |   48 +-
- .../demo/review/service/ReviewHistoryIT.java       |    1 +
- .../demo/testdata/checkout/CheckoutTestData.java   |    6 +-
- .../voucher/repository/VoucherMigrationIT.java     |    2 +-
- .../wishlist/controller/WishlistControllerIT.java  |    9 +-
- .../wishlist/repository/WishlistRepositoryIT.java  |   22 +-
- .../demo/wishlist/service/WishlistServiceIT.java   |   22 +-
- .../test/resources/catalog/applicability-v27.sql   |    9 +
- .../audit-preflight-design.md                      |   35 +
- .../auditor-operations.md                          |   78 ++
- .../checklists/plan-quality.md                     |   22 +
- .../checklists/requirements.md                     |   84 ++
- .../clarification-validation.md                    |   50 +
- .../013-admin-catalog-management/compatibility.md  |   84 ++
- .../contracts/admin-api.md                         |  100 ++
- .../contracts/consistency.md                       |   76 ++
- .../data-preflight-allocation-integrity.sql        |  107 ++
- .../contracts/data-preflight.sql                   |  181 +++
- specs/013-admin-catalog-management/data-model.md   |   86 ++
- .../data-preflight-evidence.md                     |   53 +
- .../database-gate-readiness.md                     |  116 ++
- .../final-verification.md                          |   67 ++
- .../implementation-acceptance.md                   |  269 +++++
- .../implementation-evidence.md                     | 1255 ++++++++++++++++++++
- .../legacy-test-compatibility.md                   |  167 +++
- .../legacy-test-execution.md                       |  123 ++
- .../local-verification-guide.md                    |  126 ++
- .../migration-rehearsal.md                         |   67 ++
- specs/013-admin-catalog-management/plan.md         |  143 +++
- .../planning-validation.md                         |   32 +
- .../production-release-gates.md                    |   66 +
- specs/013-admin-catalog-management/quickstart.md   |   93 ++
- .../remediation-record.md                          |   56 +
- specs/013-admin-catalog-management/research.md     |   96 ++
- .../rollout-readiness.md                           |   89 ++
- specs/013-admin-catalog-management/spec.md         |  382 ++++++
- .../013-admin-catalog-management/task-inventory.md |   96 ++
- .../tasks-traceability.md                          |  220 ++++
- .../tasks-validation.md                            |   84 ++
- specs/013-admin-catalog-management/tasks.md        |  226 ++++
- .../testing-strategy.md                            |   67 ++
- .../verification-test-inventory.tsv                |  317 +++++
- 219 files changed, 14352 insertions(+), 712 deletions(-)
-
-b83290e | 2026-11-21 | Trịnh Văn Thành | Merge pull request #21 from Adiff-git/draft/version-1
-86512d7 | 2026-11-21 | TrinhThanh-25 | docs: update OpenAPI for reviews and recommendations
- docs/README.md    |   23 +-
- docs/openapi.json | 1415 +++++++++++++++++++++++++++++++++++++++++++++++------
- 2 files changed, 1275 insertions(+), 163 deletions(-)
-
-e80f58f | 2026-11-21 | Trịnh Văn Thành | Merge pull request #13 from Adiff-git/draft/version-1
-5585ddd | 2026-11-21 | TrinhThanh-25 | test: fix security config
- .../com/example/demo/common/security/CatalogSecurityConfiguration.java  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-8758e3d | 2026-11-21 | TrinhThanh-25 | solve conflict when merging feature/review to draft/version-1
-e79564d | 2026-11-21 | TrinhThanh-25 | add files to .gitignore
- .gitignore        |    5 -
- docs/README.md    |   45 +-
- docs/openapi.json | 9917 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 9956 insertions(+), 11 deletions(-)
-
-071eb52 | 2026-11-21 | TrinhThanh-25 | test(checkout): measure trigger statistics relative to baseline
- .../demo/checkout/service/CheckoutServiceIT.java   | 29 +++++++++++++++++-----
- 1 file changed, 23 insertions(+), 6 deletions(-)

@@ -1,3 +1,24 @@
+3b2b7ca | 2026-12-21 | DerZz | docs(pa5): update C4 system context and AI-SWE component diagrams
+ PA5/Architecture/AI-Architecture-Update-PA5.md | 106 +++++++++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+
+1c16503 | 2026-12-21 | DerZz | docs(pa5): add FG-10 & UC-019 AI test cases, execution, and bug report
+ ...AI-Assistant-and-Recommendations-Test-Report.md | 73 ++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+
+2352271 | 2026-12-21 | DerZz | docs(pa5): add Thinh reflective report, AI usage summary, and live demo script
+ PA5/Demo/Thinh-Live-Demo-Script.md                 | 41 ++++++++++++++++++++++
+ .../Thinh-Reflective-and-AI-Usage.md               | 32 +++++++++++++++++
+ 2 files changed, 73 insertions(+)
+
+532ccca | 2026-12-21 | DerZz | docs(pa5): add Spec Kit artifacts inventory and git logs for all 4 repos
+ PA5/Artifacts/Git-Logs/AI-SWE-git-log.txt       |  545 ++++
+ PA5/Artifacts/Git-Logs/Backend-SWE-git-log.txt  | 1501 +++++++++
+ PA5/Artifacts/Git-Logs/Frontend-SWE-git-log.txt |  897 ++++++
+ PA5/Artifacts/Git-Logs/docs-SWE-git-log.txt     | 3729 +++++++++++++++++++++++
+ PA5/Artifacts/Spec-Kit-Inventory.md             |   39 +
+ 5 files changed, 6711 insertions(+)
+
 8cd58ea | 2026-12-18 | Nguyễn Công Kiên | Merge pull request #7 from Adiff-git/docs/pa5-uc-model-customer
 4410841 | 2026-12-18 | Ng Cong Kien | feat: combined all version of Use-Case Model.md
  PA5/Use-Case Model.md                 | 321 ----------------------------------
@@ -3711,19 +3732,3 @@ ca9ea76 | 2026-10-31 | DerZz | Update Training Evidence
  .../training-evidence/Training_Evidence_Summary.md |  28 ++++--
  PA2/Vision.docx                                    | Bin 595749 -> 0 bytes
  3 files changed, 20 insertions(+), 105 deletions(-)
-
-d359e5e | 2026-10-31 | Nguyen Hoang Gia | docs: add AI usage rp
- PA2/Reports/AIUsageReport.md  | 251 ++++++++++++++++++++++++++++++++++++++++++
- PA2/Reports/AIUsageReport.pdf | Bin 0 -> 187082 bytes
- 2 files changed, 251 insertions(+)
-
-2612ae3 | 2026-10-31 | DerZz | Update git log FE
- PA2/gitlog/git_log_FE.txt       | 142 ----------------------------------------
- PA2/gitlog/git_log_Frontend.txt |   6 ++
- 2 files changed, 6 insertions(+), 142 deletions(-)
-
-e20fa32 | 2026-10-31 | Nguyen Hoang Gia | docs: delete files
- PA1/Project-Proposal.md | 94 -------------------------------------------------
- 1 file changed, 94 deletions(-)
-
-f7ca9a9 | 2026-10-31 | Nguyen Hoang Gia | Merge remote-tracking branch 'origin/main' into docs/pa1-project-proposal

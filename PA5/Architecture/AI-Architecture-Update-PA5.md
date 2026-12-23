@@ -2,9 +2,9 @@
 
 **Project:** Chạm Tech — Single-vendor Electronics E-commerce Website  
 **Architecture Model:** C4 Model Level 1 (System Context) & Level 3 (`AI-SWE` Component Diagram)  
-**Sync Target:** Current `AI-SWE` implementation on `feat/bundle-planner-multimodal` (paired with `Backend-SWE` `main` @ `61daa0c` and `Frontend-SWE` `feat/bundle-planner-multimodal`)  
+**Sync Target:** Final `main` branches — `AI-SWE` @ `07064c8`, `Backend-SWE` @ `6072c1e`, `Frontend-SWE` @ `7314188`  
 **Performed by:** Lê Đức Thịnh | **Reviewed by:** Trịnh Văn Thành, Nguyễn Hoàng Gia  
-**Last Updated:** December 21, 2026
+**Last Updated:** December 24, 2026
 
 > This document updates the PA4 baseline (`PA4/SystemContextDiagram/SystemContextDiagram.md`) to match 100% of the final PA5 `AI-SWE` codebase, including SSE streaming, Shopping Action proposals, `plan_setup_bundle`, multimodal request support, and the cached Product Detail AI Review Summary endpoint.
 
@@ -98,8 +98,9 @@ flowchart TB
 | Component / Limit | PA4 Baseline | PA5 Final Implementation |
 | :--- | :--- | :--- |
 | **Chat Endpoints** | Synchronous `/api/v1/chat` | Added SSE streaming `/api/v1/chat/stream` + CORS for local Frontend |
-| **Product Review Digest** | Not available | Added `GET /api/v1/products/{id}/review-summary` with 30-min in-memory cache and deterministic stats fallback |
-| **Agent Tool Budget** | Smaller fixed rounds/calls | `MAX_TOOL_ROUNDS = 5`, `MAX_CALLS_PER_REPLY = 5`, `MAX_TOOL_CALLS = 10`, `MAX_INPUT_CHARS = 48_000`, `catalog_evidence max_length = 10` |
+| **Product Review Digest** | Not available | Added `GET /api/v1/products/{id}/review-summary` with 30-min in-memory cache, empty-bullet sanitization (filtering `"[]"`, `"none"`, etc.), and deterministic stats fallback |
+| **Agent Tool Budget** | Smaller fixed rounds/calls | `MAX_TOOL_ROUNDS = 5`, `MAX_CALLS_PER_REPLY = 5`, `MAX_TOOL_CALLS = 10`, `MAX_INPUT_CHARS = 48_000`, `catalog_evidence max_length = 10`, plus graceful synthesis on tool-call budget limit (PR #4) |
+| **Scope & UX Guardrails** | Prompt without strict off-topic refusal | Added strict off-topic scope guard (politely refuses non-shopping prompts like DSA/linked list) and deterministic `quick_replies` fallback for open-ended questions |
 | **Catalog & Planning Tools** | Basic search & details | Added `list_categories`, `get_product_reviews` digest counts, and `plan_setup_bundle` (2–5 item budget optimizer) |
 | **Shopping Action Tools** | Read-only consultation only | Added read-only cart/order/voucher tools + `PendingActionData` proposals (`ADD_TO_CART`, `APPLY_VOUCHER`, `PLACE_ORDER`, Express Checkout); zero direct cart/order mutation |
 | **Voucher Filtering** | Basic `CONSUMED` check | Filters `CONSUMED`, `EXHAUSTED`, `USED`, `REDEEMED`, `DEPLETED`, `UNAVAILABLE`, non-positive `remaining*`, `usedCount >= usageLimit`, and `usable/eligible/canRedeem === false` |
