@@ -1,0 +1,697 @@
+7314188 | 2026-12-23 | DerZz | fix(assistant): prevent compact chat header wrapping
+ src/features/assistant/ChatWidget.css | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+899033d | 2026-12-23 | DerZz | Merge remote-tracking branch 'origin/main'
+5c4719c | 2026-12-23 | DerZz | Merge branch 'feat/bundle-planner-multimodal'
+7df4ad3 | 2026-12-23 | Nguyen Hoang Gia | Merge pull request #15 from Adiff-git/fix/pa5-chat-quick-replies-and-clean-answer
+13de7c4 | 2026-12-23 | Nguyễn Công Kiên | Merge pull request #16 from Adiff-git/fix/remove-hardcoded-text
+9fc849e | 2026-12-23 | Ng Cong Kien | fix: remove harcoded text in cart and checkout page
+ src/features/customer/cart/CartSummary.jsx         | 4 ----
+ src/features/customer/checkout/CheckoutSummary.css | 2 ++
+ src/features/customer/checkout/CheckoutSummary.jsx | 4 +++-
+ src/features/customer/checkout/CheckoutTrust.jsx   | 5 +----
+ 4 files changed, 6 insertions(+), 9 deletions(-)
+
+135afb2 | 2026-12-23 | Nguyen Hoang Gia | fix(assistant): strip internal backend grounding notice prefixes from chat answers
+ src/features/assistant/assistantApi.js | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+9f0b04d | 2026-12-22 | H | feat(auth): switch initial password setup to email setup link flow
+ .../contracts/auth-recovery-security-api.md        |  3 +-
+ .../data-model.md                                  |  2 +-
+ .../spec.md                                        |  6 +-
+ src/App.jsx                                        |  1 +
+ src/api/auth.js                                    |  1 +
+ src/api/identity.js                                |  2 +-
+ src/features/customer/account/AccountSecurity.jsx  | 60 ++++++---------
+ .../customer/auth/ForgotPasswordScreen.jsx         |  2 +-
+ src/features/customer/auth/ResetPasswordScreen.jsx | 68 ++++++++++-------
+ src/features/customer/auth/authValidation.js       |  5 +-
+ src/features/customer/auth/navigation.js           |  1 +
+ src/pages/Auth/ResetPassPage.jsx                   |  4 +-
+ tests/components/AuthFlows.test.jsx                | 88 ++++++++++++++++++++--
+ tests/identity.test.js                             | 27 ++++++-
+ tests/navigation.test.js                           |  1 +
+ 15 files changed, 185 insertions(+), 86 deletions(-)
+
+89773c6 | 2026-12-22 | Nguyễn Công Kiên | Merge pull request #14 from Adiff-git/fix/breadcrumb
+c5b1342 | 2026-12-22 | Ng Cong Kien | fix: the filter option now come from the dedicated api endpoint
+ src/features/customer/category/ActiveFilterBar.jsx |  2 +
+ src/features/customer/category/CategoryFilters.css | 12 +++-
+ src/features/customer/category/CategoryFilters.jsx | 57 +++++++++---------
+ src/features/customer/category/CategoryMenu.jsx    |  2 +-
+ src/features/customer/category/CategoryPage.jsx    | 51 +++++++++-------
+ .../customer/category/FilterCheckGroup.jsx         |  5 +-
+ .../customer/category/FilterToggleGroup.css        | 10 ----
+ .../customer/category/FilterToggleGroup.jsx        | 36 -----------
+ .../customer/category/PriceRangeFilter.jsx         | 39 ++++++------
+ .../customer/category/SpecificationFilter.jsx      | 49 +++++++++++++++
+ src/features/customer/category/brandOptions.js     | 29 ---------
+ src/features/customer/category/categoryApi.js      | 42 +++----------
+ src/features/customer/category/categoryDefault.js  | 11 ++--
+ src/features/customer/category/specifications.js   | 36 +++++++++++
+ src/features/customer/category/useCategories.js    | 36 +++++++----
+ src/features/customer/comparison/comparisonApi.js  |  5 --
+ .../customer/comparison/useComparisonCategories.js |  9 +--
+ .../customer/storefront/CategorySection.jsx        |  2 +-
+ .../customer/storefront/StorefrontPage.jsx         | 13 ++--
+ .../customer/storefront/categoryOptions.js         | 28 ++++-----
+ .../customer/storefront/discoveryOptions.js        |  9 +--
+ src/features/customer/storefront/storefrontApi.js  |  4 --
+ src/features/customer/storefront/useStorefront.js  | 10 +---
+ tests/components/CatalogFlows.test.jsx             | 10 +++-
+ tests/components/Storefront.test.jsx               | 21 ++++---
+ tests/components/behavior.test.jsx                 | 12 ++--
+ tests/components/productListings.test.jsx          | 69 +++++++++++++---------
+ tests/mocks/catalogFilters.js                      | 14 +++++
+ 28 files changed, 318 insertions(+), 305 deletions(-)
+
+ad67d82 | 2026-12-22 | Ng Cong Kien | fix: the product detail page now show the related description
+ .../customer/product-detail/ProductDescription.jsx | 36 ++++++++++++++++++++++
+ .../customer/product-detail/ProductDetailPage.css  |  4 +++
+ .../customer/product-detail/ProductDetailPage.jsx  |  2 ++
+ tests/components/ProductDescription.test.jsx       | 36 ++++++++++++++++++++++
+ 4 files changed, 78 insertions(+)
+
+6d395a1 | 2026-12-22 | Ng Cong Kien | fix: user behaviour is now tracked correctly (aside from wishlist)
+ src/components/Header.jsx                          |   4 +-
+ src/features/assistant/ChatWidget.jsx              |   7 +-
+ src/features/customer/behavior/trackBehavior.js    |  13 ++
+ src/features/customer/category/CategoryPage.jsx    |   3 +-
+ .../customer/category/CategoryProductGrid.jsx      |   3 +-
+ .../customer/comparison/ComparisonProductCard.jsx  |  10 +-
+ .../customer/comparison/useComparisonCandidates.js |  15 +-
+ src/features/customer/products/ProductCard.jsx     |  11 +-
+ src/features/customer/products/ProductLink.jsx     |  17 +++
+ .../customer/recently-viewed/RecentlyViewed.jsx    |   7 +-
+ src/features/customer/reviews/MyReviewsScreen.jsx  |   3 +-
+ src/features/customer/storefront/HeroSection.jsx   |   8 +-
+ .../customer/storefront/StorefrontPage.jsx         |   2 +-
+ tests/components/behavior.test.jsx                 | 166 +++++++++++++++++++++
+ 14 files changed, 245 insertions(+), 24 deletions(-)
+
+281805b | 2026-12-22 | Ng Cong Kien | fix: promotional badge now show up properly
+ .../customer/category/CategoryProductGrid.jsx      |  2 +-
+ src/features/customer/category/categoryApi.js      |  8 +------
+ src/features/customer/products/productMappers.js   | 10 ++++++++-
+ src/features/customer/storefront/storefrontApi.js  |  3 +--
+ tests/components/productListings.test.jsx          | 25 ++++++++++++++++++++--
+ 5 files changed, 35 insertions(+), 13 deletions(-)
+
+2cc5f10 | 2026-12-22 | Ng Cong Kien | fix: recently view now use the dedicated API endpoint
+ .../customer/recently-viewed/RecentlyViewed.jsx    |  4 +-
+ src/features/customer/recently-viewed/recentApi.js | 67 ++++++----------------
+ tests/components/RecentlyViewed.test.jsx           | 36 +++++++-----
+ 3 files changed, 43 insertions(+), 64 deletions(-)
+
+1204642 | 2026-12-21 | Ng Cong Kien | fix: breadcrumb now consistent across pages
+ .gitignore                                         |   5 +-
+ src/components/Breadcrumb.css                      |  49 +++++++
+ src/components/Breadcrumb.jsx                      |  32 +++++
+ src/features/customer/account/AccountLayout.css    |  39 ------
+ src/features/customer/account/AccountLayout.jsx    |  25 ++--
+ src/features/customer/cart/CartPage.css            |   2 +-
+ src/features/customer/cart/CartPage.jsx            |   3 +-
+ src/features/customer/category/BreadcrumbNav.css   |   4 -
+ src/features/customer/category/BreadcrumbNav.jsx   |  37 ++---
+ src/features/customer/checkout/CheckoutPage.css    |   5 +-
+ src/features/customer/checkout/CheckoutPage.jsx    |  10 +-
+ .../customer/comparison/ComparisonBreadcrumb.css   |   5 -
+ .../customer/comparison/ComparisonBreadcrumb.jsx   |  18 ---
+ .../customer/comparison/ComparisonPage.jsx         |  10 +-
+ .../customer/product-detail/ProductDetailPage.css  |   4 +-
+ .../customer/product-detail/ProductDetailPage.jsx  |  17 ++-
+ tests/components/CatalogFlows.test.jsx             | 150 +++++++++++++++++++++
+ tests/components/ComparisonPage.test.jsx           |  95 +++++++++++++
+ tests/components/ProductHeroAddToCart.test.jsx     |  45 ++++++-
+ 19 files changed, 425 insertions(+), 130 deletions(-)
+
+fe2a7d8 | 2026-12-20 | H | fix(auth): show the correct OTP recipient and tailor Google errors by flow
+ src/features/customer/account/AccountSecurity.css |  1 +
+ src/features/customer/account/AccountSecurity.jsx | 11 +++--
+ src/features/customer/auth/googleFlow.js          |  3 +-
+ src/pages/Auth/GoogleCallbackPage.jsx             | 11 ++++-
+ tests/components/AuthFlows.test.jsx               | 49 +++++++++++++++++++++++
+ 5 files changed, 70 insertions(+), 5 deletions(-)
+
+73b14be | 2026-12-18 | DerZz | fix(assistant,category): persist chat in localStorage, widen expanded panel, and fix default minPrice
+ src/features/assistant/ChatWidget.css               |  4 ++--
+ src/features/assistant/ChatWidget.jsx               | 10 +++++-----
+ src/features/customer/category/CategoryPage.jsx     |  4 ++--
+ src/features/customer/category/PriceRangeFilter.jsx |  2 +-
+ src/features/customer/category/categoryDefault.js   |  2 +-
+ tests/components/ChatWidget.test.jsx                |  1 +
+ 6 files changed, 12 insertions(+), 11 deletions(-)
+
+f7197ff | 2026-12-17 | H | fix(account): handle Google proof expiry, OTP status and panel switching
+ src/features/customer/account/AccountSecurity.jsx | 34 ++++++++++----
+ tests/components/AuthFlows.test.jsx               | 57 ++++++++++++++++++++++-
+ 2 files changed, 80 insertions(+), 11 deletions(-)
+
+1e81dcf | 2026-12-17 | H | refactor(profile): simplify profile info UI and Google callback errors
+ src/features/customer/account/AccountSecurity.css | 271 ++++++++++++-
+ src/features/customer/account/AccountSecurity.jsx | 468 ++++++++++++++++++----
+ src/features/customer/account/AvatarControls.jsx  |   8 +-
+ src/features/customer/account/ProfileScreen.css   | 302 +++++++-------
+ src/features/customer/account/ProfileScreen.jsx   | 420 ++++++++++---------
+ src/features/customer/account/useProfileForm.js   |  16 +-
+ src/features/customer/auth/googleFlow.js          |  13 +-
+ src/pages/Auth/GoogleCallbackPage.jsx             |  18 +
+ tests/components/AuthFlows.test.jsx               |  11 +-
+ 9 files changed, 1079 insertions(+), 448 deletions(-)
+
+5f8dd5d | 2026-12-17 | DerZz | feat(product-detail): display AI review summary card above customer reviews
+ .../customer/product-detail/ProductDetailPage.jsx  |  2 +-
+ .../customer/product-detail/ProductReviews.css     | 68 ++++++++++++++++++++
+ .../customer/product-detail/ProductReviews.jsx     | 73 +++++++++++++++++++++-
+ 3 files changed, 141 insertions(+), 2 deletions(-)
+
+47c3f9e | 2026-12-17 | DerZz | feat(assistant): add expand toggle, strip tech notices, and scope express checkout
+ src/features/assistant/ChatWidget.css  | 82 ++++++++++++++++++++++++++++++++++
+ src/features/assistant/ChatWidget.jsx  | 47 +++++++++++++++++--
+ src/features/assistant/assistantApi.js | 41 ++++++++++++++---
+ 3 files changed, 161 insertions(+), 9 deletions(-)
+
+0546cb3 | 2026-12-17 | H | fix(test,lint): remove unused Link import and align productListings tests with main
+ src/features/customer/comparison/ComparisonPage.jsx |  2 +-
+ tests/components/productListings.test.jsx           | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+2b41166 | 2026-12-17 | H | Merge branch 'feature/auth-ui'
+26e16ce | 2026-12-17 | H | feat(admin,auth): align order transitions, VNPAY cancel, role link, and specs
+ ADMIN_GUIDE.md                                     | 189 ++++++++++++---------
+ specs/001-auth-user-profile-management/review.md   |   8 +
+ .../checklists/auth-security.md                    |  15 ++
+ .../checklists/requirements.md                     |  15 ++
+ .../contracts/auth-recovery-security-api.md        |  59 +++++++
+ .../data-model.md                                  |  52 ++++++
+ .../plan.md                                        |  76 +++++++++
+ .../quickstart.md                                  |  46 +++++
+ .../research.md                                    |  32 ++++
+ .../review.md                                      |  40 +++++
+ .../spec.md                                        | 113 ++++++++++++
+ .../tasks.md                                       |  38 +++++
+ .../checklists/requirements.md                     |  16 ++
+ .../contracts/admin-portal-api.md                  |  63 +++++++
+ .../contracts/frontend-module.md                   |  37 ++++
+ specs/005-admin-portal-management/data-model.md    |  44 +++++
+ specs/005-admin-portal-management/plan.md          |  77 +++++++++
+ specs/005-admin-portal-management/quickstart.md    |  50 ++++++
+ specs/005-admin-portal-management/research.md      |  34 ++++
+ specs/005-admin-portal-management/review.md        |  46 +++++
+ specs/005-admin-portal-management/spec.md          | 115 +++++++++++++
+ specs/005-admin-portal-management/tasks.md         |  42 +++++
+ src/api/adminOrders.js                             |   6 +-
+ src/components/Header.jsx                          |   9 +
+ src/features/admin/adminErrors.js                  |   9 +-
+ src/features/admin/live/LiveAdminWorkspace.jsx     |   1 -
+ src/features/admin/live/LiveOrdersScreen.jsx       | 140 ++++++++++-----
+ tests/adminLiveApi.test.js                         |  81 +++++++--
+ tests/components/AdminFixes.test.jsx               |  91 ++++++++++
+ 29 files changed, 1399 insertions(+), 145 deletions(-)
+
+260a0ad | 2026-12-17 | Nguyễn Công Kiên | Merge pull request #13 from Adiff-git/fix/hero-promotional-product
+1fe7ad6 | 2026-12-17 | Ng Cong Kien | feat: remove mock info with in the product detail page
+ .../customer/product-detail/ProductDetailPage.css  |  4 +-
+ .../customer/product-detail/ProductDetailPage.jsx  | 20 +++---
+ .../customer/product-detail/ProductHero.css        |  4 --
+ .../customer/product-detail/ProductHero.jsx        | 71 +++++++++++----------
+ .../customer/product-detail/ProductHighlights.css  |  9 ---
+ .../customer/product-detail/ProductHighlights.jsx  | 15 -----
+ .../product-detail/ProductSpecifications.css       | 72 ++++++++++++++++------
+ .../product-detail/ProductSpecifications.jsx       | 34 +++++-----
+ .../customer/product-detail/SimilarProducts.css    | 13 ++++
+ .../customer/product-detail/SimilarProducts.jsx    | 13 +++-
+ .../customer/product-detail/productDetailApi.js    | 15 +----
+ .../customer/product-detail/useProductDetail.js    | 27 --------
+ src/mocks/product-detail.js                        | 32 ----------
+ tests/components/ProductHeroAddToCart.test.jsx     | 17 +++++
+ tests/productDetailApi.test.js                     | 35 +++++------
+ 15 files changed, 177 insertions(+), 204 deletions(-)
+
+c47fd70 | 2026-12-17 | Ng Cong Kien | feat: hero banner now show actual product; a new promotional products in the storefront page
+ src/features/customer/storefront/HeroSection.css   | 34 +---------
+ src/features/customer/storefront/HeroSection.jsx   | 72 +++++++++-------------
+ .../customer/storefront/StorefrontPage.jsx         | 21 ++++++-
+ src/features/customer/storefront/storefrontApi.js  |  5 ++
+ src/features/customer/storefront/useStorefront.js  | 10 ++-
+ src/mocks/storefront.js                            | 42 -------------
+ tests/components/Storefront.test.jsx               | 41 +++++++++++-
+ 7 files changed, 105 insertions(+), 120 deletions(-)
+
+035ffeb | 2026-12-17 | Ng Cong Kien | feat: voucher can be claimed in cart and checkout with manual input
+ src/components/VoucherCodeInput.css              | 22 ++++++++++++++
+ src/components/VoucherCodeInput.jsx              | 38 ++++++++++++++++++++++++
+ src/features/customer/cart/CartPage.jsx          |  1 +
+ src/features/customer/cart/VoucherPicker.jsx     |  4 +++
+ src/features/customer/cart/cartApi.js            |  2 +-
+ src/features/customer/cart/cartApi.mock.js       |  7 +++--
+ src/features/customer/cart/cartApi.real.js       |  4 +--
+ src/features/customer/cart/cartReasons.js        |  8 +++++
+ src/features/customer/cart/useCart.js            |  8 ++++-
+ src/features/customer/checkout/CheckoutPage.jsx  |  3 +-
+ src/features/customer/checkout/VoucherPicker.jsx | 10 +++++--
+ src/features/customer/checkout/checkoutApi.js    |  4 +--
+ src/features/customer/checkout/useCheckout.js    | 14 ++++++---
+ tests/cartApi.test.js                            | 10 +++++++
+ tests/components/CheckoutPage.test.jsx           | 37 +++++++++++++++++++++--
+ tests/components/VoucherPicker.test.jsx          | 16 +++++++++-
+ 16 files changed, 170 insertions(+), 18 deletions(-)
+
+d0a15da | 2026-12-16 | H | fix(admin): validate active payment methods, sync voucher reload, and sanitize URL filters
+ src/features/admin/adminErrors.js               | 13 +++++-
+ src/features/admin/live/LiveInventoryScreen.jsx |  5 ++-
+ src/features/admin/live/LiveProductsScreen.jsx  | 17 +++++---
+ src/features/admin/live/LiveSettingsScreen.jsx  |  1 +
+ src/features/admin/live/LiveVouchersScreen.jsx  | 55 +++++++++++++++++++++++--
+ tests/components/AdminFixes.test.jsx            | 38 +++++++++++++++++
+ 6 files changed, 119 insertions(+), 10 deletions(-)
+
+0a38840 | 2026-12-16 | H | fix(auth): harden Google proof, signup resend, callback errors, and address book
+ src/features/customer/account/AccountSecurity.jsx  | 26 +++++++--
+ .../customer/account/AddressBookScreen.jsx         | 15 ++++-
+ src/features/customer/account/AddressCard.jsx      | 19 +++---
+ .../customer/account/AddressDeleteDialog.jsx       |  5 +-
+ .../customer/account/AddressFormDialog.jsx         | 15 ++++-
+ src/features/customer/account/useProfileForm.js    | 14 +++--
+ src/features/customer/auth/useSignupVerify.js      |  5 ++
+ src/pages/Auth/GoogleCallbackPage.jsx              |  6 ++
+ tests/components/AuthFlows.test.jsx                | 68 ++++++++++++++++++++++
+ 9 files changed, 148 insertions(+), 25 deletions(-)
+
+e04a1b2 | 2026-12-16 | Ng Cong Kien | feat: order return is implemented
+ src/App.jsx                                        |   2 +
+ src/features/customer/account/AccountLayout.jsx    |   1 +
+ src/features/customer/account/AccountSidebar.jsx   |   9 +-
+ src/features/customer/account/PointsWallet.css     |  20 ++++
+ src/features/customer/account/PointsWallet.jsx     |  62 +++++++++++
+ src/features/customer/auth/AuthProvider.jsx        |   2 +-
+ .../customer/checkout/PaymentReturnPage.jsx        |   1 +
+ src/features/customer/orders/OrderAftercare.jsx    | 113 +++++++++++++++++++++
+ src/features/customer/orders/OrderConfirmation.css |  12 +++
+ src/features/customer/orders/OrderConfirmation.jsx |  42 ++------
+ src/features/customer/orders/ordersApi.js          |   5 +-
+ src/features/customer/orders/useOrder.js           |   1 +
+ tests/components/orders.test.jsx                   |  80 +++++++++++++++
+ 13 files changed, 311 insertions(+), 39 deletions(-)
+
+e0f2824 | 2026-12-16 | Ng Cong Kien | feat: user can choose yo pay with VNPAY
+ src/App.jsx                                        |  4 +
+ src/features/customer/checkout/CheckoutPage.css    |  3 +
+ src/features/customer/checkout/CheckoutPage.jsx    | 12 ++-
+ src/features/customer/checkout/CheckoutPayment.css |  3 +
+ src/features/customer/checkout/CheckoutPayment.jsx | 16 +++-
+ src/features/customer/checkout/CheckoutSummary.jsx |  7 +-
+ .../customer/checkout/PaymentReturnPage.jsx        | 95 ++++++++++++++++++++++
+ src/features/customer/checkout/checkoutApi.js      | 10 ++-
+ src/features/customer/checkout/paymentLink.js      |  9 ++
+ src/features/customer/checkout/useCheckout.js      | 40 +++++----
+ src/features/customer/orders/OrderConfirmation.jsx |  7 +-
+ tests/components/CheckoutPage.test.jsx             | 92 +++++++++++++++++++++
+ 12 files changed, 277 insertions(+), 21 deletions(-)
+
+09ed33e | 2026-12-16 | Nguyễn Công Kiên | Merge pull request #12 from Adiff-git/fix/homepage-api
+3094dff | 2026-12-16 | H | test: stabilize test environment and product fixtures
+ src/features/customer/product-detail/useProductDetail.js | 4 +---
+ tests/productDetailApi.test.js                           | 1 +
+ vitest.config.js                                         | 2 ++
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+9fa1a19 | 2026-12-16 | H | fix(cart): restore product selection and respect variant stock
+ src/features/customer/cart/cartApi.js              |  2 +-
+ .../customer/product-detail/ProductHero.jsx        | 36 ++++------------------
+ tests/components/ProductHeroAddToCart.test.jsx     | 12 +++++++-
+ 3 files changed, 18 insertions(+), 32 deletions(-)
+
+4ca3b23 | 2026-12-16 | H | fix(admin): refresh order and cancellation data
+ src/features/admin/live/LiveCancellationRequestsScreen.jsx | 1 +
+ src/features/admin/live/LiveOrdersScreen.jsx               | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+a9247d2 | 2026-12-16 | H | fix(admin): correct voucher preview and variant validation
+ src/features/admin/live/LiveVariantPanel.jsx   |  4 ++--
+ src/features/admin/live/LiveVouchersScreen.jsx |  2 +-
+ src/features/admin/shared.jsx                  |  2 +-
+ tests/components/AdminFixes.test.jsx           | 16 ++++++++++++++++
+ 4 files changed, 20 insertions(+), 4 deletions(-)
+
+0bc408f | 2026-12-16 | H | fix(admin): correct sales CSV export and date handling
+ src/api/adminSales.js                            | 34 +++++++++++++++++++-----
+ src/features/admin/live/LiveStatisticsScreen.jsx |  9 +++----
+ tests/adminLiveApi.test.js                       | 13 +++++++--
+ 3 files changed, 42 insertions(+), 14 deletions(-)
+
+8931902 | 2026-12-16 | H | fix(admin): reconcile store settings and stale refetches
+ src/features/admin/live/LiveSettingsScreen.jsx | 36 ++++++++++++-
+ tests/components/AdminFixes.test.jsx           | 74 +++++++++++++++++++++++++-
+ 2 files changed, 107 insertions(+), 3 deletions(-)
+
+58be76f | 2026-12-16 | H | fix(admin): validate inventory operation responses
+ src/api/adminInventory.js  | 13 ++++++++++---
+ tests/adminLiveApi.test.js | 21 ++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 4 deletions(-)
+
+9acf9cb | 2026-12-16 | H | fix(admin): preserve cash-out state and retry identifiers
+ src/api/adminPoints.js                          |   9 +-
+ src/features/admin/live/LiveCustomersScreen.jsx |  85 +++++++++++++----
+ tests/adminLiveApi.test.js                      |   5 +-
+ tests/components/AdminFixes.test.jsx            | 122 ++++++++++++++++++++++++
+ 4 files changed, 201 insertions(+), 20 deletions(-)
+
+027b31a | 2026-12-16 | H | fix(mock): align authentication endpoints with backend
+ dev/mockApiPlugin.js   | 75 ++++++++++++++++++++++++++++++++++++++++++++++----
+ tests/identity.test.js | 56 +++++++++++++++++++++++++++++++++++--
+ 2 files changed, 124 insertions(+), 7 deletions(-)
+
+64e957c | 2026-12-16 | H | fix(auth): improve route guards, flash messages and validation
+ src/components/GuestRoute.jsx                     |  17 +++-
+ src/components/Header.jsx                         |   6 +-
+ src/components/ProtectedRoute.jsx                 |  17 +++-
+ src/features/customer/auth/AuthForm.jsx           | 104 ++++++++++++++++++----
+ src/features/customer/auth/SignupVerifyScreen.jsx |   3 +-
+ tests/components/AuthFlows.test.jsx               |  41 +++++++++
+ 6 files changed, 156 insertions(+), 32 deletions(-)
+
+4b6d262 | 2026-12-16 | H | feat(account): implement account security and deactivation
+ src/api/auth.js                                    |   1 +
+ src/features/customer/account/AccountSecurity.css  |   8 +-
+ src/features/customer/account/AccountSecurity.jsx  | 250 +++++++++++++++++----
+ .../customer/account/LogoutConfirmDialog.jsx       |   4 +-
+ .../account/LogoutConfirmationProvider.jsx         |   2 +
+ src/features/customer/account/ProfileScreen.jsx    |   4 +
+ tests/components/AuthFlows.test.jsx                |  92 +++++++-
+ 7 files changed, 309 insertions(+), 52 deletions(-)
+
+29d3bc9 | 2026-12-16 | H | feat(auth): implement forgot and reset password flows
+ src/App.jsx                                        |   9 +-
+ src/api/auth.js                                    |   2 +
+ src/features/customer/auth/AuthScreen.css          |  64 +++++++
+ .../customer/auth/ForgotPasswordScreen.jsx         | 185 ++++++++++++++++++
+ src/features/customer/auth/ResetPasswordScreen.jsx | 206 +++++++++++++++++++++
+ src/features/customer/auth/authValidation.js       | 100 +++++++++-
+ src/pages/Auth/ForgotPassPage.jsx                  |  11 +-
+ src/pages/Auth/ResetPassPage.jsx                   |  11 +-
+ tests/auth.test.js                                 |  87 ++++++++-
+ tests/components/AuthFlows.test.jsx                | 114 +++++++++++-
+ 10 files changed, 767 insertions(+), 22 deletions(-)
+
+82920ba | 2026-12-16 | H | fix(auth): prevent stale login and Google OAuth callbacks
+ src/features/customer/auth/googleFlow.js  | 53 ++++++++-----------
+ src/features/customer/auth/useAuthForm.js | 10 ++++
+ src/pages/Auth/GoogleCallbackPage.jsx     | 87 +++++++++++++++++++++++++------
+ tests/components/AuthFlows.test.jsx       | 34 ++++++++++++
+ 4 files changed, 138 insertions(+), 46 deletions(-)
+
+1356a50 | 2026-12-16 | H | fix(auth): handle proactive refresh and session recovery
+ src/api/auth.js                             |  2 +-
+ src/api/client.js                           | 16 +++++++++++
+ src/api/identity.js                         |  2 +-
+ src/features/customer/auth/AuthProvider.jsx | 42 ++++++++++++++++++++++++-----
+ src/features/customer/auth/navigation.js    | 23 ++++++++++++++++
+ tests/identity.test.js                      | 21 ++++++++++++++-
+ tests/navigation.test.js                    |  4 +++
+ 7 files changed, 100 insertions(+), 10 deletions(-)
+
+d1425db | 2026-12-16 | H | fix(auth): isolate session storage and token rotation
+ src/api/tokenStore.js  | 78 ++++++++++++++++++++++----------------------------
+ tests/identity.test.js | 19 ++++++++++++
+ 2 files changed, 53 insertions(+), 44 deletions(-)
+
+114c724 | 2026-12-16 | H | merge: sync latest admin into feature/auth-ui after origin/main fast-forward
+6e5c4bb | 2026-12-16 | H | docs(admin): add comprehensive ADMIN_GUIDE.md aligned with Backend main
+ ADMIN_GUIDE.md | 852 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 852 insertions(+)
+
+d476251 | 2026-12-16 | H | test(admin): add contract and unit tests for cancellations, points, sales CSV, vouchers, and settings
+ tests/adminLiveApi.test.js | 408 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 395 insertions(+), 13 deletions(-)
+
+b81fa0b | 2026-12-16 | H | chore(admin): remove unused SVG assets from src/assets/admin
+ src/assets/admin/23c43.svg | 10 ----------
+ src/assets/admin/3ccc2.svg |  5 -----
+ src/assets/admin/e2511.svg |  5 -----
+ src/assets/admin/f13b6.svg |  5 -----
+ 4 files changed, 25 deletions(-)
+
+3680f62 | 2026-12-16 | H | chore(admin): remove unused legacy AdminPage and AdminProductPage placeholders
+ src/pages/Admin/AdminPage.jsx        | 10 ----------
+ src/pages/Admin/AdminProductPage.jsx | 10 ----------
+ 2 files changed, 20 deletions(-)
+
+7bf7069 | 2026-12-16 | H | chore(admin): remove unused legacy AdminLayout component and stylesheet
+ src/components/AdminLayout.css | 46 ------------------------------------------
+ src/components/AdminLayout.jsx | 36 ---------------------------------
+ 2 files changed, 82 deletions(-)
+
+2206b75 | 2026-12-16 | H | refactor(admin): remove dropped review moderation screen, icon, seed data, and unused styles
+ src/assets/admin/9a0b2.svg            |  5 -----
+ src/features/admin/AdminWorkspace.jsx |  8 ++------
+ src/features/admin/ReviewsScreen.jsx  | 17 -----------------
+ src/features/admin/admin.css          | 16 +++++-----------
+ src/features/admin/operationsModel.js |  1 -
+ src/features/admin/shared.jsx         |  2 +-
+ 6 files changed, 8 insertions(+), 41 deletions(-)
+
+242488e | 2026-12-16 | H | feat(admin): wire cancellation requests route, logout confirmation, and drop reviews route
+ src/features/admin/live/LiveAdminWorkspace.jsx | 34 ++++++++++++++++++--------
+ src/features/admin/live/LiveShared.jsx         |  2 +-
+ 2 files changed, 25 insertions(+), 11 deletions(-)
+
+567cefb | 2026-12-16 | H | feat(admin): sync filters to URL and display asOf timestamp in LiveProductOverviewScreen
+ .../admin/live/LiveProductOverviewScreen.jsx       | 37 +++++++++++-----------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
+
+b6626f3 | 2026-12-16 | H | feat(admin): upgrade LiveStatisticsScreen with period comparison, timezone, and CSV export
+ src/features/admin/live/LiveStatisticsScreen.jsx | 556 +++++++++++++++++------
+ 1 file changed, 417 insertions(+), 139 deletions(-)
+
+4329eaa | 2026-12-16 | H | feat(admin): add sales statistics and CSV export endpoints to adminSales API
+ src/api/adminSales.js | 61 +++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 54 insertions(+), 7 deletions(-)
+
+30e2c26 | 2026-12-16 | H | feat(admin): add shipping fee, payment method toggles, and dirty fix in LiveSettingsScreen
+ src/features/admin/live/LiveSettingsScreen.jsx | 157 +++++++++++++++++++++++--
+ 1 file changed, 145 insertions(+), 12 deletions(-)
+
+c36f296 | 2026-12-16 | H | feat(admin): add shippingFee and paymentMethods to adminStoreSettings API
+ src/api/adminStoreSettings.js | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+2136a28 | 2026-12-16 | H | feat(admin): support category-scoped vouchers in LiveVouchersScreen
+ src/features/admin/live/LiveVouchersScreen.jsx | 97 +++++++++++++++++++++++---
+ 1 file changed, 87 insertions(+), 10 deletions(-)
+
+424df0d | 2026-12-16 | H | feat(admin): add nullable categoryId scope to adminVouchers API
+ src/api/adminVouchers.js | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+dd08bd8 | 2026-12-16 | H | feat(admin): integrate points wallet ledger and store cash-out dialog in LiveCustomersScreen
+ src/features/admin/live/LiveCustomersScreen.jsx | 436 +++++++++++++++++++++++-
+ 1 file changed, 424 insertions(+), 12 deletions(-)
+
+69b66fc | 2026-12-16 | H | feat(admin): add idempotent pendingCashOutCommands external store
+ src/features/admin/live/pendingCashOutCommands.js | 191 ++++++++++++++++++++++
+ 1 file changed, 191 insertions(+)
+
+cc5eee3 | 2026-12-16 | H | feat(admin): add customer points wallet and cash-out API client
+ src/api/adminPoints.js | 72 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+
+3bf3c84 | 2026-12-16 | H | feat(admin): add LiveCancellationRequestsScreen for VNPAY cancellation approval and rejection
+ .../admin/live/LiveCancellationRequestsScreen.jsx  | 385 +++++++++++++++++++++
+ 1 file changed, 385 insertions(+)
+
+71cfb2c | 2026-12-16 | H | feat(admin): add VNPAY paid-order cancellation requests API client
+ src/api/adminCancellationRequests.js | 69 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+
+63c4f9d | 2026-12-16 | H | feat(admin): add payment details panel and VNPAY direct-cancel guard to LiveOrdersScreen
+ src/features/admin/live/LiveOrdersScreen.jsx | 143 ++++++++++++++++++++++++---
+ 1 file changed, 130 insertions(+), 13 deletions(-)
+
+1cab726 | 2026-12-16 | H | fix(admin): key inventory history by adminId and reset history page after save
+ src/features/admin/live/LiveInventoryScreen.jsx | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+05d31e8 | 2026-12-16 | H | fix(admin): enforce Java long bounds and safe settlement in LiveStockDialog
+ src/features/admin/live/LiveStockDialog.jsx | 55 +++++++++++++++++++++++------
+ 1 file changed, 44 insertions(+), 11 deletions(-)
+
+0b0ab95 | 2026-12-16 | H | fix(admin): preserve draft taxonomyVersion across updates in LiveTaxonomyScreen
+ src/features/admin/live/LiveTaxonomyScreen.jsx | 84 +++++++++++++++++++-------
+ 1 file changed, 63 insertions(+), 21 deletions(-)
+
+42945b0 | 2026-12-16 | H | fix(admin): guard amount formatting and clear row errors in LiveVariantPanel
+ src/features/admin/live/LiveVariantPanel.jsx | 28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+
+647d754 | 2026-12-16 | H | fix(admin): enforce archived and published gallery constraints in LiveGalleryPanel
+ src/features/admin/live/LiveGalleryPanel.jsx | 59 ++++++++++++++++++++++------
+ 1 file changed, 46 insertions(+), 13 deletions(-)
+
+be01af6 | 2026-12-16 | H | fix(admin): add archive confirmation dialog and archived guards in LiveProductEditor
+ src/features/admin/live/LiveProductEditor.jsx | 99 ++++++++++++++++++++++++---
+ 1 file changed, 88 insertions(+), 11 deletions(-)
+
+17c44cd | 2026-12-16 | H | fix(admin): invalidate inventory cache and display taxonomy errors in LiveProductsScreen
+ src/features/admin/live/LiveProductsScreen.jsx | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+b32dc99 | 2026-12-16 | H | fix(admin): deduplicate paginated taxonomy records in listAllAdminTaxonomy
+ src/api/adminCatalog.js | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+9b8b5f7 | 2026-12-16 | H | feat(admin): add payment, cancellation, cash-out, and store settings helpers in adminErrors
+ src/features/admin/adminErrors.js | 148 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 142 insertions(+), 6 deletions(-)
+
+38fb30f | 2026-12-16 | H | feat(admin): enable store settings and voucher code-claim capabilities by default
+ src/features/admin/live/liveCapabilities.js | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+6549c57 | 2026-12-16 | H | perf(app): split live and dev-only mock admin lazy imports in App router
+ src/App.jsx | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+100b150 | 2026-12-16 | H | feat(header): show admin portal link when pure ROLE_ADMIN gets 403 on /api/me
+ src/components/Header.jsx | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+dc8469d | 2026-12-16 | H | feat(auth): link to /admin portal on 403 profile error in ProtectedRoute
+ src/components/ProtectedRoute.jsx | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+a2c2b93 | 2026-12-16 | H | feat(auth): redirect pure ROLE_ADMIN and link to /admin in GuestRoute
+ src/components/GuestRoute.jsx | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+85ebdf9 | 2026-12-16 | H | fix(auth): redirect pure ROLE_ADMIN login to /admin and clarify retry label
+ src/features/customer/auth/AuthForm.jsx   |  8 ++++++--
+ src/features/customer/auth/useAuthForm.js | 20 ++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+
+d1ccc95 | 2026-12-16 | H | feat(auth): export isLiveAdminEnabled helper with production support
+ src/features/customer/auth/navigation.js | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+6fdcbdf | 2026-12-16 | H | fix(auth): disable profile query refetchOnWindowFocus in AuthProvider
+ src/features/customer/auth/AuthProvider.jsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+3e0c844 | 2026-12-16 | H | fix(app): disable React Query refetchOnWindowFocus globally
+ src/main.jsx | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+ad3038c | 2026-12-16 | H | feat(api): support text and blob responseType in HTTP client
+ src/api/client.js | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+3e5b70a | 2026-12-16 | Ng Cong Kien | feat: let user filter and search for product in page
+ .../customer/comparison/ComparisonPage.jsx         | 76 +++++++++++++++++-----
+ .../comparison/ComparisonPickerFilters.css         |  6 ++
+ .../comparison/ComparisonPickerFilters.jsx         | 46 +++++++++++++
+ .../customer/comparison/ComparisonProductCard.jsx  | 25 +++++--
+ .../comparison/ComparisonProductPicker.css         | 25 +++++++
+ src/features/customer/comparison/comparisonApi.js  | 14 ++--
+ .../customer/comparison/useComparisonCandidates.js | 50 +++++++++-----
+ .../customer/comparison/useComparisonCategories.js | 20 ++++++
+ 8 files changed, 218 insertions(+), 44 deletions(-)
+
+43be10f | 2026-12-16 | Ng Cong Kien | fix: remove redundancy within the header
+ src/components/Header.css                       | 554 ++++++++++++------------
+ src/components/Header.jsx                       |  19 +-
+ src/features/customer/category/CategoryMenu.jsx |  86 ++++
+ 3 files changed, 378 insertions(+), 281 deletions(-)
+
+3ec5d35 | 2026-12-15 | DerZz | feat(assistant): add progressive SSE chat streaming with automatic JSON fallback
+ src/features/assistant/ChatWidget.jsx  |  25 +++++-
+ src/features/assistant/assistantApi.js | 139 ++++++++++++++++++++++++++++++++-
+ tests/components/ChatWidget.test.jsx   |  31 ++++++++
+ 3 files changed, 189 insertions(+), 6 deletions(-)
+
+4154526 | 2026-12-15 | DerZz | Merge branch 'feat/shopping-action-cards' into main
+82aec5e | 2026-12-15 | DerZz | feat(assistant): add 1-click express checkout confirmation for chained actions
+ src/features/assistant/ChatWidget.css |   9 ++
+ src/features/assistant/ChatWidget.jsx | 205 +++++++++++++++++++++++++---------
+ tests/components/ChatWidget.test.jsx  |  67 ++++++++++-
+ 3 files changed, 226 insertions(+), 55 deletions(-)
+
+e05ce1b | 2026-12-15 | Ng Cong Kien | fix: remove mock values and place holder at brand/category icon, and discovery prompt, and connect the search api correctly
+ src/features/customer/storefront/BrandPartners.css |  4 +-
+ src/features/customer/storefront/BrandPartners.jsx | 15 ++--
+ .../customer/storefront/CategorySection.css        |  6 +-
+ .../customer/storefront/CategorySection.jsx        | 35 +++------
+ .../customer/storefront/DiscoveryBanner.jsx        |  4 +-
+ .../customer/storefront/FeaturedProducts.css       |  5 +-
+ .../customer/storefront/FeaturedProducts.jsx       | 32 +++++++--
+ .../customer/storefront/ServiceCommitments.jsx     |  2 +-
+ .../customer/storefront/StorefrontFooter.css       |  2 +-
+ .../customer/storefront/StorefrontFooter.jsx       | 10 +--
+ .../customer/storefront/StorefrontPage.jsx         | 82 +++++++++++++---------
+ .../customer/storefront/categoryOptions.js         | 26 +++++++
+ .../customer/storefront/discoveryOptions.js        | 14 ++++
+ src/features/customer/storefront/storefrontApi.js  |  9 +++
+ src/features/customer/storefront/useStorefront.js  | 26 ++++++-
+ src/mocks/storefront.js                            | 73 -------------------
+ tests/components/Storefront.test.jsx               | 81 +++++++++++++++++----
+ 17 files changed, 246 insertions(+), 180 deletions(-)
+
+05b87b8 | 2026-12-15 | Ng Cong Kien | fix: homepage actually use the personalization now
+ .../customer/storefront/FeaturedProducts.css       |  6 --
+ .../customer/storefront/FeaturedProducts.jsx       | 25 +++---
+ .../customer/storefront/StorefrontPage.jsx         | 32 ++++----
+ src/features/customer/storefront/storefrontApi.js  | 35 ++++-----
+ src/features/customer/storefront/useStorefront.js  | 26 ++++---
+ tests/components/Storefront.test.jsx               | 90 ++++++++++++++++++++++
+ 6 files changed, 148 insertions(+), 66 deletions(-)
+
+88950c4 | 2026-12-15 | Ng Cong Kien | feat: recent viewed item, include header change, ui implementation, and api enpoint connection
+ src/App.jsx                                        |  2 +
+ src/components/Header.jsx                          |  2 +
+ src/features/customer/account/AccountLayout.jsx    |  1 +
+ src/features/customer/account/AccountSidebar.jsx   |  9 ++-
+ .../customer/product-detail/ProductDetailPage.jsx  |  2 +
+ src/features/customer/products/ProductCard.jsx     |  6 +-
+ .../customer/recently-viewed/HistoryMenu.jsx       | 47 ++++++++++++++
+ .../customer/recently-viewed/RecentlyViewed.css    | 26 ++++++++
+ .../customer/recently-viewed/RecentlyViewed.jsx    | 47 ++++++++++++++
+ src/features/customer/recently-viewed/recentApi.js | 56 +++++++++++++++++
+ .../recently-viewed/useTrackProductView.js         | 24 ++++++++
+ tests/components/RecentlyViewed.test.jsx           | 71 ++++++++++++++++++++++
+ 12 files changed, 289 insertions(+), 4 deletions(-)
+
+266379d | 2026-12-14 | DerZz | fix(assistant): strip and extract inline quickReplies suffix on last line
+ src/features/assistant/assistantApi.js | 15 ++++++++++-----
+ tests/components/ChatWidget.test.jsx   |  8 ++++++++
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+
+89b225d | 2026-12-14 | Ng Cong Kien | feat: temporary workaround to look at review dialogue
+ src/features/customer/orders/OrderConfirmation.jsx | 15 ++++++++-------
+ src/features/customer/reviews/ReviewDialog.jsx     |  7 +++++--
+ tests/components/CustomerReviews.test.jsx          | 14 ++++++++++++++
+ 3 files changed, 27 insertions(+), 9 deletions(-)
+
+56c0726 | 2026-12-14 | Ng Cong Kien | feat: user now has the ability to creat/view/edit/delete there review
+ src/App.jsx                                        |   2 +
+ src/features/customer/account/AccountLayout.jsx    |   1 +
+ src/features/customer/account/AccountSidebar.jsx   |   8 ++
+ src/features/customer/orders/OrderConfirmation.jsx |  25 +++++
+ .../customer/product-detail/ProductDetailPage.jsx  |   2 +-
+ .../customer/product-detail/ProductReviews.jsx     |  10 +-
+ src/features/customer/reviews/MyReviewsScreen.jsx  |  43 ++++++++
+ src/features/customer/reviews/ReviewDialog.jsx     | 109 ++++++++++++++++++++
+ src/features/customer/reviews/Reviews.css          |  71 +++++++++++++
+ src/features/customer/reviews/reviewsApi.js        |  61 +++++++++++
+ src/features/customer/reviews/useMyReviews.js      |  14 +++
+ tests/components/CustomerReviews.test.jsx          | 113 +++++++++++++++++++++
+ tests/components/orders.test.jsx                   |  21 ++--
+ 13 files changed, 464 insertions(+), 16 deletions(-)
+
+b705bfa | 2026-12-14 | Ng Cong Kien | fix: rating distribution and review count now come from api
+ .../customer/product-detail/ProductDetailPage.jsx  |   6 +-
+ .../customer/product-detail/ProductReviews.css     |   2 +-
+ .../customer/product-detail/ProductReviews.jsx     |  72 +++++++++--
+ .../customer/product-detail/productDetailApi.js    | 139 ++++++++++++++-------
+ tests/productDetailApi.test.js                     |  15 +++
+ 5 files changed, 177 insertions(+), 57 deletions(-)

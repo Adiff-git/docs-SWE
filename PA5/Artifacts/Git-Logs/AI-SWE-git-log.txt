@@ -1,0 +1,584 @@
+07064c8 | 2026-12-23 | DerZz | fix(agent): add off-topic scope guard, quick_replies fallback, and filter empty review bullets
+ src/ai_service/agent/prompts/system.py | 5 +++++
+ src/ai_service/agent/review_summary.py | 5 ++++-
+ src/ai_service/agent/service.py        | 9 ++++++++-
+ tests/test_shopping_pipeline.py        | 6 +++++-
+ 4 files changed, 22 insertions(+), 3 deletions(-)
+
+700590d | 2026-12-23 | DerZz | style: wrap long lines to satisfy ruff E501
+ src/ai_service/agent/orchestrator.py           | 6 ++++--
+ src/ai_service/agent/tools/shopping_actions.py | 3 ++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+42ea032 | 2026-12-23 | DerZz | Merge remote-tracking branch 'origin/main'
+fdf5d35 | 2026-12-23 | DerZz | fix(agent): support physical_ram spec filtering, PC bundle compatibility, and quick_replies prompt rules
+ src/ai_service/agent/prompts/system.py | 38 ++++++++++----
+ src/ai_service/agent/service.py        |  8 +--
+ src/ai_service/agent/tools/backend.py  | 19 +++++--
+ src/ai_service/agent/tools/products.py | 95 ++++++++++++++++++++++++++++++++--
+ src/ai_service/agent/tools/schemas.py  | 43 ++++++++++++---
+ tests/test_agent.py                    | 18 ++++++-
+ tests/test_backend_products.py         | 43 +++++++++++++++
+ tests/test_bundle_and_multimodal.py    | 38 ++++++++++++++
+ tests/test_tools.py                    | 19 ++++++-
+ 9 files changed, 292 insertions(+), 29 deletions(-)
+
+d2c7211 | 2026-12-23 | Nguyen Hoang Gia | Merge pull request #4 from Adiff-git/fix/pa5-ai-chatbot-bugs
+4d5e6c5 | 2026-12-23 | Nguyen Hoang Gia | fix(agent): gracefully synthesize on tool-call budget limit and improve search/voucher prompts
+ src/ai_service/agent/orchestrator.py           | 97 +++++++++++++++++++++++---
+ src/ai_service/agent/prompts/system.py         | 16 +++--
+ src/ai_service/agent/tools/shopping_actions.py |  4 +-
+ 3 files changed, 100 insertions(+), 17 deletions(-)
+
+e60d439 | 2026-12-22 | DerZz | test: align agent limit, recommendation filter, and openapi route tests
+ tests/test_agent.py       | 2 +-
+ tests/test_agent_core.py  | 4 ++--
+ tests/test_chat_errors.py | 4 ++--
+ tests/test_health.py      | 1 +
+ 4 files changed, 6 insertions(+), 5 deletions(-)
+
+00b99e0 | 2026-12-18 | DerZz | fix(agent): raise tool call/evidence limits, filter exhausted vouchers, and improve cart context
+ src/ai_service/agent/conversation.py           |  2 +-
+ src/ai_service/agent/orchestrator.py           |  2 +-
+ src/ai_service/agent/prompts/system.py         | 15 +++++---
+ src/ai_service/agent/tools/shopping_actions.py | 47 ++++++++++++++++++++++++--
+ tests/test_agent_tools.py                      |  2 +-
+ 5 files changed, 59 insertions(+), 9 deletions(-)
+
+e57d3c8 | 2026-12-17 | DerZz | chore: add CLAUDE.md and .claudeignore
+ .claudeignore | 35 +++++++++++++++++++++++++++++++++++
+ .gitignore    |  4 ++++
+ CLAUDE.md     | 37 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 76 insertions(+)
+
+5fc0910 | 2026-12-17 | DerZz | feat(api): add cached AI product review summary endpoint
+ src/ai_service/agent/review_summary.py | 201 +++++++++++++++++++++++++++++++++
+ src/ai_service/api/v1/router.py        |   2 +
+ src/ai_service/main.py                 |   7 ++
+ tests/test_review_summary.py           |  96 ++++++++++++++++
+ 4 files changed, 306 insertions(+)
+
+dd54fcf | 2026-12-17 | DerZz | feat(agent): add plan_setup_bundle tool, multimodal input, and category-first search
+ src/ai_service/agent/conversation.py       |   2 +
+ src/ai_service/agent/orchestrator.py       |  47 +++++-
+ src/ai_service/agent/prompts/builder.py    |  20 ++-
+ src/ai_service/agent/prompts/system.py     |  29 +++-
+ src/ai_service/agent/schemas.py            |  36 +++-
+ src/ai_service/agent/service.py            |  14 +-
+ src/ai_service/agent/tools/products.py     | 135 +++++++++++++++
+ src/ai_service/agent/tools/schemas.py      |  44 +++++
+ src/ai_service/integrations/llm/schemas.py |  44 ++++-
+ tests/test_agent_tools.py                  |   1 +
+ tests/test_backend_products.py             |   2 +-
+ tests/test_bundle_and_multimodal.py        | 256 +++++++++++++++++++++++++++++
+ tests/test_shopping_pipeline.py            |   1 +
+ tests/test_tools.py                        |   3 +-
+ 14 files changed, 608 insertions(+), 26 deletions(-)
+
+bd9069a | 2026-12-16 | DerZz | feat(agent): increase MAX_TOOL_ROUNDS to 5 and MAX_TOOL_CALLS to 10
+ docs/tools.md                        | 4 ++--
+ src/ai_service/agent/orchestrator.py | 4 ++--
+ tests/test_agent_tools.py            | 6 +++---
+ tests/test_chat_errors.py            | 4 ++--
+ 4 files changed, 9 insertions(+), 9 deletions(-)
+
+d589d25 | 2026-12-16 | DerZz | feat(agent): increase MAX_TOOL_ROUNDS to 3 and MAX_TOOL_CALLS to 6
+ docs/tools.md                        | 4 ++--
+ src/ai_service/agent/orchestrator.py | 4 ++--
+ tests/test_agent_tools.py            | 8 ++++----
+ tests/test_chat_errors.py            | 4 ++--
+ 4 files changed, 10 insertions(+), 10 deletions(-)
+
+fd752bd | 2026-12-16 | DerZz | Merge branch 'feat/express-checkout-and-sse' into main
+5881553 | 2026-12-15 | DerZz | fix(agent): truncate long product names in action summaries and clarify express checkout prompt
+ src/ai_service/agent/prompts/system.py         |  8 ++++----
+ src/ai_service/agent/tools/shopping_actions.py | 12 +++++++-----
+ tests/test_agent_evaluation.py                 |  2 +-
+ 3 files changed, 12 insertions(+), 10 deletions(-)
+
+bc66487 | 2026-12-15 | DerZz | fix(prompt): require propose_express_checkout call in round 2 for express checkout
+ src/ai_service/agent/prompts/system.py | 13 +++++++------
+ tests/test_agent_evaluation.py         |  2 +-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+a72216d | 2026-12-15 | DerZz | feat(agent): add SSE chat streaming endpoint and OpenAI stream adapter
+ docs/api-contracts.md                       |   7 +
+ docs/tools.md                               |   4 +-
+ src/ai_service/agent/orchestrator.py        | 146 +++++++++++++++++
+ src/ai_service/agent/router.py              |  79 ++++++++--
+ src/ai_service/agent/service.py             |  20 ++-
+ src/ai_service/integrations/llm/__init__.py |   2 +
+ src/ai_service/integrations/llm/client.py   | 234 +++++++++++++++++++++++++++-
+ src/ai_service/main.py                      |   7 +-
+ tests/test_chat_stream.py                   | 196 +++++++++++++++++++++++
+ 9 files changed, 673 insertions(+), 22 deletions(-)
+
+b5ac2ad | 2026-12-15 | DerZz | feat(agent): add propose_express_checkout bundle tool and prompt v1.7.0
+ src/ai_service/agent/prompts/system.py         |  10 ++-
+ src/ai_service/agent/service.py                |  44 ++++++----
+ src/ai_service/agent/tools/schemas.py          |  26 ++++++
+ src/ai_service/agent/tools/shopping_actions.py | 111 +++++++++++++++++++++++++
+ tests/test_agent_evaluation.py                 |   2 +-
+ tests/test_shopping_actions.py                 |  87 +++++++++++++++++++
+ tests/test_shopping_pipeline.py                |   1 +
+ 7 files changed, 261 insertions(+), 20 deletions(-)
+
+a219913 | 2026-12-14 | DerZz | Merge branch 'feat/shopping-actions' into main
+ef3e9c2 | 2026-12-14 | DerZz | fix(agent): parse inline trailing quick_replies after terminal punctuation
+ src/ai_service/agent/service.py |  7 ++++---
+ tests/test_shopping_actions.py  | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+4b528c9 | 2026-12-14 | DerZz | feat(agent): add review digest counts and trade-off comparison prompt v1.6.0
+ docs/tools.md                          |  8 ++---
+ src/ai_service/agent/prompts/system.py | 18 +++++++---
+ src/ai_service/agent/tools/backend.py  |  4 +++
+ src/ai_service/agent/tools/schemas.py  |  4 +++
+ tests/test_agent_evaluation.py         |  2 +-
+ tests/test_backend_products.py         | 63 ++++++++++++++++++++++++++++++++++
+ 6 files changed, 90 insertions(+), 9 deletions(-)
+
+85c3ed9 | 2026-12-14 | DerZz | feat(agent): add voucher upgrade threshold hints and cart health warnings
+ src/ai_service/agent/tools/schemas.py          |  16 +++
+ src/ai_service/agent/tools/shopping_actions.py | 116 ++++++++++++++++++--
+ tests/test_shopping_actions.py                 | 144 +++++++++++++++++++++++++
+ 3 files changed, 266 insertions(+), 10 deletions(-)
+
+81b0922 | 2026-12-13 | DerZz | docs: document shopping action, cart, order tools and chat response fields
+ docs/api-contracts.md | 11 ++++++++++-
+ docs/tools.md         | 20 ++++++++++++++++++--
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+
+acddb32 | 2026-12-13 | DerZz | feat(agent): add read-only get_my_orders tool with status filter
+ src/ai_service/agent/prompts/system.py         |   6 +-
+ src/ai_service/agent/tools/schemas.py          |  43 +++++++++
+ src/ai_service/agent/tools/shopping_actions.py | 121 +++++++++++++++++++++++
+ tests/test_agent_evaluation.py                 |   2 +-
+ tests/test_my_orders.py                        | 129 +++++++++++++++++++++++++
+ tests/test_shopping_pipeline.py                |   1 +
+ 6 files changed, 300 insertions(+), 2 deletions(-)
+
+65f672b | 2026-12-13 | DerZz | feat(agent): add get_my_cart tool with best-voucher evaluation and entitlement resolution
+ src/ai_service/agent/prompts/system.py         |  15 +-
+ src/ai_service/agent/tools/schemas.py          |  47 ++++
+ src/ai_service/agent/tools/shopping_actions.py | 253 ++++++++++++++++++++-
+ tests/test_agent_evaluation.py                 |   2 +-
+ tests/test_shopping_actions.py                 | 290 +++++++++++++++++++++++++
+ tests/test_shopping_pipeline.py                |   1 +
+ 6 files changed, 595 insertions(+), 13 deletions(-)
+
+1a596cd | 2026-12-13 | DerZz | feat(agent): auto-evaluate customer vouchers on consultation and add quick_replies
+ src/ai_service/agent/prompts/system.py | 19 +++++++++++------
+ src/ai_service/agent/schemas.py        |  1 +
+ src/ai_service/agent/service.py        | 38 ++++++++++++++++++++++++++++++++++
+ tests/test_agent.py                    |  2 ++
+ tests/test_agent_evaluation.py         |  2 +-
+ tests/test_chat_errors.py              |  1 +
+ tests/test_shopping_actions.py         |  9 +++++++-
+ tests/test_shopping_pipeline.py        |  2 ++
+ 8 files changed, 66 insertions(+), 8 deletions(-)
+
+7673cc9 | 2026-12-13 | DerZz | feat(agent): add preview_prices_with_vouchers tool and consultation prompt
+ src/ai_service/agent/prompts/system.py         |   9 +-
+ src/ai_service/agent/tools/schemas.py          |  42 ++-
+ src/ai_service/agent/tools/shopping_actions.py |  63 +++++
+ tests/test_agent_evaluation.py                 |   2 +-
+ tests/test_shopping_actions.py                 | 352 ++++++++++++++++++++++++-
+ tests/test_shopping_pipeline.py                |   1 +
+ 6 files changed, 465 insertions(+), 4 deletions(-)
+
+2198c33 | 2026-12-12 | Nguyen Hoang Gia | fix(agent): wire shopping action tools, fetch backend vouchers, and update prompt
+ src/ai_service/agent/prompts/system.py         |  18 ++-
+ src/ai_service/agent/router.py                 |  15 +++
+ src/ai_service/agent/tools/schemas.py          |  10 +-
+ src/ai_service/agent/tools/shopping_actions.py | 168 +++++++++++++++++++++++--
+ src/ai_service/main.py                         |   9 +-
+ tests/test_shopping_actions.py                 | 101 +++++++++++++++
+ tests/test_shopping_pipeline.py                |   4 +
+ 7 files changed, 304 insertions(+), 21 deletions(-)
+
+cf89c77 | 2026-12-12 | DerZz | feat(agent): Phase 2 add find_best_voucher and confirmation-gated pending_actions
+ src/ai_service/agent/schemas.py                |  12 +-
+ src/ai_service/agent/service.py                |  25 +++-
+ src/ai_service/agent/tools/schemas.py          |  94 +++++++++++-
+ src/ai_service/agent/tools/shopping_actions.py | 159 ++++++++++++++++++++
+ tests/test_agent.py                            |   2 +
+ tests/test_chat_errors.py                      |   1 +
+ tests/test_shopping_actions.py                 | 193 +++++++++++++++++++++++++
+ tests/test_shopping_pipeline.py                |   2 +
+ 8 files changed, 483 insertions(+), 5 deletions(-)
+
+d84a5ac | 2026-12-09 | DerZz | test(agent): Q01-Q03 add security, injection, redaction, and concurrency tests
+ tests/test_security_and_regression.py | 357 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 357 insertions(+)
+
+8fed275 | 2026-12-09 | DerZz | feat(agent): A08 add bounded get_product_reviews tool and document similar-tool deferral
+ docs/tools.md                          |  6 ++-
+ scripts/evaluate_agent.py              |  9 ++++
+ src/ai_service/agent/prompts/system.py |  4 +-
+ src/ai_service/agent/tools/backend.py  | 92 ++++++++++++++++++++++++++++++++
+ src/ai_service/agent/tools/products.py | 24 +++++++++
+ src/ai_service/agent/tools/provider.py | 11 ++++
+ src/ai_service/agent/tools/schemas.py  | 37 ++++++++++++-
+ tests/test_agent_tools.py              |  1 +
+ tests/test_backend_products.py         | 96 +++++++++++++++++++++++++++++++++-
+ tests/test_shopping_pipeline.py        |  1 +
+ tests/test_tools.py                    |  9 +++-
+ 11 files changed, 284 insertions(+), 6 deletions(-)
+
+4e16dd6 | 2026-12-09 | DerZz | feat(agent): A07 ground and revalidate multi-turn follow-up product references
+ src/ai_service/agent/followup.py       | 110 +++++++++++++
+ src/ai_service/agent/orchestrator.py   |  20 +++
+ src/ai_service/agent/prompts/system.py |   7 +-
+ tests/test_followup_references.py      | 277 +++++++++++++++++++++++++++++++++
+ 4 files changed, 413 insertions(+), 1 deletion(-)
+
+b8f012f | 2026-12-09 | DerZz | feat(agent): C02 add prioritized recommended_product_ids to ChatResponse
+ docs/agent-chat-api-contract.md |  6 ++--
+ docs/api-contracts.md           |  7 ++--
+ src/ai_service/agent/schemas.py |  1 +
+ src/ai_service/agent/service.py | 64 +++++++++++++++++++++++++++++++++++-
+ tests/test_agent.py             | 13 +++++++-
+ tests/test_chat_errors.py       |  1 +
+ tests/test_shopping_pipeline.py | 72 +++++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 158 insertions(+), 6 deletions(-)
+
+35268c3 | 2026-12-09 | DerZz | fix(eval): support list_categories in agent evaluation runner
+ scripts/evaluate_agent.py      | 29 +++++++++++++-
+ tests/test_agent_evaluation.py | 87 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 115 insertions(+), 1 deletion(-)
+
+dee2fe0 | 2026-12-08 | DerZz | fix(prompt): clarify list_categories and availability status mapping
+ src/ai_service/agent/prompts/system.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+07956f8 | 2026-12-08 | DerZz | feat(agent): add list_categories discovery tool
+ src/ai_service/agent/prompts/system.py |  2 +-
+ src/ai_service/agent/tools/backend.py  | 22 ++++++++++++++++++++++
+ src/ai_service/agent/tools/products.py | 30 ++++++++++++++++++++++++++++++
+ src/ai_service/agent/tools/provider.py |  7 +++++++
+ src/ai_service/agent/tools/schemas.py  | 21 ++++++++++++++++++++-
+ tests/test_agent_tools.py              |  6 +++++-
+ tests/test_backend_products.py         | 28 +++++++++++++++++++++++++++-
+ tests/test_shopping_pipeline.py        |  1 +
+ tests/test_tools.py                    |  4 ++--
+ 9 files changed, 115 insertions(+), 6 deletions(-)
+
+686ec05 | 2026-12-07 | DerZz | feat(agent): A06 map variant availability and pricing
+ src/ai_service/agent/prompts/system.py |  2 +
+ src/ai_service/agent/tools/backend.py  | 85 ++++++++++++++++++++++++++++++++++
+ src/ai_service/agent/tools/schemas.py  | 34 ++++++++++++++
+ tests/test_backend_products.py         | 77 +++++++++++++++++++++++++++++-
+ tests/test_shopping_pipeline.py        |  2 +-
+ 5 files changed, 198 insertions(+), 2 deletions(-)
+
+4ed6263 | 2026-12-07 | DerZz | feat(agent): A05 extend brand, spec, and sort filters
+ src/ai_service/agent/prompts/system.py |  2 +
+ src/ai_service/agent/tools/backend.py  | 52 ++++++++++++++++++++--
+ src/ai_service/agent/tools/schemas.py  | 50 +++++++++++++++++++++
+ tests/test_backend_products.py         | 80 ++++++++++++++++++++++++++++++++++
+ tests/test_tools.py                    |  3 ++
+ 5 files changed, 183 insertions(+), 4 deletions(-)
+
+4db66c2 | 2026-12-06 | DerZz | fix(prompt): use concise English catalog search keywords
+ src/ai_service/agent/prompts/system.py | 6 +++++-
+ tests/test_agent_evaluation.py         | 2 +-
+ tests/test_prompts.py                  | 9 +++++++++
+ 3 files changed, 15 insertions(+), 2 deletions(-)
+
+456c9c4 | 2026-11-28 | Lê Đức Thịnh | Merge pull request #3 from Adiff-git/release/pa4-ai-final
+a2dd2c5 | 2026-11-28 | DerZz | fix: prepare PA4 agent release review
+ .env.example                                       |   3 +-
+ README.md                                          | 159 +++-
+ compose.yaml                                       |   4 +
+ docs/agent-chat-api-contract.md                    |   5 +-
+ docs/architecture.md                               |  66 +-
+ docs/prompts.md                                    |   8 +-
+ docs/reports/pa4-release-readiness.md              | 116 +++
+ docs/tools.md                                      |   6 +-
+ .../agent/results/pa4-release/deterministic.json   | 951 +++++++++++++++++++++
+ .../agent/results/pa4-release/deterministic.md     |  28 +
+ .../agent/results/pa4-release/prerequisites.json   |  16 +
+ tests/test_compose_config.py                       |  65 ++
+ 12 files changed, 1355 insertions(+), 72 deletions(-)
+
+10341f8 | 2026-11-27 | DerZz | update Final evaluation and evidence.
+ docs/reports/swe-167-evaluation.md                 | 157 ++++
+ .../agent/results/swe-167/deterministic.json       | 951 +++++++++++++++++++++
+ evaluations/agent/results/swe-167/deterministic.md |  28 +
+ evaluations/agent/results/swe-167/live-status.json |  37 +
+ .../agent/results/swe-167/prerequisites.json       |  16 +
+ evaluations/agent/results/swe-167/pytest.xml       |   1 +
+ 6 files changed, 1190 insertions(+)
+
+98d7c59 | 2026-11-27 | DerZz | feat: prepare agent evaluation
+ docs/agent-evaluation.md                  | 164 +++++++++
+ docs/backend-catalog-integration.md       |  25 ++
+ docs/templates/agent-evaluation-report.md |  49 +++
+ evaluations/agent/live.template.json      |  25 ++
+ evaluations/agent/synthetic.json          | 116 ++++++
+ scripts/evaluate_agent.py                 | 592 ++++++++++++++++++++++++++++++
+ tests/test_agent_evaluation.py            | 310 ++++++++++++++++
+ tests/test_shopping_pipeline.py           | 387 +++++++++++++++++++
+ 8 files changed, 1668 insertions(+)
+
+ceac977 | 2026-11-27 | DerZz | fix: audit and fix integration errors
+ docs/backend-catalog-integration.md   | 49 ++++++++++++++++++++++++++++------
+ src/ai_service/agent/tools/backend.py |  7 ++++-
+ tests/test_backend_products.py        | 50 +++++++++++++++++++++++++++++++++--
+ 3 files changed, 95 insertions(+), 11 deletions(-)
+
+e944be2 | 2026-11-26 | DerZz | fix: chat api error handling
+ docs/agent-chat-api-contract.md |  74 ++++++-
+ docs/api-contracts.md           |  25 ++-
+ src/ai_service/agent/router.py  |  31 ++-
+ src/ai_service/agent/schemas.py |  14 ++
+ src/ai_service/agent/service.py |   3 +
+ src/ai_service/main.py          |  22 +++
+ tests/test_agent.py             |   8 +
+ tests/test_chat_errors.py       | 416 ++++++++++++++++++++++++++++++++++++++++
+ 8 files changed, 572 insertions(+), 21 deletions(-)
+
+64f1f90 | 2026-11-26 | DerZz | swe-166 step 2 done: connect ShoppingAgent w/ ChatAPI
+ docs/agent-chat-api-contract.md       | 135 ++++++++----
+ docs/api-contracts.md                 |  81 +++----
+ docs/backend-api-contract-proposal.md |  40 ++--
+ docs/backend-catalog-integration.md   |   9 +-
+ src/ai_service/agent/orchestrator.py  |   4 +-
+ src/ai_service/agent/router.py        |  25 ++-
+ src/ai_service/agent/schemas.py       |  23 +-
+ src/ai_service/agent/service.py       |  36 ++-
+ src/ai_service/agent/tools/backend.py |  11 +-
+ tests/test_agent.py                   | 219 ++++++++++++++++++-
+ tests/test_backend_products.py        | 397 +++++++++++++++++++++++-----------
+ tests/test_llm_client.py              |   8 +-
+ 12 files changed, 738 insertions(+), 250 deletions(-)
+
+3b8417c | 2026-11-25 | DerZz |  finalize agent chat api contract
+ docs/agent-chat-api-contract.md       | 173 ++++++++++++++++++++++++++++++++++
+ docs/api-contracts.md                 |  11 +++
+ docs/backend-api-contract-proposal.md |   9 ++
+ 3 files changed, 193 insertions(+)
+
+6fb13da | 2026-11-14 | DerZz | feat: add doc and testing
+ README.md                                     |  48 ++++++---
+ docs/api-contracts.md                         |  19 ++--
+ docs/architecture.md                          |  39 +++----
+ docs/backend-api-contract-proposal.md         |  41 +++++---
+ docs/backend-catalog-integration.md           | 140 ++++++++++++++++++++++++++
+ docs/prompts.md                               |  20 ++--
+ docs/tools.md                                 |  83 +++++++--------
+ src/ai_service/agent/tools/schemas.py         |  58 +++++++++--
+ src/ai_service/integrations/backend_client.py |  44 ++++++--
+ src/ai_service/main.py                        |   5 +
+ tests/test_tools.py                           |   6 +-
+ 11 files changed, 385 insertions(+), 118 deletions(-)
+
+98b10eb | 2026-11-14 | DerZz | feat/agent-shopping-v2
+ src/ai_service/agent/conversation.py   |  28 +++-
+ src/ai_service/agent/orchestrator.py   |  30 +++-
+ src/ai_service/agent/prompts/system.py |  15 +-
+ src/ai_service/agent/tools/__init__.py |   4 +-
+ src/ai_service/agent/tools/backend.py  | 294 +++++++++++++++++++++++++++++++++
+ 5 files changed, 360 insertions(+), 11 deletions(-)
+
+c473495 | 2026-11-14 | DerZz | feat/agentshopping-v1
+ src/ai_service/agent/tools/products.py |   5 +-
+ src/ai_service/agent/tools/provider.py |  27 +-
+ src/ai_service/agent/tools/registry.py |  23 +-
+ tests/test_backend_products.py         | 493 +++++++++++++++++++++++++++++++++
+ 4 files changed, 537 insertions(+), 11 deletions(-)
+
+ee49f95 | 2026-11-11 | Nguyen Hoang Gia | docs(recommendation): record local merge and verification
+ RECOMMENDATION_CHECKPOINT.md        | 37 +++++++++++++++++--------------------
+ docs/recommendation-verification.md |  8 ++++++++
+ 2 files changed, 25 insertions(+), 20 deletions(-)
+
+f57856d | 2026-11-11 | Nguyen Hoang Gia | merge: integrate hybrid recommendation MVP
+ac6a6ee | 2026-11-11 | Nguyen Hoang Gia | feat(recommendation): implement hybrid recommendation engine
+ .env.example                                     |   5 +
+ README.md                                        |  46 +-
+ RECOMMENDATION_CHECKPOINT.md                     |  20 +
+ compose.yaml                                     |   2 +
+ docs/SWE-62-recommendation-data-requirements.md  |   4 +
+ docs/SWE-63-recommendation-architecture.md       |   4 +
+ docs/SWE-64-recommendation-baseline-design.md    |   4 +
+ docs/api-contracts.md                            |   5 +
+ docs/architecture.md                             |   5 +
+ docs/backend-api-contract-proposal.md            |   5 +
+ docs/recommendation-verification.md              |  69 +++
+ docs/recommendation.md                           |  90 ++++
+ pyproject.toml                                   |   1 +
+ scripts/benchmark_recommendation.py              |  39 ++
+ src/ai_service/core/config.py                    |   2 +
+ src/ai_service/main.py                           |  37 +-
+ src/ai_service/recommendation/engine.py          | 168 +++++++
+ src/ai_service/recommendation/inference.py       |  68 +++
+ src/ai_service/recommendation/internal_router.py |  55 +++
+ tests/fixtures/recommendation_content.json       | 545 +++++++++++++++++++++++
+ tests/test_health.py                             |   2 +
+ tests/test_hybrid.py                             | 238 ++++++++++
+ tests/test_recommendation_corpus.py              |  31 ++
+ uv.lock                                          | 236 ++++++++++
+ 24 files changed, 1663 insertions(+), 18 deletions(-)
+
+bf74818 | 2026-10-31 | Nguyen Hoang Gia | Merge pull request #1 from Adiff-git/feat/api-contract
+782d26c | 2026-10-31 | Nguyen Hoang Gia | Merge remote-tracking branch 'origin/main' into docs
+e9ad97a | 2026-10-31 | Nguyen Hoang Gia | docs: Add docs for recommended system
+ docs/SWE-62-recommendation-data-requirements.md | 159 ++++++++++++++++++++++++
+ docs/SWE-63-recommendation-architecture.md      | 146 ++++++++++++++++++++++
+ docs/SWE-64-recommendation-baseline-design.md   | 154 +++++++++++++++++++++++
+ 3 files changed, 459 insertions(+)
+
+4b503e8 | 2026-10-30 | DerZz | feat/backend-api-contract
+ README.md                                          |  10 +-
+ docs/api-contracts.md                              |  54 ++-
+ docs/architecture.md                               |   9 +-
+ docs/backend-api-contract-proposal.md              | 532 +++++++++++++++++++++
+ .../backend-api-contract-proposal.schema.json      | 249 ++++++++++
+ docs/tools.md                                      |   8 +
+ 6 files changed, 835 insertions(+), 27 deletions(-)
+
+63209ed | 2026-10-29 | DerZz | feat: SWE-68 tool calling interfaces
+ README.md                                   |  70 ++++--
+ docs/api-contracts.md                       |   8 +
+ docs/architecture.md                        |  45 +++-
+ docs/prompts.md                             |  29 +--
+ docs/tools.md                               | 138 ++++++++++++
+ src/ai_service/agent/exceptions.py          |   4 +
+ src/ai_service/agent/orchestrator.py        |  76 ++++++-
+ src/ai_service/agent/prompts/__init__.py    |   4 +-
+ src/ai_service/agent/prompts/builder.py     |   6 +-
+ src/ai_service/agent/prompts/system.py      |  29 ++-
+ src/ai_service/agent/tools/__init__.py      |  43 +++-
+ src/ai_service/agent/tools/products.py      |  69 ++++++
+ src/ai_service/agent/tools/provider.py      |  35 +++
+ src/ai_service/agent/tools/registry.py      | 114 ++++++++++
+ src/ai_service/agent/tools/schemas.py       | 108 +++++++++
+ src/ai_service/integrations/llm/__init__.py |  22 +-
+ src/ai_service/integrations/llm/client.py   | 111 +++++++--
+ src/ai_service/integrations/llm/schemas.py  |  86 ++++++-
+ tests/test_agent_core.py                    |   2 +-
+ tests/test_agent_tools.py                   | 335 ++++++++++++++++++++++++++++
+ tests/test_llm_tools.py                     | 226 +++++++++++++++++++
+ tests/test_tools.py                         | 311 ++++++++++++++++++++++++++
+ 22 files changed, 1777 insertions(+), 94 deletions(-)
+
+b5b9e81 | 2026-10-29 | DerZz | feat: SWE-67 - Prompt Structure
+ README.md                                |  29 +++--
+ docs/architecture.md                     |  31 +++--
+ docs/prompts.md                          |  86 ++++++++++++++
+ src/ai_service/agent/conversation.py     |   4 +-
+ src/ai_service/agent/orchestrator.py     |  25 +---
+ src/ai_service/agent/prompts/__init__.py |   7 +-
+ src/ai_service/agent/prompts/builder.py  |  22 ++++
+ src/ai_service/agent/prompts/system.py   |  38 +++++++
+ tests/test_agent_core.py                 |   5 +-
+ tests/test_prompts.py                    | 188 +++++++++++++++++++++++++++++++
+ 10 files changed, 389 insertions(+), 46 deletions(-)
+
+b3866ef | 2026-10-29 | DerZz | feat: SWE-66 - Agent Foundation
+ README.md                                |  99 +++++++-
+ docs/api-contracts.md                    |  12 +-
+ docs/architecture.md                     |  50 +++-
+ src/ai_service/agent/conversation.py     |  47 ++++
+ src/ai_service/agent/exceptions.py       |  25 ++
+ src/ai_service/agent/orchestrator.py     | 104 +++++++++
+ src/ai_service/agent/prompts/__init__.py |   2 +-
+ src/ai_service/agent/service.py          |   2 +-
+ src/ai_service/agent/tools/__init__.py   |  14 +-
+ tests/test_agent_core.py                 | 381 +++++++++++++++++++++++++++++++
+ 10 files changed, 719 insertions(+), 17 deletions(-)
+
+848f16c | 2026-10-29 | DerZz | feat/llm-integration SWE-65 LLM Integration
+ .env.example                                  |   8 +
+ README.md                                     |  98 +++++++++-
+ docs/architecture.md                          |  33 +++-
+ src/ai_service/core/config.py                 |  14 +-
+ src/ai_service/integrations/llm/__init__.py   |  31 +++
+ src/ai_service/integrations/llm/client.py     | 105 ++++++++++
+ src/ai_service/integrations/llm/exceptions.py |  29 +++
+ src/ai_service/integrations/llm/schemas.py    |  31 +++
+ src/ai_service/main.py                        |   7 +-
+ tests/test_config.py                          |  55 ++++++
+ tests/test_llm_client.py                      | 266 ++++++++++++++++++++++++++
+ 11 files changed, 658 insertions(+), 19 deletions(-)
+
+437a52d | 2026-10-28 | Nguyen Hoang Gia | chore: add Spec Kit project setup
+ .agents/skills/speckit-analyze/SKILL.md       | 259 +++++++
+ .agents/skills/speckit-checklist/SKILL.md     | 383 +++++++++++
+ .agents/skills/speckit-clarify/SKILL.md       | 291 ++++++++
+ .agents/skills/speckit-constitution/SKILL.md  | 179 +++++
+ .agents/skills/speckit-converge/SKILL.md      | 283 ++++++++
+ .agents/skills/speckit-implement/SKILL.md     | 226 ++++++
+ .agents/skills/speckit-plan/SKILL.md          | 166 +++++
+ .agents/skills/speckit-specify/SKILL.md       | 345 ++++++++++
+ .agents/skills/speckit-tasks/SKILL.md         | 215 ++++++
+ .agents/skills/speckit-taskstoissues/SKILL.md | 117 ++++
+ .specify/.gitignore                           |  14 +
+ .specify/init-options.json                    |  10 +
+ .specify/integration.json                     |  15 +
+ .specify/integrations/codex.manifest.json     |  17 +
+ .specify/integrations/speckit.manifest.json   |  19 +
+ .specify/memory/.constitution-template.json   |   4 +
+ .specify/scripts/bash/check-prerequisites.sh  | 249 +++++++
+ .specify/scripts/bash/common.sh               | 942 ++++++++++++++++++++++++++
+ .specify/scripts/bash/create-new-feature.sh   | 504 ++++++++++++++
+ .specify/scripts/bash/resolve-template.sh     |  57 ++
+ .specify/scripts/bash/setup-plan.sh           |  89 +++
+ .specify/scripts/bash/setup-tasks.sh          |  94 +++
+ .specify/templates/checklist-template.md      |  45 ++
+ .specify/templates/constitution-template.md   |  50 ++
+ .specify/templates/plan-template.md           | 113 +++
+ .specify/templates/spec-template.md           | 131 ++++
+ .specify/templates/tasks-template.md          | 252 +++++++
+ .specify/workflows/speckit/workflow.yml       |  74 ++
+ .specify/workflows/workflow-registry.json     |  13 +
+ 29 files changed, 5156 insertions(+)
+
+95fa930 | 2026-10-28 | Nguyen Hoang Gia | docs: ratify AI-SWE constitution v1.0.0
+ .specify/memory/constitution.md | 94 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+
+6ba7d02 | 2026-10-12 | Nguyen Hoang Gia | feat: scaffold AI service with FastAPI and Docker
+ .dockerignore                                 |  17 +
+ .env.example                                  |   8 +
+ .gitignore                                    |  16 +
+ .python-version                               |   1 +
+ Dockerfile                                    |  24 ++
+ README.md                                     | 177 ++++++++++-
+ compose.yaml                                  |  15 +
+ docs/api-contracts.md                         | 114 +++++++
+ docs/architecture.md                          |  84 +++++
+ pyproject.toml                                |  37 +++
+ src/ai_service/__init__.py                    |   1 +
+ src/ai_service/agent/__init__.py              |   1 +
+ src/ai_service/agent/prompts/__init__.py      |   1 +
+ src/ai_service/agent/router.py                |  12 +
+ src/ai_service/agent/schemas.py               |  21 ++
+ src/ai_service/agent/service.py               |   8 +
+ src/ai_service/agent/tools/__init__.py        |   1 +
+ src/ai_service/api/__init__.py                |   1 +
+ src/ai_service/api/v1/__init__.py             |   1 +
+ src/ai_service/api/v1/health.py               |  16 +
+ src/ai_service/api/v1/router.py               |  10 +
+ src/ai_service/core/__init__.py               |   1 +
+ src/ai_service/core/config.py                 |  25 ++
+ src/ai_service/core/logging.py                |  29 ++
+ src/ai_service/integrations/__init__.py       |   1 +
+ src/ai_service/integrations/backend_client.py |  26 ++
+ src/ai_service/main.py                        |  45 +++
+ src/ai_service/recommendation/__init__.py     |   1 +
+ src/ai_service/recommendation/router.py       |  12 +
+ src/ai_service/recommendation/schemas.py      |  17 +
+ src/ai_service/recommendation/service.py      |  12 +
+ tests/conftest.py                             |  17 +
+ tests/test_agent.py                           |  21 ++
+ tests/test_health.py                          |  17 +
+ tests/test_recommendation.py                  |  16 +
+ uv.lock                                       | 437 ++++++++++++++++++++++++++
+ 36 files changed, 1242 insertions(+), 1 deletion(-)
+
+373ed0e | 2026-10-02 | Nguyen Hoang Gia | Initial commit
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)

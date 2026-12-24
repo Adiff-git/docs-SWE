@@ -1,0 +1,1196 @@
+6072c1e | 2026-12-23 | Trịnh Văn Thành | Merge pull request #62 from Adiff-git/fix/pa5-bug01-bug06-csv-and-chat-quick-replies
+337c46b | 2026-12-23 | Nguyen Hoang Gia | fix(api,chat): return 406 on unacceptable Accept header and forward AI quickReplies
+ .../java/com/example/demo/chat/ChatAiClient.java   | 22 +++++++++++++++++-
+ .../java/com/example/demo/chat/ChatContract.java   | 27 +++++++++++++++++++---
+ .../java/com/example/demo/chat/ChatService.java    |  3 ++-
+ .../common/exception/GlobalExceptionHandler.java   |  5 ++++
+ 4 files changed, 52 insertions(+), 5 deletions(-)
+
+11c00a9 | 2026-12-21 | Trịnh Văn Thành | Merge pull request #61 from Adiff-git/draft/version-1
+5c48143 | 2026-12-21 | Trịnh Văn Thành | Merge branch 'main' into draft/version-1
+70c6d06 | 2026-12-21 | TrinhThanh-25 | Merge origin/draft/version-1 into local draft/version-1
+03fc3ce | 2026-12-21 | TrinhThanh-25 | Use demo-v13 bootstrap artifact and update auth/catalog changes
+ .env.example                                       |   2 +-
+ .../demo/auth/config/GoogleOidcConfiguration.java  |   6 +-
+ .../auth/config/IdentitySecurityConfiguration.java |   8 +-
+ .../auth/controller/InitialPasswordController.java |  15 ++-
+ .../GoogleReauthenticationAttemptRequest.java      |   2 +-
+ .../auth/dto/request/InitialPasswordRequest.java   |   4 +-
+ .../auth/exception/IdentityExceptionHandler.java   |   2 +-
+ .../demo/auth/service/InitialPasswordService.java  |   4 +-
+ .../service/impl/GoogleAttemptServiceImpl.java     |   5 +-
+ .../impl/GoogleReauthenticationServiceImpl.java    |   3 +-
+ .../service/impl/InitialPasswordServiceImpl.java   | 108 +++++++++++++++++----
+ .../auth/service/impl/PasswordResetMailer.java     |  20 +++-
+ .../service/impl/PasswordResetRateLimiter.java     |   9 ++
+ .../service/impl/PasswordResetTokenService.java    |   4 +-
+ .../repository/CatalogApplicabilitySql.java        |  26 +++--
+ .../catalog/repository/CatalogTaxonomyQueries.java |   2 +-
+ .../GoogleConnectionAttemptValidatorTest.java      |   2 +-
+ .../repository/CatalogApplicabilitySqlTest.java    |  15 ++-
+ .../example/demo/e2e/GoogleConnectionFlowIT.java   |  95 ++++++++++++++----
+ specs/006-email-google-auth/contracts/http.md      |   6 +-
+ tools/demo-bootstrap/README.md                     |  30 ++++++
+ tools/demo-bootstrap/catalog.py                    |   6 +-
+ tools/demo-bootstrap/endpoint_fixtures.py          |   4 +-
+ tools/demo-bootstrap/prepare.py                    |  17 +++-
+ tools/demo-bootstrap/rules/category-labels.json    |  12 +++
+ tools/demo-bootstrap/rules/enrichment-prompt.md    |   3 +
+ tools/demo-bootstrap/scenarios.py                  |  61 +++++++++---
+ tools/demo-bootstrap/sql/endpoint_fixtures.sql     |  18 ++--
+ tools/demo-bootstrap/sql/verify.sql                |   7 ++
+ 29 files changed, 385 insertions(+), 111 deletions(-)
+
+d336314 | 2026-12-21 | TrinhThanh-25 | Support Vietnamese demo category names in catalog filters
+ .../repository/CatalogApplicabilitySql.java        | 26 +++++++++++++++++-----
+ .../catalog/repository/CatalogTaxonomyQueries.java |  2 +-
+ .../repository/CatalogApplicabilitySqlTest.java    | 15 +++++--------
+ 3 files changed, 27 insertions(+), 16 deletions(-)
+
+9f0ede7 | 2026-12-21 | TrinhThanh-25 | Set the first password through a verified email link
+ .../demo/auth/config/GoogleOidcConfiguration.java  |   6 +-
+ .../auth/config/IdentitySecurityConfiguration.java |   8 +-
+ .../auth/controller/InitialPasswordController.java |  15 ++-
+ .../GoogleReauthenticationAttemptRequest.java      |   2 +-
+ .../auth/dto/request/InitialPasswordRequest.java   |   4 +-
+ .../auth/exception/IdentityExceptionHandler.java   |   2 +-
+ .../demo/auth/service/InitialPasswordService.java  |   4 +-
+ .../service/impl/GoogleAttemptServiceImpl.java     |   5 +-
+ .../impl/GoogleReauthenticationServiceImpl.java    |   3 +-
+ .../service/impl/InitialPasswordServiceImpl.java   | 108 +++++++++++++++++----
+ .../auth/service/impl/PasswordResetMailer.java     |  20 +++-
+ .../service/impl/PasswordResetRateLimiter.java     |  13 +++
+ .../GoogleConnectionAttemptValidatorTest.java      |   2 +-
+ .../example/demo/e2e/GoogleConnectionFlowIT.java   |  95 ++++++++++++++----
+ docs/openapi.json                                  |  83 +++++++++++-----
+ specs/006-email-google-auth/contracts/http.md      |   6 +-
+ 16 files changed, 292 insertions(+), 84 deletions(-)
+
+a875ee3 | 2026-12-17 | Trịnh Văn Thành | Merge pull request #58 from Adiff-git/draft/version-1
+1d4b6ee | 2026-12-17 | TrinhThanh-25 | Keep the auth test database alive across idle connections
+ .../com/example/demo/auth/integration/AuthPostgresTestSupport.java  | 3 ++-
+ .../example/demo/auth/security/GoogleSecurityConfigurationIT.java   | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+0528f91 | 2026-12-17 | TrinhThanh-25 | Assert V57 purge state in order migration test
+ .../java/com/example/demo/order/repository/OrderMigrationIT.java     | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+4d8122a | 2026-12-17 | TrinhThanh-25 | Prepare demo bootstrap for Flyway V57
+ .env.example                    |  4 ++--
+ README.md                       | 25 +++++++++++++------------
+ tools/demo-bootstrap/README.md  |  3 +--
+ tools/demo-bootstrap/prepare.py |  4 ++--
+ 4 files changed, 18 insertions(+), 18 deletions(-)
+
+907350d | 2026-12-17 | TrinhThanh-25 | Fix backend account recovery, purge, and order reads
+ .env.example                                       |   6 +-
+ .../demo/auth/config/AuthCleanupScheduler.java     |   9 ++
+ .../auth/config/InactiveAccountPurgeScheduler.java |   5 +
+ .../repository/PasswordResetTokenRepository.java   |   9 +-
+ .../auth/service/impl/AccountRetentionPolicy.java  |  24 +++++
+ .../service/impl/AuthTransactionServiceImpl.java   |  15 ++-
+ .../service/impl/EmailVerificationServiceImpl.java |   2 +
+ .../service/impl/InactiveAccountPurgeService.java  | 118 ++++++++++++++++-----
+ .../service/impl/PasswordResetRateLimiter.java     |  52 +++++----
+ .../service/impl/PasswordResetTokenService.java    |  15 ++-
+ .../demo/order/service/impl/OrderServiceImpl.java  |  59 ++++++++---
+ .../demo/storage/service/ObjectStorageService.java |   1 +
+ .../service/impl/ObjectStorageServiceImpl.java     |   6 ++
+ .../java/com/example/demo/user/entity/User.java    |   3 +-
+ .../com/example/demo/user/service/UserService.java |   2 +-
+ .../demo/user/service/impl/UserServiceImpl.java    |   4 +-
+ .../main/resources/application-local.properties    |   6 +-
+ .../db/migration/V57__purged_accounts.sql          |  42 ++++++++
+ .../auth/integration/AccountDeactivationApiIT.java |  68 +++++++++---
+ .../demo/auth/integration/AuthCleanupIT.java       |  20 +++-
+ .../auth/integration/EmailVerificationFlowIT.java  |   4 +
+ .../demo/auth/integration/PasswordResetApiIT.java  |  23 ++++
+ .../demo/auth/service/AuthCommandTestSupport.java  |   3 +-
+ .../demo/order/service/OrderServiceImplTest.java   |   3 +-
+ 24 files changed, 398 insertions(+), 101 deletions(-)
+
+6251cf9 | 2026-12-17 | Trịnh Văn Thành | Merge pull request #57 from Adiff-git/fix/admin-issues-batch
+f9f1f66 | 2026-12-17 | Nguyen Hoang Gia | test(cors): align CheckoutControllerIT exposed headers with Content-Disposition (BE-08)
+ .../java/com/example/demo/checkout/controller/CheckoutControllerIT.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+09b7302 | 2026-12-17 | Nguyen Hoang Gia | fix(admin): resolve 12 admin issues (#14, BE-01..06, BE-08, BE-10, BE-11, BE-14, BE-15)
+ .../catalog/repository/CatalogTaxonomyQueries.java |  2 +-
+ .../catalog/service/AdminCategoryServiceImpl.java  |  2 +-
+ .../common/exception/AdminCatalogErrorSupport.java |  5 +-
+ .../common/security/SharedCorsConfiguration.java   |  2 +-
+ .../repository/AdminInventoryReadRepository.java   |  9 ++-
+ .../service/AdminInventoryMutationService.java     | 16 +++--
+ .../controller/admin/AdminOrderRequestReader.java  |  2 +-
+ .../order/dto/request/AdminOrderStatusRequest.java |  8 ++-
+ .../demo/order/dto/request/CancelOrderRequest.java |  2 +-
+ .../java/com/example/demo/order/entity/Order.java  | 10 ++++
+ .../demo/order/repository/AdminOrderQueries.java   |  8 +++
+ .../OrderCancellationRequestRepository.java        | 11 ++++
+ .../order/service/OrderCancellationService.java    |  6 ++
+ .../example/demo/order/service/OrderService.java   |  3 +
+ .../demo/order/service/impl/AdminOrderService.java | 58 ++++++++++++++----
+ .../order/service/impl/AdminSalesCsvExporter.java  |  4 +-
+ .../service/impl/OrderCancellationServiceImpl.java | 33 ++++++++++-
+ .../demo/order/service/impl/OrderServiceImpl.java  | 21 ++++++-
+ .../points/controller/AdminPointsController.java   |  6 +-
+ .../demo/points/service/PointWalletService.java    |  5 ++
+ .../service/impl/PointWalletServiceImpl.java       |  9 ++-
+ .../service/impl/StoreSettingsServiceImpl.java     |  8 ++-
+ .../example/demo/user/converter/UserConverter.java |  4 ++
+ .../user/dto/response/PrivateUserResponse.java     |  1 +
+ .../demo/user/service/impl/UserServiceImpl.java    | 11 +++-
+ .../db/migration/V56__admin_order_workflow.sql     | 11 ++++
+ .../example/demo/Pa4MissingFunctionalitiesIT.java  | 39 +++++++++++-
+ .../controller/admin/AdminCatalogApiIT.java        |  8 ++-
+ .../catalog/service/AdminTaxonomyServiceIT.java    | 13 ++++
+ .../exception/AdminCatalogErrorSupportTest.java    | 17 ++++++
+ .../repository/AdminInventoryQueryBudgetIT.java    |  2 +-
+ .../service/AdminInventoryConcurrencyIT.java       | 56 ++++++++++++++++++
+ .../demo/order/controller/VnpayCancellationIT.java | 69 +++++++++++++++++++++-
+ .../admin/AdminOrderRequestReaderTest.java         | 14 ++++-
+ .../demo/order/service/AdminOrderProcessingIT.java | 69 ++++++++++++++++++++++
+ .../impl/AdminSalesStatisticsServiceTest.java      | 19 +++++-
+ .../com/example/demo/points/AdminPointsIT.java     | 31 ++++++++++
+ .../example/demo/user/integration/UserApiIT.java   | 19 +++++-
+ .../demo/user/service/UserServiceImplTest.java     |  8 +++
+ docs/openapi.json                                  | 43 ++++++++++----
+ 40 files changed, 604 insertions(+), 60 deletions(-)
+
+61daa0c | 2026-12-16 | Trịnh Văn Thành | Merge pull request #40 from Adiff-git/draft/version-1
+ffb8329 | 2026-12-16 | TrinhThanh-25 | Update V55 demo bootstrap and OpenAPI documentation
+ .env.example                                       |    5 +-
+ README.md                                          |   27 +-
+ .../demo/behavior/RecentlyViewedResponse.java      |    3 +
+ .../checkout/controller/CheckoutController.java    |    4 +-
+ .../demo/documentation/OpenApiConfiguration.java   |   77 +-
+ .../order/dto/response/AdminOrderResponse.java     |    4 +
+ .../order/dto/response/AdminSalesOverview.java     |    4 +
+ .../order/dto/response/AdminSalesStatistics.java   |    5 +
+ .../controller/AdminStoreSettingsController.java   |   11 +-
+ .../store/controller/StorefrontController.java     |    2 +-
+ .../store/dto/response/StoreSettingsResponse.java  |    2 +
+ .../user/dto/response/AdminCustomerResponse.java   |    4 +
+ .../voucher/dto/response/AdminVoucherResponse.java |    2 +
+ docs/README.md                                     |   16 +-
+ docs/openapi.json                                  | 1862 ++++++++++++++++++--
+ tools/demo-bootstrap/README.md                     |   22 +-
+ tools/demo-bootstrap/bootstrap.py                  |   18 +-
+ tools/demo-bootstrap/database.py                   |   22 +-
+ tools/demo-bootstrap/endpoint_fixtures.py          |   47 +
+ tools/demo-bootstrap/prepare.py                    |    4 +-
+ tools/demo-bootstrap/runtime.py                    |   17 +-
+ tools/demo-bootstrap/sql/endpoint_fixtures.sql     |  127 ++
+ 22 files changed, 2108 insertions(+), 177 deletions(-)
+
+a0266b2 | 2026-12-15 | Trịnh Văn Thành | Merge pull request #38 from Adiff-git/feat/pa4-missing-functionalities
+5bcc6e9 | 2026-12-15 | Nguyen Hoang Gia | perf(catalog): optimize safe_facts and field_tokens CTE joins in CatalogSearchSql
+ .../demo/catalog/repository/CatalogSearchSql.java  | 63 ++++++++++++++++------
+ 1 file changed, 47 insertions(+), 16 deletions(-)
+
+1421452 | 2026-12-15 | Nguyen Hoang Gia | test(catalog): update ProductSearchRepositoryIT fixtures for approved cpu_model and Smartphone root
+ .../demo/catalog/repository/ProductSearchRepositoryIT.java        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+3a70fa8 | 2026-12-15 | Nguyen Hoang Gia | feat: complete PA4 missing functionalities (UC-040, UC-047, UC-051, discovery)
+ .../auth/config/AuthSecurityConfiguration.java     |   2 +-
+ .../demo/behavior/RecentlyViewedController.java    |  37 +++
+ .../demo/behavior/RecentlyViewedResponse.java      |  14 +
+ .../demo/behavior/RecentlyViewedService.java       | 108 ++++++++
+ .../catalog/controller/BrandCatalogController.java |  37 +++
+ .../controller/CategoryCatalogController.java      |  19 ++
+ .../controller/ProductCatalogController.java       |  20 ++
+ .../catalog/dto/request/ProductSearchRequest.java  |   7 +
+ .../demo/catalog/dto/response/BrandListItem.java   |   7 +
+ .../response/CategoryFilterMetadataResponse.java   |  27 ++
+ .../exception/CategoryNotFoundException.java       |  10 +
+ .../repository/CatalogApplicabilitySql.java        |   2 +-
+ .../demo/catalog/repository/CatalogSearchSql.java  |  49 +++-
+ .../demo/catalog/search/ProductSearchCriteria.java |   4 +
+ .../search/ProductSearchParameterParser.java       |  12 +-
+ .../demo/catalog/search/ProductSearchSort.java     |   1 +
+ .../search/SpecificationFilterRegistry.java        |  27 +-
+ .../catalog/service/CatalogDiscoveryService.java   | 186 +++++++++++++
+ .../catalog/service/ProductCatalogServiceImpl.java |   3 +
+ .../checkout/payment/PaymentMethodCatalog.java     |  38 ++-
+ .../checkout/service/impl/CheckoutServiceImpl.java |   7 +-
+ .../security/CatalogSecurityConfiguration.java     |   7 +-
+ .../controller/admin/AdminSalesController.java     |  33 +++
+ .../controller/admin/AdminSalesRequestReader.java  |  31 +++
+ .../dto/request/AdminSalesStatisticsRequest.java   |  17 ++
+ .../order/dto/response/AdminSalesStatistics.java   | 102 ++++++++
+ .../order/dto/response/OrderDetailResponse.java    |  21 +-
+ .../order/dto/response/OrderTimelineEvent.java     |   8 +
+ .../repository/AdminSalesStatisticsQueries.java    | 280 ++++++++++++++++++++
+ .../order/service/impl/AdminSalesCsvExporter.java  | 126 +++++++++
+ .../service/impl/AdminSalesStatisticsService.java  | 181 +++++++++++++
+ .../order/service/impl/OrderReadServiceImpl.java   |   2 +-
+ .../demo/order/service/impl/OrderServiceImpl.java  |   2 +
+ .../order/service/impl/OrderTimelineAssembler.java |  87 +++++++
+ .../controller/StoreSettingsRequestReader.java     |  31 ++-
+ .../store/converter/StoreSettingsConverter.java    |  16 +-
+ .../store/dto/request/StoreSettingsRequest.java    |  11 +-
+ .../store/dto/response/StoreSettingsResponse.java  |   7 +-
+ .../example/demo/store/entity/StoreSettings.java   |   6 +-
+ .../demo/store/service/StorePaymentMethodPort.java |  17 ++
+ .../demo/store/service/StoreSettingsService.java   |   3 +
+ .../service/impl/StoreSettingsServiceImpl.java     |  40 ++-
+ .../store/validator/StoreSettingsValidator.java    |  37 ++-
+ .../catalog/specification-filter-registry.json     | 133 ++++++----
+ .../V54__store_settings_shipping_and_payment.sql   |  37 +++
+ .../db/migration/V55__discovery_indexes.sql        |   9 +
+ .../example/demo/Pa4MissingFunctionalitiesIT.java  | 288 +++++++++++++++++++++
+ .../search/SpecificationFilterRegistryTest.java    |  14 +-
+ .../validator/ProductSearchRequestTest.java        |   2 +-
+ .../checkout/service/CheckoutServiceImplTest.java  |   8 +-
+ .../demo/order/service/OrderServiceImplTest.java   |   2 +-
+ .../impl/AdminSalesStatisticsServiceTest.java      |  75 ++++++
+ .../service/impl/OrderTimelineAssemblerTest.java   |  91 +++++++
+ .../controller/StoreSettingsRequestReaderTest.java |  15 ++
+ .../validator/StoreSettingsValidatorTest.java      |  24 ++
+ .../test/resources/catalog/applicability-v27.sql   |   2 +-
+ 56 files changed, 2283 insertions(+), 99 deletions(-)
+
+bf59cbe | 2026-12-15 | Trịnh Văn Thành | Merge pull request #37 from Adiff-git/feature/order-payments
+337d285 | 2026-12-14 | TrinhThanh-25 | Keep the review test database alive across idle connections
+ .../com/example/demo/config/ReviewIntegrationSupport.java     |  3 ++-
+ .../demo/media/integration/ReviewImageAttachmentIT.java       | 11 +++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+133d23f | 2026-12-13 | TrinhThanh-25 | Isolate integration fixtures from immutable order payments
+ .../demo/auth/integration/AuthPostgresTestSupport.java      |  3 ++-
+ .../checkout/repository/CheckoutReceiptRepositoryIT.java    | 10 +++-------
+ .../com/example/demo/config/ReviewIntegrationSupport.java   | 13 ++++---------
+ .../media/integration/MediaInfrastructureTestSupport.java   |  2 ++
+ .../example/demo/order/controller/OrderControllerIT.java    |  6 +++++-
+ .../com/example/demo/order/repository/OrderMigrationIT.java |  3 ++-
+ .../com/example/demo/user/integration/AddressApiIT.java     |  2 +-
+ .../demo/user/integration/PublicProfileServiceIT.java       |  2 +-
+ .../java/com/example/demo/user/integration/UserApiIT.java   |  2 +-
+ .../com/example/demo/user/integration/UserImageApiIT.java   |  8 +++++---
+ .../com/example/demo/user/service/AddressServiceIT.java     |  2 +-
+ 11 files changed, 27 insertions(+), 26 deletions(-)
+
+91a9f4d | 2026-12-13 | TrinhThanh-25 | Filter customer order history and synchronize API contracts
+ .../checkout/controller/CheckoutController.java    |   13 +-
+ .../demo/documentation/OpenApiConfiguration.java   |   12 +-
+ .../demo/order/controller/OrderController.java     |   23 +
+ .../demo/order/controller/OrderRequestReader.java  |   18 +-
+ .../demo/order/dto/request/OrderListRequest.java   |   28 +-
+ .../OrderCancellationRequestRepository.java        |    1 +
+ .../demo/order/repository/OrderPageRepository.java |    4 +-
+ .../order/repository/OrderPageRepositoryImpl.java  |   18 +-
+ .../demo/order/repository/OrderRepository.java     |   17 +-
+ .../order/service/impl/OrderReadServiceImpl.java   |    7 +-
+ .../auth/integration/AuthenticationFlowIT.java     |    8 +-
+ .../demo/order/controller/OrderControllerIT.java   |   24 +
+ .../demo/order/controller/OrderControllerTest.java |   18 +-
+ .../demo/order/repository/OrderRepositoryIT.java   |   49 +-
+ .../order/service/OrderReadServiceImplTest.java    |   31 +-
+ docs/README.md                                     |  145 +-
+ docs/openapi.json                                  | 3449 ++++++++++++++++++--
+ .../008-customer-order-management/contracts/api.md |   24 +-
+ specs/008-customer-order-management/spec.md        |    7 +-
+ .../contracts/http-api.md                          |   10 +-
+ 20 files changed, 3372 insertions(+), 534 deletions(-)
+
+e87ac7c | 2026-12-13 | TrinhThanh-25 | feat(order): add order payment record with COD collection on completion
+ .../auth/config/AuthSecurityConfiguration.java     |   1 +
+ .../auth/config/IdentitySecurityConfiguration.java |   4 +-
+ .../auth/config/InactiveAccountPurgeScheduler.java |  19 ++++
+ .../demo/auth/controller/AuthController.java       |   5 +
+ .../auth/controller/PasswordResetController.java   |  33 +++++++
+ .../auth/dto/request/DeactivateAccountRequest.java |  12 +++
+ .../auth/dto/request/PasswordResetRequest.java     |  13 +++
+ .../auth/dto/request/ResetPasswordRequest.java     |  13 +++
+ .../demo/auth/entity/PasswordResetToken.java       |  21 +++++
+ .../repository/PasswordResetTokenRepository.java   |  32 +++++++
+ .../com/example/demo/auth/service/AuthService.java |   1 +
+ .../demo/auth/service/AuthSessionService.java      |   1 +
+ .../demo/auth/service/AuthTransactionService.java  |   1 +
+ .../demo/auth/service/PasswordResetService.java    |   9 ++
+ .../demo/auth/service/impl/AuthServiceImpl.java    |   4 +
+ .../auth/service/impl/AuthSessionServiceImpl.java  |   4 +
+ .../service/impl/AuthTransactionServiceImpl.java   |  20 ++++
+ .../service/impl/InactiveAccountPurgeService.java  |  77 +++++++++++++++
+ .../auth/service/impl/PasswordResetMailer.java     |  61 ++++++++++++
+ .../service/impl/PasswordResetRateLimiter.java     |  50 ++++++++++
+ .../service/impl/PasswordResetServiceImpl.java     |  33 +++++++
+ .../service/impl/PasswordResetTokenService.java    |  91 ++++++++++++++++++
+ .../demo/cart/dto/response/CartWalletContext.java  |   2 +-
+ .../demo/cart/service/CartPreviewService.java      |   5 +-
+ .../cart/service/impl/CartPreviewServiceImpl.java  |  19 +++-
+ .../cart/service/impl/CartVoucherServiceImpl.java  |   4 +-
+ .../impl/CartVoucherTransactionServiceImpl.java    |   2 +-
+ .../service/impl/CartWalletReadServiceImpl.java    |   2 +-
+ .../repository/PaymentSessionRepository.java       |   3 +
+ .../checkout/service/impl/CheckoutServiceImpl.java |   7 +-
+ .../demo/order/converter/OrderConverter.java       |   6 +-
+ .../order/dto/response/OrderDetailResponse.java    |  13 ++-
+ .../order/dto/response/OrderPaymentResponse.java   |  17 ++++
+ .../order/dto/response/OrderSummaryResponse.java   |   2 +
+ .../order/repository/OrderPaymentRepository.java   |  51 ++++++++++
+ .../demo/order/service/impl/AdminOrderService.java |   8 +-
+ .../demo/order/service/impl/OrderServiceImpl.java  |   7 +-
+ .../java/com/example/demo/user/entity/User.java    |   2 +
+ .../com/example/demo/user/service/UserService.java |   4 +
+ .../demo/user/service/impl/UserServiceImpl.java    |  13 +++
+ .../dto/request/AdminVoucherDefinition.java        |   2 +
+ .../voucher/dto/request/AdminVoucherFields.java    |   4 +-
+ .../com/example/demo/voucher/entity/Voucher.java   |   2 +
+ .../voucher/repository/AdminVoucherRepository.java |  13 ++-
+ .../demo/voucher/repository/VoucherRepository.java |  10 +-
+ .../demo/voucher/service/VoucherService.java       |  14 +--
+ .../service/impl/AdminVoucherServiceImpl.java      |   8 ++
+ .../voucher/service/impl/VoucherServiceImpl.java   |  49 ++++++----
+ ...50__password_reset_and_account_deactivation.sql |  20 ++++
+ .../db/migration/V51__account_deactivated_at.sql   |   4 +
+ .../migration/V52__voucher_category_reference.sql  |   3 +
+ .../resources/db/migration/V53__order_payments.sql |  95 +++++++++++++++++++
+ .../auth/integration/AccountDeactivationApiIT.java |  56 +++++++++++
+ .../demo/auth/integration/PasswordResetApiIT.java  |  66 +++++++++++++
+ .../auth/integration/RegistrationLoginApiIT.java   |   2 +-
+ .../demo/auth/service/AuthCommandTestSupport.java  |   2 +-
+ .../cart/service/CartVoucherServiceImplTest.java   |   4 +-
+ .../demo/checkout/service/VnpayAdmissionIT.java    |   4 +-
+ .../example/demo/order/service/OrderPaymentIT.java | 103 +++++++++++++++++++++
+ .../demo/order/service/OrderServiceImplTest.java   |   2 +-
+ .../demo/voucher/service/VoucherConcurrencyIT.java |   2 +-
+ .../voucher/service/VoucherServiceImplTest.java    |  31 +++++--
+ .../validator/AdminVoucherValidatorTest.java       |   2 +-
+ tools/demo-bootstrap/README.md                     |   2 +-
+ tools/demo-bootstrap/prepare.py                    |   4 +-
+ 65 files changed, 1107 insertions(+), 69 deletions(-)
+
+00826a1 | 2026-12-12 | Trịnh Văn Thành | Merge pull request #35 from Adiff-git/fix/chat-actions-and-vnpay-test
+f2c4cdf | 2026-12-12 | Trịnh Văn Thành | Merge branch 'draft/version-1' into fix/chat-actions-and-vnpay-test
+344c951 | 2026-12-12 | Trịnh Văn Thành | Merge pull request #36 from Adiff-git/feature/vnpay-checkout-points
+4ae2a36 | 2026-12-12 | Nguyen Hoang Gia | fix(test): truncate paid Instant to micros in VnpayCheckoutFlowIT to match PostgreSQL timestamptz
+ demo/src/test/java/com/example/demo/e2e/VnpayCheckoutFlowIT.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ff4477f | 2026-12-12 | Nguyen Hoang Gia | fix(chat): forward pendingActions and Authorization header between Frontend and AI-SWE
+ .../java/com/example/demo/chat/ChatAiClient.java   | 47 +++++++++++++++++++---
+ .../java/com/example/demo/chat/ChatContract.java   | 17 +++++++-
+ .../java/com/example/demo/chat/ChatController.java |  2 +-
+ .../java/com/example/demo/chat/ChatService.java    | 19 +++++++--
+ .../com/example/demo/chat/ChatAiClientTest.java    | 31 ++++++++++++++
+ 5 files changed, 105 insertions(+), 11 deletions(-)
+
+bcffb36 | 2026-12-12 | Nguyen Hoang Gia | Revert "fix(chat): forward pendingActions and Authorization header between Frontend and AI-SWE"
+ .../java/com/example/demo/chat/ChatAiClient.java   | 47 +++-------------------
+ .../java/com/example/demo/chat/ChatContract.java   | 17 +-------
+ .../java/com/example/demo/chat/ChatController.java |  2 +-
+ .../java/com/example/demo/chat/ChatService.java    | 19 ++-------
+ .../com/example/demo/chat/ChatAiClientTest.java    | 31 --------------
+ 5 files changed, 11 insertions(+), 105 deletions(-)
+
+fb6298f | 2026-12-12 | TrinhThanh-25 | test(checkout): make VNPAY flow paid-at assertion microsecond exact
+ demo/src/test/java/com/example/demo/e2e/VnpayCheckoutFlowIT.java | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+1d80ed1 | 2026-12-12 | Nguyen Hoang Gia | fix(chat): forward pendingActions and Authorization header between Frontend and AI-SWE
+ .../java/com/example/demo/chat/ChatAiClient.java   | 47 +++++++++++++++++++---
+ .../java/com/example/demo/chat/ChatContract.java   | 17 +++++++-
+ .../java/com/example/demo/chat/ChatController.java |  2 +-
+ .../java/com/example/demo/chat/ChatService.java    | 19 +++++++--
+ .../com/example/demo/chat/ChatAiClientTest.java    | 31 ++++++++++++++
+ 5 files changed, 105 insertions(+), 11 deletions(-)
+
+d1593ff | 2026-12-12 | Trịnh Văn Thành | Merge pull request #34 from Adiff-git/feature/vnpay-checkout-points
+744d783 | 2026-12-12 | TrinhThanh-25 | fix(demo-bootstrap): accept V1-V42 and V44-V49 migration set and VNPAY baseline
+ tools/demo-bootstrap/README.md  | 2 +-
+ tools/demo-bootstrap/prepare.py | 8 +++++---
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+07b74c4 | 2026-12-12 | TrinhThanh-25 | Merge origin/draft/version-1 into feature/vnpay-checkout-points
+74bfbef | 2026-12-12 | Trịnh Văn Thành | Merge pull request #33 from Adiff-git/features/StoreSettings
+f3d7331 | 2026-12-12 | Trịnh Văn Thành | Merge branch 'draft/version-1' into features/StoreSettings
+9b65daa | 2026-12-12 | TrinhThanh-25 | fix(checkout): keep callback rate limit filter free of bean dependencies
+ .../demo/checkout/payment/controller/CallbackRateLimitFilter.java  | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+b6bde3f | 2026-12-12 | TrinhThanh-25 | test(checkout): add replay, concurrency, flow, contract and points tests for VNPAY
+ .../checkout/controller/VnpayCheckoutReplayIT.java | 154 +++++++++++++++++++++
+ .../controller/VnpayPaymentControllerIT.java       |  44 +++++-
+ .../service/VnpayCheckoutConcurrencyIT.java        | 138 ++++++++++++++++++
+ .../com/example/demo/e2e/VnpayCheckoutFlowIT.java  | 127 +++++++++++++++++
+ .../com/example/demo/points/VnpayPointsIT.java     | 129 +++++++++++++++++
+ specs/020-vnpay-checkout-refunds/tasks.md          |  12 +-
+ 6 files changed, 596 insertions(+), 8 deletions(-)
+
+e5470fb | 2026-12-12 | TrinhThanh-25 | fix: address remaining review findings
+ .../controller/CallbackRateLimitFilter.java        | 54 ++++++++++++++++++++++
+ .../repository/InventoryBalanceRepository.java     | 11 ++++-
+ .../service/impl/InventoryServiceImpl.java         |  7 +--
+ .../order/dto/response/OrderDetailResponse.java    |  4 +-
+ .../service/impl/OrderCancellationServiceImpl.java |  6 ++-
+ .../controller/VnpayPaymentControllerIT.java       | 29 ++++++++----
+ .../fixture/checkout/VnpayPaymentFixtures.java     |  9 ++++
+ .../demo/order/controller/VnpayCancellationIT.java | 12 ++---
+ specs/020-vnpay-checkout-refunds/quickstart.md     |  3 ++
+ 9 files changed, 112 insertions(+), 23 deletions(-)
+
+c84c6d4 | 2026-12-12 | TrinhThanh-25 | fix(checkout): sign VNPAY payment URLs with the buyer's IP address
+ .../service/impl/CheckoutPaymentServiceImpl.java       | 18 ++++++++++++++++--
+ .../checkout/controller/VnpayPaymentControllerIT.java  |  7 +++++++
+ specs/020-vnpay-checkout-refunds/quickstart.md         |  2 ++
+ 3 files changed, 25 insertions(+), 2 deletions(-)
+
+67e89fc | 2026-12-12 | TrinhThanh-25 | feat(checkout): VNPAY payment sessions, points wallet and paid-order cancellation
+ .env.example                                       |  12 +
+ .../auth/config/AuthSecurityConfiguration.java     |   4 +
+ .../demo/cart/repository/CartItemRepository.java   |   7 +
+ .../demo/cart/repository/CartRepository.java       |   3 +
+ .../demo/cart/service/CartCheckoutService.java     |   6 +
+ .../cart/service/impl/CartCheckoutServiceImpl.java |   8 +
+ .../checkout/controller/CheckoutController.java    |  17 +-
+ .../checkout/controller/CheckoutRequestReader.java |   7 +-
+ .../demo/checkout/converter/CheckoutConverter.java |  32 ++-
+ .../demo/checkout/dto/request/CheckoutRequest.java |   9 +-
+ .../dto/response/CheckoutOrderReceiptV4.java       |   2 +-
+ .../dto/response/CheckoutOrderReceiptV5.java       |  21 ++
+ .../checkout/dto/response/CheckoutOutcome.java     |   9 +
+ .../exception/CheckoutCartHeldException.java       |   9 +
+ .../exception/VnpayAmountOutOfRangeException.java  |   8 +
+ .../example/demo/checkout/payment/PaymentJob.java  |   8 +
+ .../checkout/payment/PaymentMethodCatalog.java     |   5 +
+ .../demo/checkout/payment/PaymentQuote.java        |  61 +++++
+ .../demo/checkout/payment/PaymentSessionView.java  |   7 +
+ .../example/demo/checkout/payment/VnpayClient.java | 204 +++++++++++++++++
+ .../demo/checkout/payment/VnpayProperties.java     |  45 ++++
+ .../controller/CheckoutPaymentController.java      |  26 +++
+ .../payment/controller/PaymentSessionResponse.java |  21 ++
+ .../payment/controller/VnpayIpnController.java     |  37 +++
+ .../payment/repository/PaymentJobRepository.java   |  60 +++++
+ .../repository/PaymentSessionRepository.java       | 163 ++++++++++++++
+ .../payment/service/CheckoutPaymentService.java    |  40 ++++
+ .../payment/service/PaymentJobService.java         |  15 ++
+ .../service/PaymentReconciliationService.java      |   6 +
+ .../payment/service/VnpayEvidenceService.java      |  17 ++
+ .../service/impl/CheckoutPaymentServiceImpl.java   | 221 ++++++++++++++++++
+ .../service/impl/PaymentJobServiceImpl.java        |  47 ++++
+ .../payment/service/impl/PaymentJobWorker.java     |  28 +++
+ .../impl/PaymentReconciliationServiceImpl.java     | 142 ++++++++++++
+ .../service/impl/VnpayEvidenceServiceImpl.java     | 117 ++++++++++
+ .../repository/CheckoutReceiptRepository.java      |   4 +-
+ .../repository/CheckoutRequestRepository.java      |  44 ++++
+ .../demo/checkout/service/CheckoutService.java     |  11 +-
+ .../checkout/service/impl/CheckoutServiceImpl.java |  70 +++++-
+ .../demo/checkout/validator/CheckoutValidator.java |  36 ++-
+ .../demo/common/exception/ApiErrorFactory.java     |   1 +
+ .../security/CatalogSecurityConfiguration.java     |  10 +-
+ .../repository/InventoryBalanceRepository.java     |  11 +
+ .../service/impl/InventoryServiceImpl.java         |  21 +-
+ .../demo/order/controller/OrderController.java     |  13 +-
+ .../admin/AdminCancellationRequestController.java  |  79 +++++++
+ .../demo/order/converter/OrderConverter.java       |   4 +-
+ .../demo/order/dto/request/CreateOrderCommand.java |  21 ++
+ .../dto/response/CancellationRequestResponse.java  |  15 ++
+ .../order/dto/response/OrderDetailResponse.java    |  22 ++
+ .../demo/order/dto/response/OrderReadSeed.java     |  15 ++
+ .../java/com/example/demo/order/entity/Order.java  |   3 +
+ .../OrderCancellationRequestRepository.java        |  88 ++++++++
+ .../repository/OrderCreationRepositoryImpl.java    |   9 +-
+ .../demo/order/repository/OrderRepository.java     |  11 +-
+ .../order/service/OrderCancellationService.java    |  34 +++
+ .../demo/order/service/impl/AdminOrderService.java |   2 +
+ .../service/impl/OrderCancellationServiceImpl.java | 127 +++++++++++
+ .../service/impl/OrderCompletionServiceImpl.java   |   2 +
+ .../demo/order/service/impl/OrderServiceImpl.java  |  13 +-
+ .../demo/order/validator/OrderValidator.java       |   4 +-
+ .../points/controller/AdminPointsController.java   |  57 +++++
+ .../demo/points/controller/PointsCacheFilter.java  |  26 +++
+ .../demo/points/controller/PointsController.java   |  38 ++++
+ .../points/controller/PointsRequestReader.java     |  98 ++++++++
+ .../example/demo/points/dto/PointsResponse.java    |  33 +++
+ .../example/demo/points/entity/PointEntryType.java |   3 +
+ .../demo/points/entity/PointLedgerEntry.java       |  43 ++++
+ .../exception/InsufficientPointsException.java     |   8 +
+ .../points/exception/PointsInvalidException.java   |   8 +
+ .../exception/PointsKeyConflictException.java      |   8 +
+ .../points/exception/PointsRequestException.java   |   8 +
+ .../exception/PointsUserNotFoundException.java     |   7 +
+ .../points/repository/PointLedgerRepository.java   |  38 ++++
+ .../demo/points/service/PointWalletService.java    |  39 ++++
+ .../service/impl/PointWalletServiceImpl.java       | 108 +++++++++
+ .../voucher/repository/VoucherHoldRepository.java  |  18 ++
+ .../voucher/service/impl/VoucherServiceImpl.java   |   7 +-
+ .../main/resources/application-local.properties    |  11 +
+ .../resources/db/migration/V44__points_wallet.sql  |  55 +++++
+ .../V45__order_points_and_event_times.sql          |  27 +++
+ .../db/migration/V46__checkout_receipt_points.sql  | 139 ++++++++++++
+ .../migration/V47__checkout_request_registry.sql   |  49 ++++
+ .../migration/V48__checkout_payment_sessions.sql   | 154 +++++++++++++
+ .../db/migration/V49__cancellation_requests.sql    |  41 ++++
+ .../controller/CheckoutControllerTest.java         |   8 +-
+ .../controller/VnpayPaymentControllerIT.java       | 180 +++++++++++++++
+ .../checkout/payment/PaymentJobRepositoryIT.java   |  88 ++++++++
+ .../demo/checkout/payment/VnpayClientTest.java     | 233 +++++++++++++++++++
+ .../checkout/repository/CheckoutMigrationIT.java   |   4 +-
+ .../repository/CheckoutPaymentSchemaIT.java        | 142 ++++++++++++
+ .../checkout/service/CheckoutConcurrencyIT.java    |   2 +-
+ .../service/CheckoutRequestRegistryIT.java         |  61 +++++
+ .../demo/checkout/service/CheckoutServiceIT.java   |   2 +-
+ .../checkout/service/CheckoutServiceImplTest.java  |  19 +-
+ .../demo/checkout/service/VnpayAdmissionIT.java    | 165 ++++++++++++++
+ .../service/VnpayEvidenceReconciliationIT.java     | 213 ++++++++++++++++++
+ .../demo/checkout/service/VnpayResolutionIT.java   | 165 ++++++++++++++
+ .../fixture/checkout/VnpayPaymentFixtures.java     |  29 +++
+ .../demo/order/controller/OrderControllerIT.java   |   2 +-
+ .../demo/order/controller/OrderControllerTest.java |   8 +
+ .../demo/order/controller/VnpayCancellationIT.java | 192 ++++++++++++++++
+ .../demo/order/repository/OrderMigrationIT.java    |   5 +-
+ .../demo/order/service/OrderServiceImplTest.java   |   2 +-
+ .../com/example/demo/points/AdminPointsIT.java     | 248 +++++++++++++++++++++
+ .../example/demo/points/PointWalletServiceIT.java  | 243 ++++++++++++++++++++
+ .../com/example/demo/points/PointsCheckoutIT.java  | 129 +++++++++++
+ .../demo/voucher/service/VoucherCodeClaimTest.java |   2 +-
+ .../voucher/service/VoucherServiceImplTest.java    |   4 +-
+ .../src/test/resources/application-test.properties |   1 +
+ .../checklists/requirements.md                     |  17 ++
+ .../contracts/http-api.md                          |  51 +++++
+ specs/020-vnpay-checkout-refunds/data-model.md     |  59 +++++
+ specs/020-vnpay-checkout-refunds/plan.md           |  45 ++++
+ specs/020-vnpay-checkout-refunds/quickstart.md     | 101 +++++++++
+ specs/020-vnpay-checkout-refunds/research.md       |  64 ++++++
+ specs/020-vnpay-checkout-refunds/spec.md           |  48 ++++
+ specs/020-vnpay-checkout-refunds/tasks.md          | 156 +++++++++++++
+ 118 files changed, 5738 insertions(+), 67 deletions(-)
+
+823bdc2 | 2026-12-10 | Nguyen Hoang Gia | feat(store): add store settings and homepage content management
+ .../auth/config/AuthSecurityConfiguration.java     |    1 +
+ .../security/CatalogSecurityConfiguration.java     |    8 +-
+ .../controller/AdminStoreSettingsController.java   |   87 ++
+ .../controller/StoreSettingsRequestReader.java     |  178 +++
+ .../store/controller/StorefrontController.java     |   31 +
+ .../store/converter/StoreSettingsConverter.java    |  106 ++
+ .../store/dto/request/StoreSettingsRequest.java    |   30 +
+ .../store/dto/response/StoreSettingsResponse.java  |   35 +
+ .../example/demo/store/entity/HomepageBanner.java  |   46 +
+ .../demo/store/entity/HomepageFeaturedProduct.java |   24 +
+ .../com/example/demo/store/entity/StoreBranch.java |   35 +
+ .../example/demo/store/entity/StoreSettings.java   |   37 +
+ .../demo/store/entity/StoreSettingsRevision.java   |   34 +
+ .../exception/InvalidStoreSettingsException.java   |   11 +
+ .../exception/StoreSettingsConflictException.java  |   10 +
+ .../store/exception/StoreSettingsException.java    |   31 +
+ .../exception/StoreSettingsMediaTypeException.java |   10 +
+ .../exception/StoreSettingsReferenceException.java |   11 +
+ .../store/repository/HomepageBannerRepository.java |    9 +
+ .../HomepageFeaturedProductRepository.java         |    9 +
+ .../store/repository/StoreBranchRepository.java    |    9 +
+ .../store/repository/StoreSettingsRepository.java  |   25 +
+ .../StoreSettingsRevisionRepository.java           |   10 +
+ .../demo/store/service/StoreSettingsService.java   |   21 +
+ .../service/impl/StoreSettingsServiceImpl.java     |  213 +++
+ .../store/validator/StoreSettingsValidator.java    |  117 ++
+ .../resources/db/migration/V42__store_settings.sql |   80 +
+ .../com/example/demo/store/StoreSettingsIT.java    |  282 ++++
+ .../controller/StoreSettingsRequestReaderTest.java |   90 ++
+ .../validator/StoreSettingsValidatorTest.java      |   85 ++
+ docs/openapi.json                                  | 1593 +++++++++++++++-----
+ specs/020-store-settings/plan.md                   |   39 +
+ specs/020-store-settings/quickstart.md             |   52 +
+ specs/020-store-settings/spec.md                   |   65 +
+ specs/020-store-settings/tasks.md                  |   14 +
+ 35 files changed, 3082 insertions(+), 356 deletions(-)
+
+129cef3 | 2026-12-10 | Nguyen Hoang Gia | Merge pull request #32 from Adiff-git/features/AIChat
+c4eb51b | 2026-12-09 | Nguyen Hoang Gia | feat(chat): add AI shopping chat gateway
+ .env.example                                       |   3 +
+ compose.dev.yaml                                   |   3 +
+ .../auth/config/AuthSecurityConfiguration.java     |   1 +
+ .../java/com/example/demo/chat/ChatAiClient.java   | 206 +++++++++++++++++++++
+ .../java/com/example/demo/chat/ChatContract.java   | 110 +++++++++++
+ .../java/com/example/demo/chat/ChatController.java |  59 ++++++
+ .../java/com/example/demo/chat/ChatErrors.java     |  63 +++++++
+ .../java/com/example/demo/chat/ChatService.java    |  88 +++++++++
+ demo/src/main/resources/application.properties     |   5 +
+ .../com/example/demo/chat/ChatAiClientTest.java    | 180 ++++++++++++++++++
+ .../com/example/demo/chat/ChatContractTest.java    |  99 ++++++++++
+ .../java/com/example/demo/chat/ChatHttpIT.java     | 162 ++++++++++++++++
+ docs/chat.md                                       | 107 +++++++++++
+ 13 files changed, 1086 insertions(+)
+
+1e2a136 | 2026-12-09 | Trịnh Văn Thành | Merge pull request #31 from Adiff-git/features/VoucherCodeEntry
+d9a8806 | 2026-12-09 | Nguyen Hoang Gia | feat(voucher): let customers enter voucher codes
+ .../auth/config/AuthSecurityConfiguration.java     |   1 +
+ .../demo/cart/controller/CartRequestReader.java    |  11 +-
+ .../cart/controller/CartVoucherController.java     |   4 +-
+ .../cart/dto/request/ApplyCartVoucherRequest.java  |   5 +-
+ .../demo/cart/service/CartVoucherService.java      |   7 +-
+ .../service/CartVoucherTransactionService.java     |   4 +-
+ .../cart/service/impl/CartVoucherServiceImpl.java  |  13 +
+ .../impl/CartVoucherTransactionServiceImpl.java    |  10 +
+ .../common/exception/ApplicationException.java     |   3 +
+ .../common/exception/GlobalExceptionHandler.java   |   9 +-
+ .../voucher/controller/AdminVoucherController.java |   4 +-
+ .../demo/voucher/controller/VoucherController.java |  17 +
+ .../voucher/controller/VoucherRequestReader.java   |  28 ++
+ .../dto/request/AdminVoucherDefinition.java        |   2 +
+ .../voucher/dto/request/AdminVoucherFields.java    |  10 +-
+ .../voucher/dto/response/VoucherCodeClaim.java     |  10 +
+ .../exception/VoucherAlreadyUsedException.java     |  15 +
+ .../exception/VoucherCodeInvalidException.java     |  19 +
+ .../exception/VoucherCodeRateLimitedException.java |  31 ++
+ .../voucher/repository/AdminVoucherRepository.java |  14 +-
+ .../repository/VoucherEntitlementRepository.java   |   3 +
+ .../demo/voucher/repository/VoucherRepository.java |   8 +-
+ .../voucher/service/VoucherCodeAttemptLimiter.java |  64 +++
+ .../demo/voucher/service/VoucherService.java       |   6 +
+ .../voucher/service/impl/VoucherServiceImpl.java   |  33 ++
+ .../voucher/validator/AdminVoucherValidator.java   |   1 +
+ demo/src/main/resources/application.properties     |   1 +
+ .../db/migration/V41__voucher_code_claims.sql      |   4 +
+ .../cart/controller/CartVoucherControllerTest.java |   9 +-
+ .../voucher/controller/VoucherCodeEntryIT.java     | 211 ++++++++++
+ .../voucher/controller/VoucherControllerTest.java  |  22 ++
+ .../service/VoucherCodeAttemptLimiterTest.java     |  40 ++
+ .../demo/voucher/service/VoucherCodeClaimTest.java | 114 ++++++
+ .../voucher/service/VoucherServiceImplTest.java    |   5 +-
+ .../validator/AdminVoucherValidatorTest.java       |   2 +-
+ docs/openapi.json                                  | 435 +++++++++++++++++++--
+ 36 files changed, 1125 insertions(+), 50 deletions(-)
+
+5d689ff | 2026-12-06 | Trịnh Văn Thành | Merge pull request #30 from Adiff-git/codex/checkout-catalog-openapi
+13f129b | 2026-12-06 | TrinhThanh-25 | Fix migration tests for the current Flyway chain
+ .../example/demo/inventory/repository/InventoryMigrationIT.java   | 8 +++++---
+ .../java/com/example/demo/sharing/ProductShareMigrationIT.java    | 2 +-
+ .../com/example/demo/voucher/repository/VoucherMigrationIT.java   | 6 ++++--
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+823fdf7 | 2026-12-06 | TrinhThanh-25 | Complete checkout, shared discounts, catalog APIs and OpenAPI
+ .env.example                                       |     2 +-
+ README.md                                          |    18 +-
+ .../auth/config/AuthSecurityConfiguration.java     |     3 +
+ .../controller/CategoryCatalogController.java      |    24 +
+ .../dto/response/AdminCatalogResponses.java        |     4 +
+ .../catalog/dto/response/CategoryListItem.java     |    13 +
+ .../catalog/dto/response/ProductListingItem.java   |     2 +-
+ .../demo/catalog/dto/response/ProductPage.java     |     3 +
+ .../dto/response/ProductSearchListingItem.java     |    25 +
+ .../com/example/demo/catalog/entity/Product.java   |    15 +-
+ .../repository/CatalogPricingRepositoryImpl.java   |     7 +-
+ .../demo/catalog/repository/CatalogSearchSql.java  |    24 +-
+ .../catalog/repository/CategoryRepository.java     |    12 +-
+ .../demo/catalog/repository/ProductRepository.java |     7 +
+ .../repository/ProductSearchRepository.java        |     5 +-
+ .../repository/ProductSearchRepositoryImpl.java    |     3 +-
+ .../service/CatalogCheckoutServiceImpl.java        |     1 +
+ .../catalog/service/ProductCatalogServiceImpl.java |     9 +-
+ .../checkout/controller/CheckoutController.java    |    37 +
+ .../checkout/controller/CheckoutRequestReader.java |    46 +-
+ .../demo/checkout/converter/CheckoutConverter.java |    28 +-
+ .../demo/checkout/dto/request/CheckoutRequest.java |    11 +
+ .../dto/response/CheckoutOrderReceiptV2.java       |     2 +-
+ .../dto/response/CheckoutOrderReceiptV4.java       |    22 +
+ .../dto/response/CheckoutReceiptResponse.java      |     3 +
+ .../checkout/payment/PaymentMethodCatalog.java     |    29 +
+ .../repository/CheckoutReceiptRepository.java      |     2 +-
+ .../checkout/service/impl/CheckoutServiceImpl.java |    19 +-
+ .../demo/checkout/validator/CheckoutValidator.java |    24 +-
+ .../security/CatalogSecurityConfiguration.java     |     4 +-
+ .../demo/order/converter/OrderConverter.java       |     3 +-
+ .../demo/order/dto/request/CreateOrderCommand.java |    12 +
+ .../order/dto/response/OrderDetailResponse.java    |     3 +
+ .../demo/order/dto/response/OrderReadSeed.java     |    13 +-
+ .../java/com/example/demo/order/entity/Order.java  |     7 +
+ .../repository/OrderCreationRepositoryImpl.java    |    11 +-
+ .../demo/order/repository/OrderItemRepository.java |    15 +
+ .../demo/order/repository/OrderRepository.java     |     2 +-
+ .../demo/order/service/OrderReviewReadService.java |     3 +
+ .../order/service/impl/OrderReadServiceImpl.java   |     2 +-
+ .../service/impl/OrderReviewReadServiceImpl.java   |    22 +-
+ .../demo/order/validator/OrderValidator.java       |     3 +-
+ .../demo/review/controller/ReviewController.java   |    21 +
+ .../demo/review/converter/ReviewConverter.java     |    13 +-
+ .../demo/review/dto/response/OwnedReviewItem.java  |    10 +
+ .../demo/review/dto/response/OwnedReviewPage.java  |     5 +
+ .../repository/ProductReviewQueryRepository.java   |     2 +
+ .../ProductReviewQueryRepositoryImpl.java          |    24 +-
+ .../demo/review/service/ReviewReadService.java     |     6 +-
+ .../example/demo/review/service/ReviewService.java |     1 +
+ .../demo/review/service/ReviewWriteService.java    |     1 +
+ .../review/service/impl/ReviewReadServiceImpl.java |    54 +-
+ .../review/service/impl/ReviewServiceImpl.java     |     4 +
+ .../service/impl/ReviewWriteServiceImpl.java       |     8 +
+ .../migration/V38__review_author_history_index.sql |     2 +
+ .../V39__checkout_shipping_payment_and_note.sql    |   144 +
+ .../db/migration/V40__shared_direct_discounts.sql  |    32 +
+ .../auth/integration/AuthenticationFlowIT.java     |     7 +
+ .../demo/cart/service/CartPreparedPricingIT.java   |    17 +-
+ .../example/demo/cart/service/CartServiceIT.java   |     2 +-
+ .../demo/cart/service/CartVoucherServiceIT.java    |     8 +-
+ .../example/demo/catalog/CatalogContractIT.java    |    69 +-
+ .../demo/catalog/CatalogSaleMigrationIT.java       |    35 +
+ .../catalog/controller/ProductDetailApiIT.java     |     3 +-
+ .../repository/ProductSearchRepositoryIT.java      |    20 +-
+ .../checkout/controller/CheckoutControllerIT.java  |    54 +-
+ .../controller/CheckoutControllerTest.java         |    61 +-
+ .../CheckoutFoundationCompatibilityIT.java         |    10 +
+ .../checkout/repository/CheckoutMigrationIT.java   |     7 +-
+ .../checkout/service/CheckoutConcurrencyIT.java    |    17 +-
+ .../demo/checkout/service/CheckoutServiceIT.java   |    94 +-
+ .../checkout/service/CheckoutServiceImplTest.java  |    25 +-
+ .../e2e/AdminCatalogConsumerCompatibilityIT.java   |    10 +-
+ .../com/example/demo/e2e/AdminCatalogFlowIT.java   |    12 +-
+ .../java/com/example/demo/e2e/CheckoutFlowIT.java  |     4 +-
+ .../java/com/example/demo/e2e/InventoryFlowIT.java |     2 +-
+ .../java/com/example/demo/e2e/VoucherFlowIT.java   |    11 +-
+ .../fixture/checkout/DirectDiscountFixtures.java   |    28 +
+ .../service/AdminInventoryConcurrencyIT.java       |     8 +-
+ .../inventory/service/InventoryConcurrencyIT.java  |    18 +-
+ .../order/controller/AdminSalesOverviewIT.java     |     2 +-
+ .../demo/order/service/AdminOrderProcessingIT.java |     2 +-
+ .../order/service/OrderCompletionServiceIT.java    |     6 +-
+ .../demo/order/service/OrderSaleSnapshotIT.java    |    13 +-
+ .../demo/recommendation/RecommendationIT.java      |     3 +-
+ .../demo/review/controller/ReviewControllerIT.java |    36 +
+ .../review/controller/ReviewControllerTest.java    |    42 +
+ .../user/controller/admin/AdminCustomerApiIT.java  |     4 +-
+ .../demo/voucher/controller/AdminVoucherIT.java    |     8 +-
+ .../demo/voucher/service/VoucherConcurrencyIT.java |     6 +-
+ .../demo/voucher/service/VoucherServiceIT.java     |     8 +-
+ docs/openapi.json                                  | 11728 ++++++++++++++-----
+ .../contracts/product-reviews.md                   |    27 +-
+ tools/demo-bootstrap/README.md                     |     8 +-
+ tools/demo-bootstrap/database.py                   |    12 +-
+ tools/demo-bootstrap/prepare.py                    |    13 +-
+ tools/demo-bootstrap/sql/catalog.sql               |    10 +-
+ tools/demo-bootstrap/sql/orders.sql                |    14 +-
+ tools/demo-bootstrap/sql/verify.sql                |    14 +-
+ 99 files changed, 10070 insertions(+), 3235 deletions(-)
+
+26bedf1 | 2026-12-05 | Trịnh Văn Thành | Merge pull request #29 from Adiff-git/features/ProductSharing
+fa3df84 | 2026-12-05 | Nguyen Hoang Gia | Merge remote-tracking branch 'origin/draft/version-1' into features/ProductSharing
+98e7441 | 2026-12-05 | Nguyen Hoang Gia | docs(catalog): record product sharing verification
+ docs/README.md                               |   2 +-
+ docs/product-sharing/checklist.md            |  36 +++++---
+ docs/product-sharing/design.md               |   2 +-
+ docs/product-sharing/frontend-integration.md |  10 +++
+ docs/product-sharing/verification.md         | 119 +++++++++++++++++++++++++++
+ 5 files changed, 155 insertions(+), 14 deletions(-)
+
+90c5c05 | 2026-12-05 | Nguyen Hoang Gia | test(db): expect V37 in inventory and voucher upgrades
+ .../com/example/demo/inventory/repository/InventoryMigrationIT.java     | 2 +-
+ .../java/com/example/demo/voucher/repository/VoucherMigrationIT.java    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+6e7863d | 2026-12-05 | Nguyen Hoang Gia | test(recommendation): compare stable presigned image URLs
+ .../demo/recommendation/RecommendationHttpIT.java  | 23 +++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+6b48045 | 2026-12-05 | Nguyen Hoang Gia | test(catalog): cover share service decision paths
+ .../demo/sharing/ProductShareServiceTest.java      | 116 +++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+
+ac23f02 | 2026-12-05 | Nguyen Hoang Gia | test(catalog): cover socket sharing and concurrent deletion
+ .../example/demo/sharing/ProductSharingHttpIT.java | 36 +++++++++++++++-------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
+
+a805f02 | 2026-12-05 | Nguyen Hoang Gia | fix(dev): align sharing URLs and demo preparation with V37
+ .env.example                                 | 3 ++-
+ README.md                                    | 9 +++++----
+ compose.dev.yaml                             | 1 +
+ docs/product-sharing/design.md               | 4 ++--
+ docs/product-sharing/frontend-integration.md | 6 ++++--
+ tools/demo-bootstrap/README.md               | 2 +-
+ tools/demo-bootstrap/prepare.py              | 4 ++--
+ 7 files changed, 17 insertions(+), 12 deletions(-)
+
+cc521fd | 2026-12-05 | Nguyen Hoang Gia | feat(catalog): add persistent product sharing links
+ .env.example                                       |   9 +
+ .../security/CatalogSecurityConfiguration.java     |   6 +-
+ .../demo/documentation/OpenApiConfiguration.java   |   5 +-
+ .../demo/sharing/ProductShareController.java       | 101 +++++
+ .../com/example/demo/sharing/ProductSharePage.java |  71 ++++
+ .../demo/sharing/ProductShareRateLimiter.java      |  73 ++++
+ .../example/demo/sharing/ProductShareService.java  | 119 ++++++
+ .../example/demo/sharing/ProductShareStore.java    |  45 ++
+ .../demo/sharing/ProductSharingProperties.java     |  57 +++
+ .../example/demo/sharing/ShortCodeGenerator.java   |  26 ++
+ demo/src/main/resources/application.properties     |   9 +
+ .../db/migration/V37__product_share_links.sql      |   8 +
+ .../demo/sharing/ProductShareMigrationIT.java      |  75 ++++
+ .../example/demo/sharing/ProductSharingHttpIT.java | 462 +++++++++++++++++++++
+ .../example/demo/sharing/ProductSharingTest.java   |  82 ++++
+ docs/README.md                                     |   6 +
+ docs/product-sharing/checklist.md                  |  14 +
+ docs/product-sharing/design.md                     |  26 ++
+ docs/product-sharing/frontend-integration.md       |  87 ++++
+ docs/product-sharing/openapi.yaml                  | 171 ++++++++
+ 20 files changed, 1449 insertions(+), 3 deletions(-)
+
+e765d82 | 2026-12-04 | Nguyen Hoang Gia | Merge pull request #28 from Adiff-git/features/CompareProductsAndAdminVouchers
+669f518 | 2026-12-04 | Nguyen Hoang Gia | docs: record pull request verification and track frontend guide
+ ...AND_VOUCHER_MANAGEMENT_IMPLEMENTATION_REPORT.md |  8 ++-
+ ...E_PRODUCTS_AND_VOUCHERS_FRONTEND_INTEGRATION.md | 76 ++++++++++++++++++++++
+ 2 files changed, 83 insertions(+), 1 deletion(-)
+
+5db4d94 | 2026-12-04 | Nguyen Hoang Gia | docs: record comparison and voucher verification results
+ ...AND_VOUCHER_MANAGEMENT_IMPLEMENTATION_REPORT.md | 205 +++++++++++++++++++++
+ specs/018-compare-products/tasks.md                |   6 +-
+ specs/019-admin-voucher-management/tasks.md        |   6 +-
+ 3 files changed, 211 insertions(+), 6 deletions(-)
+
+2ccbf27 | 2026-12-04 | Nguyen Hoang Gia | merge: integrate comparison test isolation
+948e7ee | 2026-12-04 | Nguyen Hoang Gia | test(search): isolate comparison database from catalog fixtures
+ .../java/com/example/demo/catalog/controller/ProductComparisonIT.java    | 1 +
+ 1 file changed, 1 insertion(+)
+
+5a04908 | 2026-12-04 | Nguyen Hoang Gia | merge: integrate comparison review fixes
+2c75653 | 2026-12-04 | Nguyen Hoang Gia | refactor(search): keep comparison domain dependencies acyclic
+ .../catalog/dto/response/ProductComparison.java    |  4 +--
+ .../service/ProductComparisonServiceImpl.java      |  7 +----
+ .../controller/ProductComparisonController.java    |  6 ++--
+ .../demo/comparison/service/ComparisonService.java |  8 ++++++
+ .../comparison/service/ComparisonServiceImpl.java  | 33 ++++++++++++++++++++++
+ 5 files changed, 47 insertions(+), 11 deletions(-)
+
+12bfb1a | 2026-12-04 | Nguyen Hoang Gia | docs(api): document comparison and admin voucher integration
+ docs/openapi.json                           | 10077 +++++++++++++++-----------
+ specs/018-compare-products/tasks.md         |     6 +-
+ specs/019-admin-voucher-management/tasks.md |     6 +-
+ 3 files changed, 5742 insertions(+), 4347 deletions(-)
+
+349327e | 2026-12-04 | Nguyen Hoang Gia | merge: integrate Admin Voucher Management
+81ad621 | 2026-12-04 | Nguyen Hoang Gia | merge: integrate Compare Products
+8f0a5e9 | 2026-12-04 | Nguyen Hoang Gia | feat(admin): manage voucher definitions and issue customer entitlements
+ .../security/CatalogSecurityConfiguration.java     |  10 +-
+ .../demo/user/service/AdminCustomerService.java    |  10 +
+ .../voucher/controller/AdminVoucherController.java | 103 +++++++++
+ .../dto/request/AdminVoucherDefinition.java        |  27 +++
+ .../voucher/dto/request/AdminVoucherFields.java    | 107 +++++++++
+ .../voucher/dto/response/AdminVoucherResponse.java |  33 +++
+ .../voucher/exception/AdminVoucherException.java   |  14 ++
+ .../voucher/repository/AdminVoucherRepository.java | 150 +++++++++++++
+ .../demo/voucher/service/AdminVoucherService.java  |  16 ++
+ .../service/impl/AdminVoucherServiceImpl.java      | 140 ++++++++++++
+ .../voucher/validator/AdminVoucherValidator.java   |  41 ++++
+ .../demo/voucher/controller/AdminVoucherIT.java    | 240 +++++++++++++++++++++
+ .../validator/AdminVoucherValidatorTest.java       |  33 +++
+ .../019-admin-voucher-management/contracts/api.md  |  15 ++
+ specs/019-admin-voucher-management/data-model.md   |   3 +
+ specs/019-admin-voucher-management/plan.md         |   3 +
+ specs/019-admin-voucher-management/quickstart.md   |   3 +
+ specs/019-admin-voucher-management/spec.md         |   5 +
+ specs/019-admin-voucher-management/tasks.md        |  10 +
+ 19 files changed, 961 insertions(+), 2 deletions(-)
+
+e04b91f | 2026-12-04 | Nguyen Hoang Gia | test(search): verify comparison visibility and normalization
+ .../catalog/controller/ProductComparisonIT.java    | 34 +++++++++++++++++++++-
+ .../converter/ProductComparisonConverterTest.java  | 30 +++++++++++++++++++
+ 2 files changed, 63 insertions(+), 1 deletion(-)
+
+76144d0 | 2026-12-04 | Nguyen Hoang Gia | feat(search): implement variant-aware product comparison API
+ .../controller/ProductComparisonController.java    |  28 +++++
+ .../converter/ProductComparisonConverter.java      |  79 +++++++++++++
+ .../dto/request/ProductComparisonRequest.java      |  22 ++++
+ .../catalog/dto/response/ProductComparison.java    |  43 +++++++
+ .../repository/CatalogPricingRepository.java       |   2 +
+ .../repository/CatalogPricingRepositoryImpl.java   |  24 ++++
+ .../demo/catalog/repository/ProductRepository.java |  11 ++
+ .../catalog/service/ProductComparisonService.java  |   8 ++
+ .../service/ProductComparisonServiceImpl.java      |  89 ++++++++++++++
+ .../security/CatalogSecurityConfiguration.java     |   1 +
+ .../demo/documentation/OpenApiConfiguration.java   |   3 +-
+ .../review/repository/ProductReviewRepository.java |  10 ++
+ .../review/service/ReviewStatisticsService.java    |  11 +-
+ .../service/impl/ReviewStatisticsServiceImpl.java  |  10 ++
+ .../catalog/controller/ProductComparisonIT.java    | 130 +++++++++++++++++++++
+ specs/018-compare-products/contracts/api.md        |  11 ++
+ specs/018-compare-products/data-model.md           |   3 +
+ specs/018-compare-products/plan.md                 |   3 +
+ specs/018-compare-products/quickstart.md           |   3 +
+ specs/018-compare-products/spec.md                 |   5 +
+ specs/018-compare-products/tasks.md                |  10 ++
+ 21 files changed, 504 insertions(+), 2 deletions(-)
+
+c420c4f | 2026-12-01 | Trịnh Văn Thành | Merge pull request #27 from Adiff-git/features/AdminCatalogManagement
+89d3a51 | 2026-12-01 | Nguyen Hoang Gia | feat(order): implement admin sales overview
+ README.md                                          |   4 +-
+ .../security/CatalogSecurityConfiguration.java     |   4 +-
+ .../controller/admin/AdminSalesController.java     |  26 ++
+ .../controller/admin/AdminSalesRequestReader.java  |  85 +++++
+ .../demo/order/dto/request/AdminSalesRequest.java  |   8 +
+ .../order/dto/response/AdminSalesOverview.java     |  20 ++
+ .../exception/InvalidSalesRequestException.java    |   9 +
+ .../demo/order/repository/AdminSalesQueries.java   | 136 ++++++++
+ .../demo/order/service/impl/AdminSalesService.java |  65 ++++
+ .../migration/V36__admin_sales_event_indexes.sql   |   2 +
+ .../inventory/repository/InventoryMigrationIT.java |   2 +-
+ .../order/controller/AdminSalesOverviewIT.java     | 335 +++++++++++++++++++
+ .../controller/AdminSalesRequestReaderTest.java    |  75 +++++
+ .../order/repository/AdminSalesMigrationIT.java    |  44 +++
+ .../demo/order/service/AdminSalesServiceTest.java  |  46 +++
+ .../voucher/repository/VoucherMigrationIT.java     |   2 +-
+ docs/openapi.json                                  | 364 +++++++++++++++++++++
+ specs/017-admin-sales-overview/analysis.md         |  16 +
+ .../checklists/requirements.md                     |   6 +
+ specs/017-admin-sales-overview/closeout.md         |  17 +
+ specs/017-admin-sales-overview/contracts/api.md    |   7 +
+ .../contracts/internal-queries.md                  |   3 +
+ specs/017-admin-sales-overview/data-model.md       |   3 +
+ specs/017-admin-sales-overview/plan.md             |   7 +
+ specs/017-admin-sales-overview/quickstart.md       |   3 +
+ specs/017-admin-sales-overview/research.md         |   9 +
+ specs/017-admin-sales-overview/spec.md             |  16 +
+ specs/017-admin-sales-overview/tasks.md            |   7 +
+ tools/demo-bootstrap/README.md                     |   2 +-
+ tools/demo-bootstrap/prepare.py                    |   4 +-
+ 30 files changed, 1318 insertions(+), 9 deletions(-)
+
+8afeb13 | 2026-12-01 | Nguyen Hoang Gia | feat(customer): implement admin customer management
+ README.md                                          |   4 +-
+ .../demo/auth/service/AuthSessionService.java      |   1 +
+ .../auth/service/impl/AuthSessionServiceImpl.java  |   9 +-
+ .../checkout/service/impl/CheckoutServiceImpl.java |   6 +-
+ .../demo/common/exception/ApiErrorFactory.java     |   2 +-
+ .../security/CatalogSecurityConfiguration.java     |   9 +-
+ .../controller/admin/AdminCustomerController.java  |  50 ++
+ .../admin/AdminCustomerRequestReader.java          | 131 +++++
+ .../demo/user/dto/request/AdminCustomerFilter.java |   7 +
+ .../dto/request/AdminCustomerStatusCommand.java    |   3 +
+ .../user/dto/request/CustomerReactivation.java     |  21 +
+ .../demo/user/dto/request/CustomerSuspension.java  |  19 +
+ .../user/dto/response/AdminCustomerResponse.java   |  17 +
+ .../user/exception/AdminCustomerException.java     |   9 +
+ .../demo/user/repository/AdminCustomerQueries.java | 118 ++++
+ .../demo/user/service/AdminCustomerService.java    |  75 +++
+ .../migration/V34__admin_customer_suspensions.sql  |  17 +
+ .../V35__admin_customer_reactivations.sql          |  30 ++
+ .../checkout/service/CheckoutServiceImplTest.java  |   5 +
+ .../inventory/repository/InventoryMigrationIT.java |   2 +-
+ .../order/repository/AdminOrderMigrationIT.java    |   2 +-
+ .../user/controller/admin/AdminCustomerApiIT.java  | 379 +++++++++++++
+ .../admin/AdminCustomerRequestReaderTest.java      |  74 +++
+ .../user/repository/AdminCustomerMigrationIT.java  |  98 ++++
+ .../voucher/repository/VoucherMigrationIT.java     |   2 +-
+ docs/openapi.json                                  | 599 +++++++++++++++++++++
+ specs/016-admin-customer-management/analysis.md    |  17 +
+ .../checklists/requirements.md                     |   5 +
+ specs/016-admin-customer-management/closeout.md    |  19 +
+ .../016-admin-customer-management/contracts/api.md |   9 +
+ .../contracts/internal-services.md                 |   5 +
+ specs/016-admin-customer-management/data-model.md  |   5 +
+ specs/016-admin-customer-management/decisions.md   |   5 +
+ specs/016-admin-customer-management/plan.md        |   7 +
+ specs/016-admin-customer-management/quickstart.md  |   6 +
+ specs/016-admin-customer-management/research.md    |   7 +
+ specs/016-admin-customer-management/spec.md        |  18 +
+ specs/016-admin-customer-management/tasks.md       |   8 +
+ tools/demo-bootstrap/README.md                     |   2 +-
+ tools/demo-bootstrap/prepare.py                    |   4 +-
+ 40 files changed, 1791 insertions(+), 15 deletions(-)
+
+3064eeb | 2026-12-01 | Nguyen Hoang Gia | feat(order): implement admin order management
+ README.md                                          |   4 +-
+ .../demo/common/exception/ApiErrorFactory.java     |   3 +-
+ .../security/CatalogSecurityConfiguration.java     |   8 +-
+ .../demo/order/controller/OrderRequestReader.java  |   2 +-
+ .../controller/admin/AdminOrderController.java     |  47 ++
+ .../controller/admin/AdminOrderRequestReader.java  |  79 +++
+ .../demo/order/dto/request/AdminOrderFilter.java   |  30 ++
+ .../order/dto/request/AdminOrderStatusRequest.java |  15 +
+ .../order/dto/response/AdminOrderResponse.java     |  22 +
+ .../demo/order/repository/AdminOrderQueries.java   |  94 ++++
+ .../demo/order/repository/OrderRepository.java     |   4 +
+ .../demo/order/service/impl/AdminOrderService.java |  66 +++
+ .../db/migration/V33__admin_order_transitions.sql  |  13 +
+ .../inventory/repository/InventoryMigrationIT.java |   2 +-
+ .../order/controller/admin/AdminOrderApiIT.java    | 176 +++++++
+ .../admin/AdminOrderRequestReaderTest.java         |  54 ++
+ .../order/repository/AdminOrderMigrationIT.java    |  56 ++
+ .../demo/order/service/AdminOrderProcessingIT.java | 147 ++++++
+ .../voucher/repository/VoucherMigrationIT.java     |   2 +-
+ docs/openapi.json                                  | 576 +++++++++++++++++++++
+ specs/015-admin-order-management/analysis.md       |   8 +
+ .../checklists/requirements.md                     |   7 +
+ specs/015-admin-order-management/closeout.md       |  18 +
+ specs/015-admin-order-management/contracts/api.md  |   3 +
+ specs/015-admin-order-management/data-model.md     |   3 +
+ specs/015-admin-order-management/plan.md           |   7 +
+ specs/015-admin-order-management/quickstart.md     |  22 +
+ specs/015-admin-order-management/research.md       |   7 +
+ specs/015-admin-order-management/spec.md           |  67 +++
+ specs/015-admin-order-management/tasks.md          |   8 +
+ tools/demo-bootstrap/README.md                     |   2 +-
+ tools/demo-bootstrap/prepare.py                    |   4 +-
+ 32 files changed, 1545 insertions(+), 11 deletions(-)
+
+352cb81 | 2026-11-30 | Nguyen Hoang Gia | Merge origin/draft/version-1 into Admin Catalog Management
+13a3572 | 2026-11-28 | Trịnh Văn Thành | Enhance README with fresh mode instructions
+ README.md | 462 +++++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 244 insertions(+), 218 deletions(-)
+
+9640daa | 2026-11-28 | TrinhThanh-25 | fix(bootstrap): standardize LF and improve cross-platform demo data setup
+ .env.example                        |   2 +-
+ .gitattributes                      |   6 +-
+ README.md                           |  84 ++++++++++++---
+ compose.bootstrap.yaml              |  10 +-
+ demo/.gitattributes                 |   3 +-
+ docs/line-ending-policy.md          |  77 +++++++++++++
+ docs/line-ending-release.json       | 119 ++++++++++++++++++++
+ scripts/setup-dev.ps1               | 146 +++++++++++++++++++++++++
+ scripts/setup-dev.sh                | 113 +++++++++++++++++++
+ scripts/start-dev.ps1               | 210 ++++++++++++++++++++++++++++++++++++
+ scripts/start-dev.sh                |  21 ++--
+ tools/demo-bootstrap/.gitattributes |  11 +-
+ tools/demo-bootstrap/README.md      |  48 ++++++++-
+ tools/demo-bootstrap/bootstrap.py   |   4 +-
+ tools/demo-bootstrap/prepare.py     |  10 +-
+ tools/demo-bootstrap/runtime.py     |   5 +-
+ tools/line_endings.py               | 142 ++++++++++++++++++++++++
+ tools/test_line_endings.py          |  58 ++++++++++
+ 18 files changed, 1024 insertions(+), 45 deletions(-)
+
+de25b2c | 2026-11-28 | TrinhThanh-25 | feat: implement reproducible demo bootstrap and Swagger API documentation
+ .env.example                                       |  14 +-
+ .gitattributes                                     |   2 +
+ .gitignore                                         |  17 +
+ README.md                                          | 240 +++++++++
+ compose.bootstrap.yaml                             |  67 +++
+ .../auth/config/AuthSecurityConfiguration.java     |   1 +
+ .../example/demo/behavior/BehaviorController.java  |   1 -
+ .../demo/documentation/OpenApiConfiguration.java   | 133 +++++
+ demo/src/main/resources/application.properties     |   3 +
+ .../auth/integration/AuthenticationFlowIT.java     |  20 +
+ scripts/start-dev.sh                               | 275 +++++++++++
+ .../validation/export_review.py                    |  23 +
+ .../checklists/requirements.md                     |  51 ++
+ .../014-demo-data-bootstrap/contracts/artifact.md  |  66 +++
+ specs/014-demo-data-bootstrap/contracts/startup.md |  67 +++
+ .../contracts/verification.md                      |  63 +++
+ specs/014-demo-data-bootstrap/data-model.md        |  97 ++++
+ .../014-demo-data-bootstrap/dependency-proposal.md | 153 ++++++
+ specs/014-demo-data-bootstrap/plan.md              | 177 +++++++
+ specs/014-demo-data-bootstrap/quickstart.md        | 113 +++++
+ specs/014-demo-data-bootstrap/research.md          |  91 ++++
+ specs/014-demo-data-bootstrap/spec.md              | 385 +++++++++++++++
+ specs/014-demo-data-bootstrap/tasks.md             | 183 +++++++
+ tools/demo-bootstrap/.dockerignore                 |  19 +
+ tools/demo-bootstrap/.gitattributes                |   8 +
+ tools/demo-bootstrap/Dockerfile                    |  20 +
+ tools/demo-bootstrap/README.md                     | 123 +++++
+ tools/demo-bootstrap/bootstrap.py                  | 365 ++++++++++++++
+ tools/demo-bootstrap/catalog.py                    | 350 +++++++++++++
+ tools/demo-bootstrap/database.py                   | 385 +++++++++++++++
+ tools/demo-bootstrap/preparation_runtime.py        | 150 ++++++
+ tools/demo-bootstrap/prepare.py                    | 546 +++++++++++++++++++++
+ tools/demo-bootstrap/requirements.lock             |  42 ++
+ tools/demo-bootstrap/rules/distributions.json      |  48 ++
+ tools/demo-bootstrap/rules/enrichment-prompt.md    |  35 ++
+ tools/demo-bootstrap/rules/options.json            |  35 ++
+ tools/demo-bootstrap/rules/pricing.json            |  13 +
+ tools/demo-bootstrap/runtime.py                    | 253 ++++++++++
+ tools/demo-bootstrap/scenarios.py                  | 437 +++++++++++++++++
+ tools/demo-bootstrap/sql/bootstrap_metadata.sql    |  24 +
+ tools/demo-bootstrap/sql/catalog.sql               |  31 ++
+ tools/demo-bootstrap/sql/engagement.sql            |  18 +
+ tools/demo-bootstrap/sql/inventory_vouchers.sql    |  16 +
+ tools/demo-bootstrap/sql/orders.sql                |  50 ++
+ tools/demo-bootstrap/sql/people.sql                |   9 +
+ tools/demo-bootstrap/sql/preflight.sql             |  20 +
+ tools/demo-bootstrap/sql/reset.sql                 |   4 +
+ tools/demo-bootstrap/sql/verify.sql                |  60 +++
+ tools/demo-bootstrap/sql/vouchers.sql              |  15 +
+ tools/demo-bootstrap/storage.py                    | 351 +++++++++++++
+ 50 files changed, 5664 insertions(+), 5 deletions(-)
+
+665e62b | 2026-11-28 | Nguyen Hoang Gia | Fix integration tests for admin catalog constraints
+ .../example/demo/catalog/CatalogEnhancementMigrationIT.java    |  8 +++++---
+ .../demo/catalog/repository/VariantOptionIntegrityIT.java      |  3 ++-
+ .../demo/inventory/repository/InventoryMigrationIT.java        |  2 +-
+ .../com/example/demo/order/service/OrderSaleSnapshotIT.java    | 10 +++++++++-
+ 4 files changed, 17 insertions(+), 6 deletions(-)
+
+6ba3c36 | 2026-11-28 | Nguyen Hoang Gia | Fix cart pricing test lock wait
+ .../impl/CartVoucherTransactionServiceImpl.java    |  3 +-
+ .../demo/cart/service/CartPreparedPricingIT.java   | 73 +++++++++++++---------
+ 2 files changed, 45 insertions(+), 31 deletions(-)
+
+0fdfe39 | 2026-11-28 | Nguyen Hoang Gia | Merge draft/version-1 into Admin Catalog Management
+fce8935 | 2026-11-27 | Trịnh Văn Thành | Merge pull request #24 from Adiff-git/feature/product-detail-additional-infor
+96580c2 | 2026-11-27 | TrinhThanh-25 | fix(build): preserve approved fingerprints across Git checkouts
+ .gitattributes                      | 2 ++
+ tools/demo-bootstrap/.gitattributes | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+c8d1228 | 2026-11-27 | TrinhThanh-25 | chore(review): add implementation patch export utility
+ .../validation/export_review.py                    | 23 ++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+4e57fdd | 2026-11-27 | TrinhThanh-25 | test(api): cover Swagger access and generated contracts
+ .../demo/auth/integration/AuthenticationFlowIT.java  | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+6b827eb | 2026-11-27 | TrinhThanh-25 | feat(api): enable Swagger UI with bearer authentication metadata
+ .../auth/config/AuthSecurityConfiguration.java     |   1 +
+ .../example/demo/behavior/BehaviorController.java  |   1 -
+ .../demo/documentation/OpenApiConfiguration.java   | 133 +++++++++++++++++++++
+ demo/src/main/resources/application.properties     |   3 +
+ 4 files changed, 137 insertions(+), 1 deletion(-)
+
+bab9d6f | 2026-11-27 | TrinhThanh-25 | docs(demo): explain artifact preparation and recovery
+ specs/014-demo-data-bootstrap/quickstart.md | 113 +++++++++++++++++++++++++
+ tools/demo-bootstrap/README.md              | 123 ++++++++++++++++++++++++++++
+ 2 files changed, 236 insertions(+)
+
+2a37733 | 2026-11-27 | TrinhThanh-25 | feat(dev): orchestrate guarded normal and fresh demo startup
+ .env.example                    |  14 +-
+ compose.bootstrap.yaml          |  67 ++++++++++
+ scripts/start-dev.sh            | 275 ++++++++++++++++++++++++++++++++++++++++
+ tools/demo-bootstrap/runtime.py | 253 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 605 insertions(+), 4 deletions(-)
+
+4d44795 | 2026-11-27 | TrinhThanh-25 | feat(demo): import business records in one verified transaction
+ tools/demo-bootstrap/database.py                | 385 ++++++++++++++++++++++++
+ tools/demo-bootstrap/sql/bootstrap_metadata.sql |  24 ++
+ tools/demo-bootstrap/sql/catalog.sql            |  31 ++
+ tools/demo-bootstrap/sql/engagement.sql         |  18 ++
+ tools/demo-bootstrap/sql/inventory_vouchers.sql |  16 +
+ tools/demo-bootstrap/sql/orders.sql             |  50 +++
+ tools/demo-bootstrap/sql/people.sql             |   9 +
+ tools/demo-bootstrap/sql/preflight.sql          |  20 ++
+ tools/demo-bootstrap/sql/reset.sql              |   4 +
+ tools/demo-bootstrap/sql/verify.sql             |  60 ++++
+ tools/demo-bootstrap/sql/vouchers.sql           |  15 +
+ 11 files changed, 632 insertions(+)
+
+d77feff | 2026-11-27 | TrinhThanh-25 | feat(demo): track image ownership and resumable cleanup
+ tools/demo-bootstrap/storage.py | 351 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 351 insertions(+)
+
+6d10c53 | 2026-11-27 | TrinhThanh-25 | feat(demo): prepare and approve reproducible dataset artifacts
+ tools/demo-bootstrap/preparation_runtime.py | 150 ++++++++
+ tools/demo-bootstrap/prepare.py             | 546 ++++++++++++++++++++++++++++
+ 2 files changed, 696 insertions(+)
+
+5f8dee0 | 2026-11-27 | TrinhThanh-25 | feat(demo): generate deterministic commerce scenarios
+ tools/demo-bootstrap/rules/distributions.json |  48 +++
+ tools/demo-bootstrap/scenarios.py             | 437 ++++++++++++++++++++++++++
+ 2 files changed, 485 insertions(+)
+
+6a10ff7 | 2026-11-27 | TrinhThanh-25 | feat(demo): add source-preserving catalog enrichment rules
+ tools/demo-bootstrap/catalog.py                 | 350 ++++++++++++++++++++++++
+ tools/demo-bootstrap/rules/enrichment-prompt.md |  35 +++
+ tools/demo-bootstrap/rules/options.json         |  35 +++
+ tools/demo-bootstrap/rules/pricing.json         |  13 +
+ 4 files changed, 433 insertions(+)
+
+49afbaa | 2026-11-27 | TrinhThanh-25 | build(demo): add pinned non-root bootstrap helper
+ tools/demo-bootstrap/.dockerignore     |  19 ++
+ tools/demo-bootstrap/.gitattributes    |   7 +
+ tools/demo-bootstrap/Dockerfile        |  20 ++
+ tools/demo-bootstrap/bootstrap.py      | 365 +++++++++++++++++++++++++++++++++
+ tools/demo-bootstrap/requirements.lock |  42 ++++
+ 5 files changed, 453 insertions(+)
+
+bfb8f19 | 2026-11-27 | TrinhThanh-25 | docs(plan): record bootstrap design and dependency approval
+ .../014-demo-data-bootstrap/dependency-proposal.md | 153 +++++++++++++++++
+ specs/014-demo-data-bootstrap/plan.md              | 177 ++++++++++++++++++++
+ specs/014-demo-data-bootstrap/research.md          |  91 ++++++++++
+ specs/014-demo-data-bootstrap/tasks.md             | 183 +++++++++++++++++++++
+ 4 files changed, 604 insertions(+)
