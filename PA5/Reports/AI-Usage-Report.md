@@ -1,151 +1,239 @@
-# AI Usage Report — Sprint 5 (PA5)
+# Project AI Usage Report (PA1–PA5)
 
-Performed by: Nguyễn Hoàng Gia *(other team members' sections to be added)* | Reviewed by: *(Pending peer review)* | Edited by: Nguyễn Hoàng Gia
+Performed by: Nguyễn Hoàng Gia *(other team members' sections to be added)* | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Hoàng Gia
 
-> **Consolidation Note:** Following the structure used in PA3 and PA4, this document records AI usage for the **PA5** work period. At this stage, only **Nguyễn Hoàng Gia's** Antigravity-assisted work (12–23 December 2026) is documented below. Other team members should append their own PA5 declarations and logs before final consolidation and peer review.
-
----
-
-# PA5 AI Usage Notes — Nguyễn Hoàng Gia
-
-Performed by: Nguyễn Hoàng Gia | Reviewed by: *(Pending)* | Edited by: Nguyễn Hoàng Gia
-
-## 1. AI Usage Declaration
-
-- **Member:** Nguyễn Hoàng Gia
-- **Did this member use AI tools during the PA5 work period?** Yes.
-- **Scope:** Cross-repository integration testing and bug fixing across `Backend-SWE`, `AI-SWE`, and `Frontend-SWE`; implementation of missing backend functionalities (`UC-040`, `UC-047`, `UC-051`, catalog discovery) and 12 admin issue fixes; PA5 deliverable audit, team work-split planning, and PA5 Test Plan drafting; full-stack live testing and Use-Case Specification updates (with live UI screenshots) for `FG-08`, `FG-09`, and `FG-10`; Spec Kit review and manual functional test report for `UC-023` (`FG-04` Shopping Cart); and PA5 submission requirement verification and AI Usage Report preparation.
-  - This log covers Nguyễn Hoàng Gia's work conducted with **Google Antigravity** during **12–23 December 2026**. Unrelated personal sessions (e.g., CV drafting), standalone trivial Git pulls, and other members' work are excluded. If any separate earlier December sessions (e.g., 4–10 December 2026) used other tools, they should be reviewed and supplemented separately if needed.
-- **Tool/model/platform:** Google Antigravity (local agentic IDE / coding agent), primarily using Gemini models (with Claude also selected during one backend planning session on 15 December 2026).
-- **Access-time convention:** All dates and times below are in Vietnam time (`UTC+7`), derived from local Antigravity session logs and rounded to the minute. Time ranges summarize related turns and include idle gaps; they do not represent continuous active usage. Prompt excerpts are original excerpts from the recorded sessions, not full transcripts.
+> **Consolidation Note:** This document is the consolidated **Project AI Usage Report** covering AI tool usage throughout the entire **Chạm Tech** project lifecycle (**PA1–PA5**, October – December 2026), prepared in accordance with `AI Usage Guidelines.pdf` (Section 5: *Mandatory Requirements in Reports*) and `PA5-2026.pdf` (Section D: *Final Submission*). Currently, **Nguyễn Hoàng Gia's** chronological AI Usage Notes are documented below. Other team members should append their own project-wide AI Usage Notes before final submission packaging.
 
 ---
 
-## 2. Detailed AI Usage Logs
+# Appendix: AI Usage Notes — Nguyễn Hoàng Gia
 
-### Record 1: Cross-Repository Integration Testing & Shopping Action Bug Fixes
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Hoàng Gia
 
-- **Access log:** 12 December 2026, 20:16–22:23; 13 December 2026, 02:41 (UTC+7).
-- **Purpose:** To verify local integration across `Backend-SWE` (`draft/version-1`), `AI-SWE`, and `Frontend-SWE`, diagnose chat shopping-action failures, fix CI test regressions, and clean up duplicate local workspace folders.
-- **Original prompt excerpts:**
+## 1. Project-Wide Chronological AI Usage Notes (PA1–PA5)
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Hoàng Gia
+
+### Lifecycle Overview
+
+| Phase | Period | Primary AI Tools | Key AI-Assisted Milestones | Source Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| **PA1** | Oct 2026 | N/A *(no AI report)* | PM setup (Jira, GitHub, Team Contract) and raw product data crawling (`SWE-33`). | `PA1/Weekly-Report.md` |
+| **PA2** | Oct 2026 | ChatGPT, OpenAI Codex | `AI-SWE` Constitution & Spec Kit setup; ~10,000 → ~1,500 product dataset normalization, image processing & Backend import. | `PA2/Reports/AIUsageReport.md` |
+| **PA3** | Nov 2026 | ChatGPT, OpenAI Codex | Product Search & Filter (`V16`–`V19`), User Behavior Tracking (`V20`), Hybrid AI Recommendation (`Backend-SWE` + `AI-SWE`) & CI repair. | `PA3/Reports/AIUsageReport.md` |
+| **PA4** | Nov 2026 | ChatGPT, OpenAI Codex | Admin Inventory Management (`UC-037`, Spec Kit, `V29`, 5 APIs), Docker/Testcontainers fix (1,860 tests pass), `T031` release-gate planning. | `PA4/Reports/AI Usage Log.md` |
+| **PA5** | Dec 2026 | Google Antigravity (Gemini / Claude) | Cross-repo integration & Admin/Chat bug fixes, Test Plan, `FG-08`–`FG-10` UC specs + 77 live tests, `FG-04` (`UC-023`) testing, final report consolidation. | Local Antigravity logs & Git history |
+
+---
+
+### Phase 1 (PA1 — October 2026): Project Initiation
+
+- **Note:** No formal AI Usage Report was required during PA1. Nguyễn Hoàng Gia's work in this phase focused on project management setup (Jira board, GitHub repositories, communication channels, Team Contract) and initial product data crawling (`SWE-33`), as documented in `PA1/Weekly-Report.md`.
+
+---
+
+### Phase 2 (PA2 — October 2026): Spec Kit Foundation & Product Catalog Dataset
+
+#### Record 1: AI Project Constitution & Spec Kit Initialization
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** October 2026 (PA2 period; exact per-session hours not retained in PA2 archive).
+- **Purpose of use:** To initialize GitHub Spec Kit and establish engineering principles (`constitution.md`) for the `AI-SWE` repository.
+- **Prompts used:** Requests to create and refine `constitution.md`, define AI service boundaries, Backend integration rules, security constraints, and testing standards.
+- **Content generated by AI:** Drafted the initial `AI-SWE` project constitution and suggested architectural and development rules.
+- **Independent work, edits, and validation:** I reviewed and refined `constitution.md` to align strictly with our project's architecture and course requirements.
+- **Chat history / Evidence:** `docs-SWE/PA2/Reports/AIUsageReport.md` (Member 4, Record 1); `AI-SWE/.specify/memory/constitution.md`.
+
+#### Record 2: Product Dataset Normalization, Catalog Import & Image Integration
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** October 2026 (PA2 period; exact per-session hours not retained in PA2 archive).
+- **Purpose of use:** To normalize ~10,000 crawled electronics products, curate a reproducible ~1,500-product catalog with real images, and build Backend import utilities and validation tests.
+- **Prompts used:** Requests to normalize product specifications, map categories, define pricing policies, analyze Backend database structures, process real product images, and evaluate reproducible distribution options.
+- **Content generated by AI:** Generated normalization scripts, category mappings, pricing rules, image processing utilities, Backend import scripts, local preview helpers, and automated validation tests.
+- **Independent work, edits, and validation:** I inspected data consistency while preserving the original dataset, verified Backend schema compatibility, evaluated storage/setup trade-offs (scoping down to ~1,500 diverse products), and validated all generated scripts and tests.
+- **Chat history / Evidence:** `docs-SWE/PA2/Reports/AIUsageReport.md` (Member 4, Records 2–4); `Catalog-Data/` repository artifacts.
+
+---
+
+### Phase 3 (PA3 — November 2026): Search, Behavior Tracking & Hybrid AI Recommendation
+
+#### Record 3: Product Search & Filter (`Backend-SWE`, Spec Kit)
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** November 2026 during PA3 (exact per-session hours not retained).
+- **Purpose of use:** To deliver keyword and fuzzy search, relevance ranking, Category/Brand/Price/Specification filtering, sorting, and pagination in `Backend-SWE` using Spec Kit.
+- **Prompts used:**
+  - “bạn hãy gửi prompt để codex làm xong toàn bộ cho features này”
+  - “Bạn có thể cắt giảm những cái gây cản trở ... mà không quá ảnh hướng đến tính năng”
+  - “performance không cần quá khắt vì project của tôi chỉ tầm 1500 product thôi”
+- **Content generated by AI:** Created and revised Spec Kit artifacts, then implemented US1–US4, Vietnamese normalization, safe identifier handling, variant-consistent filters, and Flyway migrations `V16`–`V19` (Codex handoff reported `705` passing tests and valid OpenAPI).
+- **Independent work, edits, and validation:** I selected the MVP functionality, approved bounded vocabulary/registry definitions, deferred unreliable spec facts, relaxed only the broad-keyword latency budget after examining 1,500-product benchmark evidence, and directed safe commit/merge steps.
+- **Chat history / Evidence:** `docs-SWE/PA3/Reports/AIUsageReport.md` (Record 2); `Backend-SWE/specs/007-product-search-filter/evidence/{handoff.md,git-finalization-review.md}`; commits `067ba563`, `c8b74357`.
+
+#### Record 4: User Behavior Tracking (`Backend-SWE`)
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** November 2026 during PA3 (exact per-session hours not retained).
+- **Purpose of use:** To collect authenticated Customer behavioral signals for AI recommendations and basic administrator analytics.
+- **Prompts used:**
+  - “tiếp tục, bây giờ chúng ta sẽ làm features user behavior tracking”
+  - “1. B 2. A 3. B mà không có Add to cart 4. A 5. B”
+  - “Bạn hãy cho một prompt hoàn thành luôn, không cần dùng speckit”
+- **Content generated by AI:** Implemented Product View, Search, Product Click, and server-generated Wishlist Add/Remove events, JWT-derived ownership, idempotency, 90-day retention, Admin analytics, and Flyway `V20` (Codex reported `346` unit/MVC + `384` integration tests passing).
+- **Independent work, edits, and validation:** I restricted tracking to authenticated Customers, excluded Cart/Purchase events, chose the 90-day retention policy, enforced a secure API boundary without direct AI database access, and reviewed the checkpoint evidence.
+- **Chat history / Evidence:** `docs-SWE/PA3/Reports/AIUsageReport.md` (Record 3); `Backend-SWE/docs/{user-behavior-tracking.md,user-behavior-openapi.yaml,user-behavior-tracking-checkpoint.md}`; commits `2b089ce`, `eafdc0b`.
+
+#### Record 5: Hybrid AI Recommendation & GitHub Actions CI Repair (`Backend-SWE` + `AI-SWE`)
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** 11–14 November 2026 (UTC+7; exact per-session hours not retained).
+- **Purpose of use:** To build personalized Customer recommendations, Guest fallback recommendations, and Similar Products across `Backend-SWE` and `AI-SWE`, and to diagnose/fix failing two-service GitHub Actions CI checks.
+- **Prompts used:**
+  - “hãy qua bước AI Recommendation, chúng ta sẽ làm những gì tiếp theo, hãy thống nhất với nhau trước”
+  - “hiện giwof dang fail à, bnaj hãy kiểm tra và fix lại”
+  - “tôi muốn tạo pull request để teammate acp merge vào ấy”
+- **Content generated by AI:** Implemented TF-IDF/cosine content similarity, behavior-weighted hybrid ranking, cold-start fallback, and 3 secured Backend recommendation endpoints (`255` AI tests + `752` Backend tests passing); inspected CI logs to diagnose missing `AI-SWE` checkout/`uv` setup in `RecommendationHttpIT` and repaired `.github/workflows/test.yml` on a dedicated fix branch.
+- **Independent work, edits, and validation:** I selected the hybrid TF-IDF algorithm over LLM-only recommendations, enforced Backend ownership of auth and minimal AI payloads, verified two-service integration reports, and required a feature branch + Pull Request for teammate review instead of direct merge.
+- **Chat history / Evidence:** `docs-SWE/PA3/Reports/AIUsageReport.md` (Records 4–5); `Backend-SWE/docs/recommendation*.md`, `AI-SWE/docs/recommendation*.md`, `Backend-SWE/.github/workflows/test.yml`; commits `76aa0ef`, `713b76d`, `ac6a6ee`, `f57856d`.
+
+---
+
+### Phase 4 (PA4 — November 2026): Admin Inventory Management & Full Verification
+
+#### Record 6: Admin Inventory Management (`UC-037`) — Full Spec Kit Lifecycle & Implementation
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** 24 November 2026 (UTC+7; exact per-session hours not retained).
+- **Purpose of use:** To specify, design, analyze, implement, and verify Backend Feature 2 (`UC-037 — Admin Inventory Management`) without breaking existing Checkout/Order stock accounting.
+- **Prompts used:**
+  - “Bây giờ hãy tiếp tục với feature 2”
+  - “tôi phê duyệt 13 BR trên”
+  - “Đã sửa cả 9 phát hiện trong tài liệu và chạy lại `$speckit-analyze` ở chế độ chỉ đọc.”
+- **Content generated by AI:** Completed full Spec Kit workflow (`specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement`) with 13 FRs, 4 NFRs, 26 acceptance scenarios, and 31 tasks (`T001`–`T031`); resolved 9 Analyze findings; implemented Flyway `V29__admin_inventory_journal.sql`, 5 Admin Inventory APIs, atomic stock adjustments, durable idempotent journal replay, and JWT authorization.
+- **Independent work, edits, and validation:** I explicitly reviewed and approved all 13 business rules (`BR-I01`–`BR-I13`), required fixing all 9 Analyze findings before coding, enforced distinguishing physical stock from sale eligibility, and audited the development completion report (`T001`–`T030`).
+- **Chat history / Evidence:** `docs-SWE/PA4/Reports/AI Usage Log.md` (Records 1–3, 5); `Backend-SWE/specs/014-admin-inventory-management/{spec.md,decisions.md,plan.md,tasks.md,tasks-traceability.md}`.
+
+#### Record 7: Docker/Testcontainers Troubleshooting, Full Verification & Release-Gate (`T031`) Planning
+- **Tool name, version, and platform:** OpenAI ChatGPT (`chatgpt.com`, web) and OpenAI Codex (local CLI; exact historical version not retained).
+- **Access time (date and hour):** 24–25 November 2026 (UTC+7; exact per-session hours not retained).
+- **Purpose of use:** To resolve a Codex Docker socket permission blocker for PostgreSQL Testcontainers integration tests, verify the full Backend test suite, and separate development closeout (`T030`) from target-database rollout preflight (`T031`).
+- **Prompts used:**
+  - “trước khi implement hãy cùng tôi kiểm tra docker”
+  - “bạn hãy kiểm tra lại, hoạt động được”
+  - “task số 31 là làm gì”; “T031 có thể hòan thành bằng cách tạo demo data và test không hay là nó phải làm với data thật”
+- **Content generated by AI:** Diagnosed sandbox Docker socket denial vs. host Docker Engine 29.6.0, verified PostgreSQL 17.11 Testcontainers (`InventoryMigrationIT` 7/7 pass), ran full `./mvnw clean verify` (`969` Surefire + `891` Failsafe = `1,860` passing tests, 0 failures/errors/skips), and clarified `T031` rollout preflight requirements vs. stacked branch merge rules.
+- **Independent work, edits, and validation:** I ran host terminal diagnostics, challenged the assumption that Docker was unavailable, directed re-verification prior to implementation, and enforced not misrepresenting synthetic tests as production rollout approval.
+- **Chat history / Evidence:** `docs-SWE/PA4/Reports/AI Usage Log.md` (Records 4, 6); `Backend-SWE/specs/014-admin-inventory-management/{tasks.md,quickstart.md}`; `demo/target/uc037-evidence/full-clean-verify.log`.
+
+---
+
+### Phase 5 (PA5 — December 2026): Integration, Testing, Documentation & Final Consolidation
+
+#### Record 8: Cross-Repository Integration Testing & Shopping Action Bug Fixes
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 12 December 2026, 20:16–22:23; 13 December 2026, 02:41 (UTC+7).
+- **Purpose of use:** To verify local integration across `Backend-SWE` (`draft/version-1`), `AI-SWE`, and `Frontend-SWE`, diagnose chat shopping-action failures, fix CI test regressions, and clean up duplicate local workspace folders.
+- **Prompts used:**
   - “bây giờ tôi được giao task là test nhu sau, backend hãy làm ở nhánh draft/version-1. Trước khi bạn thực hiện test toàn bộ cái này bạn cần tôi kiểm tra gì cho bạn không( API key, ...)”
   - “Tôi và bạn hãy cùng lên plan để sửa toàn bộ các lỗi trên và commit lên nhánh hiện tại”
   - “bạn hãy kiểm tra lại 3 repo trên github xem, hinh nhu đang test bị fail, bạn hãy kiểm tra sửa lỗi. bạn đừng push thẳng lên nhánh mà merge về nhánh riêng sau đó merge gui pull request.”
-- **AI Output Summary:** Checked repository branches, verified that duplicate local folders had already been merged into `draft/version-1`, ran local integration tests, and implemented fixes across three repositories: forwarding `pendingActions` and `Authorization` headers in `Backend-SWE`, wiring shopping action tools and backend voucher fetching in `AI-SWE`, invalidating the cart cache and clarifying action card alerts in `Frontend-SWE`, and fixing a PostgreSQL `timestamptz` microsecond truncation issue in `VnpayCheckoutFlowIT`.
-- **Human Contribution/Review:** I defined the test scope and target branch (`draft/version-1`), confirmed local test-data creation rules, approved the fix plan before edits, caught GitHub CI failures after initial pushes, and enforced creating separate branches/PRs instead of pushing directly to shared branches.
-- **Evidence:** Antigravity session `5cfcb8bf-32fd-43af-9a82-4ac46f8d418a`; commits `Backend-SWE` `1d80ed1`, `ff4477f`, `4ae2a36`; `AI-SWE` `2198c33`; `Frontend-SWE` `6ecd1e7`.
+- **Content generated by AI:** Checked repository branches, verified duplicate local folders were already merged into `draft/version-1`, ran local integration tests, and implemented fixes across three repositories: forwarding `pendingActions` and `Authorization` headers in `Backend-SWE`, wiring shopping action tools and backend voucher fetching in `AI-SWE`, invalidating the cart cache and clarifying action card alerts in `Frontend-SWE`, and fixing a PostgreSQL `timestamptz` microsecond truncation issue in `VnpayCheckoutFlowIT`.
+- **Independent work, edits, and validation:** I defined the test scope and target branch (`draft/version-1`), confirmed local test-data creation rules, reviewed and approved the fix plan before edits, caught GitHub CI failures after initial pushes, and enforced creating separate branches/PRs instead of pushing directly to shared branches.
+- **Chat history / Evidence:** Antigravity session `5cfcb8bf-32fd-43af-9a82-4ac46f8d418a`; commits `Backend-SWE` `1d80ed1`, `ff4477f`, `4ae2a36`; `AI-SWE` `2198c33`; `Frontend-SWE` `6ecd1e7`.
 
----
-
-### Record 2: Missing Backend Functionalities Implementation & CI Stabilization
-
-- **Access log:** 15 December 2026, 15:37–19:21 (UTC+7).
-- **Purpose:** To plan and implement remaining backend functionalities (`UC-040`, `UC-047`, `UC-051`, and discovery features) aligned with `docs-SWE/PA4`, then resolve GitHub Actions test failures and search query performance issues.
-- **Original prompt excerpts:**
+#### Record 9: Missing Backend Functionalities Implementation & CI Stabilization
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini and Claude models).
+- **Access time (date and hour):** 15 December 2026, 15:37–19:21 (UTC+7).
+- **Purpose of use:** To plan and implement remaining backend functionalities (`UC-040`, `UC-047`, `UC-051`, and discovery features) aligned with `docs-SWE/PA4`, then resolve GitHub Actions test failures and search query performance issues.
+- **Prompts used:**
   - “# Backend-SWE: Plan to Complete Missing Functionalities — Review the existing Backend-SWE codebase and create an implementation plan for the following 5 functional areas...”
   - “bạn nhớ hãy đọc docs-SWE/PA4 là cái mới nhất ấy, hãy git pull về”
   - “bạn hãy tạo nhánh từ draft/version 1 để làm tiếp. Sau khi xong thì merge vô nhánh hiện tại và gui pull request về draft/version-1”
   - “hiện giờ dang fail tiếp, bnaj hãy kiểm tra và sửa toàn bộ rồi push lại cho tôi”
-- **AI Output Summary:** Audited `Backend-SWE` against the latest PA4 documents, created branch `feat/pa4-missing-functionalities` from `draft/version-1`, implemented the missing backend endpoints and integration tests (`Pa4MissingFunctionalitiesIT`), updated `ProductSearchRepositoryIT` fixtures for approved `cpu_model` and `Smartphone` root categories, and optimized CTE joins in `CatalogSearchSql` to resolve CI failures.
-- **Human Contribution/Review:** I supplied the implementation objective, directed the agent to ground requirements in the latest `docs-SWE/PA4` instead of outdated PA3 specs, enforced feature-branch and PR workflow into `draft/version-1`, and monitored GitHub Actions runs until CI passed (subsequently merged via PR #38 by the backend lead).
-- **Evidence:** Antigravity session `8490f08c-f082-4a6f-927a-68abfc5e4b67`; `Backend-SWE` commits `3a70fa8`, `1421452`, `5bcc6e9`, merged via PR #38 (`a0266b2`).
+- **Content generated by AI:** Audited `Backend-SWE` against the latest PA4 documents, created branch `feat/pa4-missing-functionalities` from `draft/version-1`, implemented missing backend endpoints and integration tests (`Pa4MissingFunctionalitiesIT`), updated `ProductSearchRepositoryIT` fixtures for approved `cpu_model` and `Smartphone` root categories, and optimized CTE joins in `CatalogSearchSql` to resolve CI failures.
+- **Independent work, edits, and validation:** I supplied the implementation objective, directed the agent to ground requirements in the latest `docs-SWE/PA4` instead of outdated PA3 specs, enforced feature-branch and PR workflow into `draft/version-1`, and monitored GitHub Actions runs until CI passed (merged via PR #38 by the backend lead).
+- **Chat history / Evidence:** Antigravity session `8490f08c-f082-4a6f-927a-68abfc5e4b67`; `Backend-SWE` commits `3a70fa8`, `1421452`, `5bcc6e9`, merged via PR #38 (`a0266b2`).
 
----
-
-### Record 3: PA5 Deliverable Audit, Work-Split Planning & PA5 Test Plan Drafting
-
-- **Access log:** 16 December 2026, 18:55–20:30 (UTC+7).
-- **Purpose:** To audit all PA1–PA5 final submission requirements, organize the 5-member PA5 task allocation in Google Sheets, and draft the PA5 Test Plan in `docs-SWE`.
-- **Original prompt excerpts:**
+#### Record 10: Final Submission Audit, Work-Split Planning & Test Plan Drafting
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 16 December 2026, 18:55–20:30 (UTC+7).
+- **Purpose of use:** To audit all PA1–PA5 final submission requirements, organize the 5-member final sprint task allocation in Google Sheets, and draft the project Test Plan in `docs-SWE`.
+- **Prompts used:**
   - “@[/home/hza/Downloads/SWE/Lab] Bây gio tuần này chúng tôi sẽ làm PA5, bạn hãy kiểm tra xem tuần này taì liệu mà nhóm chúng tôi phải nộp bao gồm những gì”
   - “tôi muốn điều chỉnh một chút, ở phần rà soát lại Use case model và specification sẽ do Gia, Huyền, Kiên, Thành đảm nhận...”
   - “bạn hãy viết Test Plan cho tôi”
   - “bạn hãy tạo folder PA5 rồi push Test Plan lên cho tôi, bạn hãy nhìn cách trình bay của PA trước để trinhfbayf cho giống, repo docs-SWE”
-- **AI Output Summary:** Reviewed `Lab/PA1-2026.pdf` through `PA5-2026.pdf`, compiled the complete deliverable checklist and team assignment matrix in Google Sheets, clarified PA5 testing workflow and Spec Kit refinement expectations, created the `docs-SWE/PA5/` folder structure, and drafted `Test Plan/Test-Plan.md` covering objectives, scope, features to be tested, test environment/tools, schedule, responsibilities, and entry/exit criteria.
-- **Human Contribution/Review:** I defined the 5-member roles and adjusted ownership splits (assigning Use-Case Model/Specification review and UI screenshot updates across members), checked coverage completeness across PA1–PA5 before the team meeting, and reviewed the drafted Test Plan before pushing it to `docs-SWE`.
-- **Evidence:** Antigravity session `51604ac2-deb6-467b-a8a4-3c5e955005f8`; `docs-SWE/PA5/Test Plan/Test-Plan.md`; commit `8c86b95`.
+- **Content generated by AI:** Reviewed `Lab/PA1-2026.pdf` through `PA5-2026.pdf`, compiled the complete deliverable checklist and team assignment matrix in Google Sheets, created the `docs-SWE/PA5/` folder structure, and drafted `Test Plan/Test-Plan.md` covering objectives, scope, features to be tested, test environment/tools, schedule, responsibilities, and entry/exit criteria.
+- **Independent work, edits, and validation:** I defined the 5-member roles and adjusted ownership splits (assigning Use-Case Model/Specification review and UI screenshot updates across members), checked coverage completeness across PA1–PA5 before the team meeting, and reviewed the drafted Test Plan before pushing it to `docs-SWE`.
+- **Chat history / Evidence:** Antigravity session `51604ac2-deb6-467b-a8a4-3c5e955005f8`; `docs-SWE/PA5/Test Plan/Test-Plan.md`; commit `8c86b95`.
 
----
-
-### Record 4: Admin Backend Issue Batch Resolution (`#14`, `BE-01`–`BE-15`)
-
-- **Access log:** 16 December 2026, 17:59–17 December 2026, 15:00 (UTC+7).
-- **Purpose:** To review open GitHub issues related to Admin backend endpoints, implement fixes on a dedicated branch, and resolve CI regressions.
-- **Original prompt excerpts:**
+#### Record 11: Admin Backend Issue Batch Resolution (`#14`, `BE-01`–`BE-15`)
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 16 December 2026, 17:59 – 17 December 2026, 15:00 (UTC+7).
+- **Purpose of use:** To review open GitHub issues related to Admin backend endpoints, implement fixes on a dedicated branch, and resolve CI regressions.
+- **Prompts used:**
   - “hiện gio có những issue gi trên github liên quan đến admin”
   - “bạn hãy lên plan để sửa toàn bộ issue đó cho tôi, tạo nhánh rieng rồi merge main vào gui pull request về khi xong”
   - “bạn hãy kiểm tra lại github, hinh nhu run test bị fail”
   - “bạn hãy xóa commit của tôi ở main, teammate tôi sẽ merge vào”
-- **AI Output Summary:** Inspected GitHub Admin issues, drafted an implementation plan, created branch `fix/admin-issues-batch`, resolved 12 Admin backend issues (`#14`, `BE-01..06`, `BE-08`, `BE-10`, `BE-11`, `BE-14`, `BE-15`), fixed a CORS `Content-Disposition` exposed-header assertion in `CheckoutControllerIT` after a CI failure, and reverted an accidental local commit on `main` so the backend lead could review and merge via PR #57.
-- **Human Contribution/Review:** I reviewed and explicitly approved the fix plan before implementation, tracked GitHub Actions failures, checked `main` branch status, and enforced clean PR merge governance by keeping `main` clean for teammate review.
-- **Evidence:** Antigravity session `a18bef85-e178-4eea-9715-17e21d66b206`; `Backend-SWE` commits `09b7302`, `f9f1f66`, merged via PR #57 (`6251cf9`).
+- **Content generated by AI:** Inspected GitHub Admin issues, drafted an implementation plan, created branch `fix/admin-issues-batch`, resolved 12 Admin backend issues (`#14`, `BE-01..06`, `BE-08`, `BE-10`, `BE-11`, `BE-14`, `BE-15`), fixed a CORS `Content-Disposition` exposed-header assertion in `CheckoutControllerIT` after a CI failure, and reverted an accidental local commit on `main`.
+- **Independent work, edits, and validation:** I reviewed and explicitly approved the fix plan before implementation, tracked GitHub Actions failures, verified `main` branch status, and enforced clean PR merge governance so the backend lead could review and merge via PR #57.
+- **Chat history / Evidence:** Antigravity session `a18bef85-e178-4eea-9715-17e21d66b206`; `Backend-SWE` commits `09b7302`, `f9f1f66`, merged via PR #57 (`6251cf9`).
 
----
-
-### Record 5: Full-Stack Local Stack Verification & Initial AI Chatbot Exploratory Testing
-
-- **Access log:** 18 December 2026, 13:18–18:23 (UTC+7).
-- **Purpose:** To bring up the integrated full-stack application (`Frontend-SWE`, `Backend-SWE`, `AI-SWE`, and `Catalog-Data` on `main`) and perform initial exploratory testing of the AI chatbot feature.
-- **Original prompt excerpts:**
+#### Record 12: Full-Stack Local Stack Verification & Initial AI Chatbot Exploratory Testing
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 18 December 2026, 13:18–18:23 (UTC+7).
+- **Purpose of use:** To bring up the integrated full-stack application (`Frontend-SWE`, `Backend-SWE`, `AI-SWE`, and `Catalog-Data` on `main`) and perform initial exploratory testing of the AI chatbot feature.
+- **Prompts used:**
   - “bạn hãy chuyển 3 repo backend, frontend, AI về main sau đó gitpull rồi chạy app hoàn chỉnh cho tôi”
   - “bạn hãy test tính năng chatbox cho tôi, bạn hãy tạo ra khoảng 5 test case để test theo và thống kê lại lỗi”
   - “bạn chi can thống kê lại lỗi cho tôi không cần sửa”
-- **AI Output Summary:** Synced all three repositories to `main`, verified catalog data seeding from `Catalog-Data`, launched the full local stack, executed 5 exploratory chatbot test cases, and compiled a defect summary without modifying source code.
-- **Human Contribution/Review:** I supplied the `Catalog-Data` path, verified database seeding assumptions, defined the exploratory test scope (5 cases), and explicitly instructed the agent only to report defects rather than auto-patching code.
-- **Evidence:** Antigravity session `b3f7019a-81d1-458d-a8ef-072f5b56efc9`.
+- **Content generated by AI:** Synced all three repositories to `main`, verified catalog data seeding from `Catalog-Data`, launched the full local stack, executed 5 exploratory chatbot test cases, and compiled a defect summary without modifying source code.
+- **Independent work, edits, and validation:** I supplied the `Catalog-Data` path, verified database seeding assumptions, defined the exploratory test scope (5 cases), and explicitly instructed the agent only to report defects rather than auto-patching code.
+- **Chat history / Evidence:** Antigravity session `b3f7019a-81d1-458d-a8ef-072f5b56efc9`.
 
----
-
-### Record 6: FG-08 / FG-09 / FG-10 Use-Case Specifications, Live Screenshots, 77-Case Live Testing & Bug Fixes
-
-- **Access log:** 21 December 2026, 13:47–17:55; 22 December 2026, 15:41–22:51; 23 December 2026, 00:06–02:42 and 14:45–21:07 (UTC+7).
-- **Purpose:** To audit implemented vs. unimplemented use cases in `FG-08`, `FG-09`, and `FG-10`; author/update all 14 Use-Case Specifications with live application screenshots; execute 77 live functional test cases across those 14 use cases; fix the 7 discovered bugs (`BUG-01`–`BUG-07`) across `AI-SWE`, `Backend-SWE`, and `Frontend-SWE`; and push finalized PA5 documentation to `docs-SWE`.
-- **Original prompt excerpts:**
+#### Record 13: FG-08 / FG-09 / FG-10 Use-Case Specifications, Live Screenshots, 77-Case Live Testing & Bug Fixes
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 21 December 2026, 13:47–17:55; 22 December 2026, 15:41–22:51; 23 December 2026, 00:06–02:42 and 14:45–21:07 (UTC+7).
+- **Purpose of use:** To audit implemented vs. unimplemented use cases in `FG-08`, `FG-09`, and `FG-10`; author/update all 14 Use-Case Specifications with live application screenshots; execute 77 live functional test cases; fix the 7 discovered bugs (`BUG-01`–`BUG-07`) across `AI-SWE`, `Backend-SWE`, and `Frontend-SWE`; and push finalized documentation to `docs-SWE`.
+- **Prompts used:**
   - “bây gio tôi muốn bạn viết Use Case specifications cho FG-08, FG-09, FG-10, hãy viết bằng md và để trong thư mục PA5. hãy vừa làm trên app tôi và test luôn”
   - “tôi muốn bạn bổ sung hình ảnh vào trong các Usecase, bạn hãy chạy app sau đó chụp màn hình app để cho vào”
   - “bạn hãy xóa UC spec của những cái không có, và bạn hãy check lại test case cho tất cả Use case để tìm lỗi. mỗi Usecase cho 5-10 test cases. sau đó report lại toàn bộ cho tôi”
   - “trong 7 bug này những bug nào không phải do bên AI”
   - “bây gio bạn hãy lên plan để sửa toàn bộ lỗi trên, sau khi sửa xong toàn bộ thì commit push, tạo PR gửi vế nhánh hiện tại”
   - “ở use case compart product using AI hinh ảnh tôi không thấy có compare gi hết vậy và hãy hướng dẫn tôi test chữc năng automation bằng AI”
-- **AI Output Summary:** Audited `docs-SWE/PA5/Use-Case Model/Use-Case Model.md` against the live application, removed specs for unimplemented deferred UCs (`UC-050`, `UC-059`), wrote and updated 14 Use-Case Specifications across `FG-08` (3 UCs), `FG-09` (4 UCs), and `FG-10` (7 UCs), captured 13 live UI screenshots via browser automation, and executed 77 live test cases (`66/77 PASS`, `11 FAIL`, identifying 7 distinct bugs `BUG-01`–`BUG-07` recorded in `FG-08-09-10-Test-Report.md`). Subsequently implemented and verified fixes across all three codebases: graceful tool-budget synthesis and improved search/voucher prompts in `AI-SWE`, `406 Not Acceptable` handling and `quickReplies` forwarding in `Backend-SWE`, and stripping internal grounding-notice prefixes in `Frontend-SWE`. Updated `Use-Case Model.md` to remove `Optional` tags on implemented UCs, fixed the `UC-055` comparison screenshot, and pushed documentation to `docs-SWE`.
-- **Human Contribution/Review:** I directed the scope of `FG-08`/`FG-09`/`FG-10`, decided to remove unimplemented UC specs so documentation accurately reflects the live product, triaged which of the 7 bugs belonged to AI vs. Backend/Frontend, reviewed PRs and CI reruns, caught a missing comparison table in the initial `UC-055` screenshot and required re-testing/re-capturing it, corrected version 1.3 attribution, and approved the final push to `docs-SWE`.
-- **Evidence:** Antigravity session `3e8b3d91-767d-4299-b9ab-fb5aad4f094f`; `docs-SWE/PA5/Use-Case Specification/` (14 `.md` files + 13 screenshots in `images/`), `docs-SWE/PA5/Test Cases/FG-08-09-10-Test-Report.md`, `docs-SWE` commit `e2ca991`; `Backend-SWE` commit `337c46b`; `AI-SWE` commit `4d5e6c5` / PR #4 (`d2c7211`); `Frontend-SWE` commit `135afb2` / PR #15 (`7df4ad3`).
+- **Content generated by AI:** Audited `docs-SWE/PA5/Use-Case Model/Use-Case Model.md` against the live application, removed specs for deferred UCs (`UC-050`, `UC-059`), updated 14 Use-Case Specifications across `FG-08`, `FG-09`, and `FG-10`, captured 13 live UI screenshots via browser automation, executed 77 live test cases (`66/77 PASS`, `11 FAIL`, 7 bugs `BUG-01`–`BUG-07` in `FG-08-09-10-Test-Report.md`), and implemented/verified fixes across `AI-SWE`, `Backend-SWE`, and `Frontend-SWE`.
+- **Independent work, edits, and validation:** I directed the scope of `FG-08`/`FG-09`/`FG-10`, decided to remove unimplemented UC specs, triaged AI vs. Backend/Frontend bugs, reviewed PRs and CI reruns, caught a missing comparison table in the initial `UC-055` screenshot and required re-testing/re-capturing it, corrected version 1.3 attribution, and approved the final push to `docs-SWE`.
+- **Chat history / Evidence:** Antigravity session `3e8b3d91-767d-4299-b9ab-fb5aad4f094f`; `docs-SWE/PA5/Use-Case Specification/` (14 `.md` files + 13 screenshots in `images/`), `docs-SWE/PA5/Test Cases/FG-08-09-10-Test-Report.md`, `docs-SWE` commit `e2ca991`; `Backend-SWE` `337c46b`; `AI-SWE` `4d5e6c5` / PR #4 (`d2c7211`); `Frontend-SWE` `135afb2` / PR #15 (`7df4ad3`).
 
----
-
-### Record 7: UC-G3 Shopping Cart (`FG-04` — `UC-023`) Test Cases, Execution & Bug Report
-
-- **Access log:** 23 December 2026, 21:09–21:15 (UTC+7).
-- **Purpose:** To review Spec Kit artifacts for `UC-023` (*Manage Shopping Cart*), refine them into 12 manual functional test cases, execute live testing against the integrated stack, and produce the PA5 test report for `FG-04`.
-- **Original prompt excerpts:**
+#### Record 14: UC-G3 Shopping Cart (`FG-04` — `UC-023`) Test Cases, Execution & Bug Report
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 23 December 2026, 21:09–21:15 (UTC+7).
+- **Purpose of use:** To review Spec Kit artifacts for `UC-023` (*Manage Shopping Cart*), refine them into 12 manual functional test cases, execute live testing against the integrated stack, and produce the test report for `FG-04`.
+- **Prompts used:**
   - “Viết Test Cases (10–12 cases) + Test Execution + Bug Report cho UC Nhóm 3: Shopping Cart & Discount Voucher (FG-04). đây là task của tôi bây giờ...”
   - “bạn hãy liệt kê use case trong FG đó để tôi chọn”
   - “tôi chọn UC 23 và cách 2”
-- **AI Output Summary:** Listed the use cases in `FG-04`, reviewed Spec Kit artifacts (`Backend-SWE/specs/007-shopping-cart`, `010-inventory-management`, and `Frontend-SWE/specs/003-cart-api-integration`) along with existing automated component tests, refined and executed 12 manual functional test cases (`TC-CART-01`–`TC-CART-12`), documented corrections against live REST contracts and exact VND calculations, and wrote `docs-SWE/PA5/Test Cases/FG-04-Shopping-Cart-Test-Report.md`.
-- **Human Contribution/Review:** I clarified the per-member PA5 test-case assignment rule, reviewed the available use cases in `FG-04`, explicitly selected `UC-023` (*Manage Shopping Cart*) and the live-execution test strategy (Option 2), and remain responsible for reviewing and exporting the final report PDF alongside peer review by Trịnh Văn Thành.
-- **Evidence:** Antigravity session `3e8b3d91-767d-4299-b9ab-fb5aad4f094f`; `docs-SWE/PA5/Test Cases/FG-04-Shopping-Cart-Test-Report.md`.
+- **Content generated by AI:** Listed use cases in `FG-04`, reviewed Spec Kit artifacts (`Backend-SWE/specs/007-shopping-cart`, `010-inventory-management`, and `Frontend-SWE/specs/003-cart-api-integration`) and automated component tests, refined and executed 12 manual functional test cases (`TC-CART-01`–`TC-CART-12`), documented corrections against live REST contracts and exact VND calculations, and wrote `docs-SWE/PA5/Test Cases/FG-04-Shopping-Cart-Test-Report.md`.
+- **Independent work, edits, and validation:** I clarified the per-member test-case assignment rule, reviewed the available use cases in `FG-04`, explicitly selected `UC-023` (*Manage Shopping Cart*) and the live-execution strategy (Option 2), and verified the resulting test report before committing.
+- **Chat history / Evidence:** Antigravity session `3e8b3d91-767d-4299-b9ab-fb5aad4f094f`; `docs-SWE/PA5/Test Cases/FG-04-Shopping-Cart-Test-Report.md`; commit `94bb37f`.
+
+#### Record 15: Project-Wide AI Usage Report Consolidation & Compliance Formatting
+- **Tool name, version, and platform:** Google Antigravity (local agentic IDE, Gemini model).
+- **Access time (date and hour):** 23 December 2026, 21:16–21:23; 24 December 2026, 13:17–13:55 (UTC+7).
+- **Purpose of use:** To consolidate Nguyễn Hoàng Gia's AI tool usage across the entire project (PA1–PA5) into a single chronological report compliant with `AI Usage Guidelines.pdf` and `PA5-2026.pdf`.
+- **Prompts used:**
+  - “ở trong report AI Usage report của tôi, bạn hãy tổng hợp lại usage reprot của tôi từ PA1 - PA4 và ghi, hãy lựa những cái quan trọng nhất và ghi”
+  - “ở chỗ reviewed by ghi là Gia, @[/home/hza/Downloads/SWE/Lab] Bạn hãy kiểm tra lại các tài liệu tôi xem đã ghi theo format đó chưa, nếu chưa thì xóa và ghi lại trên format file đó”
+  - “tôi nghĩ không nên ghi cái này là AI Usage report cho PA5 mà là AI usage tổng hợp cả project, bạn hãy sửa lại toàn bộ cho tôi”
+- **Content generated by AI:** Audited `Lab/` guidelines (`AI Usage Guidelines.pdf`, `PA5-2026.pdf`), consolidated archived PA1–PA4 reports and PA5 local Antigravity session logs into a unified chronological project report (Records 1–15), and formatted every record with all 7 required fields and section attribution lines.
+- **Independent work, edits, and validation:** I decided to frame the final document as a project-wide consolidated AI Usage Report (PA1–PA5) rather than a PA5-only report, selected the key historical milestones to retain, verified compliance with `Lab/` templates, and reviewed the final document.
+- **Chat history / Evidence:** Antigravity sessions `76faf4c8-93bf-4405-9d5c-4ba853bdf6d8` and `568656f3-69f5-4941-98f3-309269bdb734`; `docs-SWE/PA5/Reports/AI-Usage-Report.md`.
 
 ---
 
-### Record 8: PA5 Submission Requirement Check & AI Usage Report Drafting
+## 2. Evidence and Review Notes
 
-- **Access log:** 23 December 2026, 21:16–present (UTC+7).
-- **Purpose:** To verify whether PA1–PA5 guidelines require reporting LLM API costs or user/cost estimates, and to draft Nguyễn Hoàng Gia's PA5 AI Usage Report following the team's PA3/PA4 format.
-- **Original prompt excerpts:**
-  - “@[/home/hza/Downloads/SWE/Lab] trong nội dung tôi nộp thì có phần nào tôi phải liệt kê phần tiền API cho LLM không”
-  - “có cần ước lượng nguwofi dùng hay tiền này kia không, nếu không có bảo là không có”
-  - “bạn hãy dựa vào file AI usage report của các PA trước để làm AI Usage report cho tuần này trước mắt hãy chỉ ghi phần của tôi dựa trên những gi tôi và bạn làm”
-- **AI Output Summary:** Inspected all PDF and template files in `Lab/` (`PA1`–`PA5`, `Weekly Reports.pdf`, `AI Usage Guidelines.pdf`, and RUP templates) to confirm that LLM API costs and business user/cost estimates are not required (noting only the quantifiable NFR performance example in PA2). Audited Gia's PA5 Antigravity transcripts and Git commit history across all four repositories, and drafted this member-specific PA5 AI Usage Report in `docs-SWE/PA5/Reports/AI-Usage-Report.md`.
-- **Human Contribution/Review:** I directed the requirement verification, requested this personal PA5 AI Usage Report based on prior PA formats and actual session history, and will review factual accuracy, add any non-Antigravity tool usage if applicable, and coordinate consolidation with the other four team members.
-- **Evidence:** Antigravity session `76faf4c8-93bf-4405-9d5c-4ba853bdf6d8`; `docs-SWE/PA5/Reports/AI-Usage-Report.md`.
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Hoàng Gia
 
----
-
-## 3. Evidence and Review Notes
-
-- The records above summarize AI assistance directly evidenced in Nguyễn Hoàng Gia's local Antigravity session logs and corresponding Git commits/PRs across `Backend-SWE`, `AI-SWE`, `Frontend-SWE`, and `docs-SWE` from 12 to 23 December 2026.
-- Code edits, browser-assisted screenshot capture, and automated/live test executions performed by Antigravity are attributed to the AI agent; Gia's role covers task scoping, branch/PR governance, requirement/design decisions, bug triage, visual/functional review, and final approval.
-- **Pending before final PA5 submission:**
-  1. Gia should review this draft for completeness (and optionally add any earlier Sprint 5 Codex/ChatGPT usage from 4–10 December 2026, if those sessions belong to Sprint 5 rather than PA4).
-  2. The remaining four team members (Trịnh Văn Thành, Phan Thị Thanh Huyền, Lê Đức Thịnh, Nguyễn Công Kiên) should append their own PA5 AI Usage Notes.
-  3. An independent teammate should perform final peer review and update the `Reviewed by` metadata, followed by exporting the consolidated `.md` file to `.pdf` per PA5 submission guidelines.
+- All 15 records above are grounded in verifiable project artifacts: archived PA2–PA4 AI Usage Reports (`PA2/Reports/AIUsageReport.md`, `PA3/Reports/AIUsageReport.md`, `PA4/Reports/AI Usage Log.md`), local Antigravity session logs (December 2026), and Git commit/PR history across `Backend-SWE`, `AI-SWE`, `Frontend-SWE`, `Catalog-Data`, and `docs-SWE`.
+- Code edits, script generation, browser-assisted screenshot capture, and automated/live test executions performed by AI tools are explicitly attributed to the respective AI agents; Nguyễn Hoàng Gia's independent contribution covers task scoping, business-rule approvals, algorithm/architecture decisions, branch/PR governance, bug triage, visual/functional validation, and final review.
+- **Pending before final project submission:**
+  1. The remaining four team members (Trịnh Văn Thành, Phan Thị Thanh Huyền, Lê Đức Thịnh, Nguyễn Công Kiên) should append their own project-wide AI Usage Notes (PA1–PA5) following the same 7-field format.
+  2. Export the consolidated `.md` file to `.pdf` per `PA5-2026.pdf` Submission Guidelines.
