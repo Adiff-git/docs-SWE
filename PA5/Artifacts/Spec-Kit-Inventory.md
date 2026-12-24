@@ -36,6 +36,21 @@ Exported under `PA5/Artifacts/Git-Logs/` (latest 100 commits with `--stat`, date
 | PA3 | Weekly Reports & AI Usage Report | `PA3/Reports/` (`.md` + `.pdf`) | Included |
 | PA4 | Changes (PA3 → PA4) | `PA4/Changes/Changes.md` & `.pdf` | Included |
 | PA4 | Weekly Report | `PA4/Reports/WeeklyReport.md` & `.pdf` | Included |
+| PA5 | Jira Board & Sprint Screenshots | `PA5/Artifacts/Jira/jira-01..04-*.jpg` | Included |
+
+## 3.1 Jira Board & Sprint Screenshots (SWE Group 03)
+
+### Jira Backlog (SWE Sprint 4 — 74 Work Items)
+![Jira Backlog - SWE Sprint 4](Jira/jira-01-backlog.jpg)
+
+### Jira Board (SWE Sprint 4 — To Do / In Progress / Review / Done)
+![Jira Board - SWE Sprint 4](Jira/jira-02-board.jpg)
+
+### Jira Summary (Status Overview & Work Breakdown)
+![Jira Summary - Status Overview](Jira/jira-03-summary.jpg)
+
+### Jira Work Items List (Assignees & Completion Status)
+![Jira List - All Work Items](Jira/jira-04-list.jpg)
 
 ## 4. Security & Packaging Checklist (`AI-SWE`)
 
