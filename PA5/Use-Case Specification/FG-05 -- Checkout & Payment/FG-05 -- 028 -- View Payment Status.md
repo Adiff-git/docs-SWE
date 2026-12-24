@@ -53,7 +53,7 @@ Current UI Screenshots	6
 
 1. # **Use-Case Name**
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
    2. UC-028 — View Payment Status
 
@@ -67,11 +67,11 @@ Current UI Screenshots	6
 
 5. Priority: Core
 
-6. PA5 implementation status: Backend implemented and Frontend GET/status handling exists; runtime verification pending.
+6. PA5 implementation status: Backend implemented and Frontend GET/status handling exists; reviewed against the current source and UI.
 
 7. # **Flow of Events**
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
    2. ## **Basic Flow**
 
@@ -89,7 +89,7 @@ Current UI Screenshots	6
 
    9. ## **Alternative Flows**
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
       2. ### *Input validation and business-rule alternatives*
 
@@ -109,7 +109,7 @@ Current UI Screenshots	6
 
 10. # **Special Requirements**
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
     2. ## **Use-case quality and integrity constraints**
 
@@ -121,7 +121,7 @@ Current UI Screenshots	6
 
 14. # **Preconditions**
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
     2. ## **Conditions that must hold**
 
@@ -129,7 +129,7 @@ Current UI Screenshots	6
 
 16. # **Postconditions**
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
     2. ## **Success and failure states**
 
@@ -137,7 +137,7 @@ Current UI Screenshots	6
 
 18. # **Extension Points**
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
     2. ## **Related use cases and scope**
 
@@ -159,7 +159,7 @@ Source code:
 
 ## **Current UI Screenshots**
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 Figures below are screenshots of the current UI (Frontend-SWE 7314188 with Backend-SWE 6072c1e, local demo data), captured 23 December 2026\. They illustrate the UI and are not test evidence; the specification text takes precedence.
 

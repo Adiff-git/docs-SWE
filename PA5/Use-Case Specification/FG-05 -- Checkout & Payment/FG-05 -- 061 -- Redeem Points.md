@@ -10,7 +10,7 @@ Version 1.0 — PA5
 
 # Use-Case Name
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 UC-061 — Redeem Points
 
@@ -24,11 +24,11 @@ Actor(s): Customer
 
 Priority: Core (conditional extension of Checkout)
 
-PA5 implementation status: Backend points and checkout support implemented; checkout API wiring present; runtime verification pending.
+PA5 implementation status: Backend points and checkout support implemented; checkout API wiring present; reviewed against the current source and UI.
 
 # Flow of Events
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 ## Basic Flow
 
@@ -48,7 +48,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 ## Alternative Flows
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 ## Input validation and business-rule alternatives
 
@@ -66,7 +66,7 @@ A5. Cancelled COD returns spent points where applicable; paid VNPay cancellation
 
 # Special Requirements
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 ## Use-case quality and integrity constraints
 
@@ -76,7 +76,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 # Preconditions
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 ## Conditions that must hold
 
@@ -84,7 +84,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 # Postconditions
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 ## Success and failure states
 
@@ -92,7 +92,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 # Extension Points
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
 
 ## Related use cases and scope
 
