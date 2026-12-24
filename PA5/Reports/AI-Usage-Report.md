@@ -244,7 +244,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia | Edited by
 
 Performed by: Trịnh Văn Thành | Reviewed by: Trịnh Văn Thành | Edited by: Trịnh Văn Thành
 
-## 1. Chronological AI Usage Notes (December 2026, PA5 period)
+## 1. Project-Wide Chronological AI Usage Notes (PA1–PA5)
 
 Performed by: Trịnh Văn Thành | Reviewed by: Trịnh Văn Thành | Edited by: Trịnh Văn Thành
 
@@ -252,9 +252,358 @@ Performed by: Trịnh Văn Thành | Reviewed by: Trịnh Văn Thành | Edited by
 
 | Phase | Period | Primary AI Tools | Key AI-Assisted Milestones | Source Archive |
 | :--- | :--- | :--- | :--- | :--- |
+| **PA1** | Oct 2026 | N/A *(no AI report)* | No formal AI Usage Report was required. | `PA1/Weekly-Report.md` |
+| **PA2** | Oct 2026 | OpenAI Codex (GPT-6.1 Sol, VS Code) | `Backend-SWE` Spec Kit workflows: constitution review, User Profiles & Address Management, JWT Authentication & Session Lifecycle, Image Storage & Avatar, Product Wishlist. | `PA2/Reports/AIUsageReport.md` |
+| **PA3** | Nov 2026 | OpenAI Codex desktop app (GPT-6.1 Sol) | `Backend-SWE` Email Verification & Google OAuth2 (spec, security review, implementation, rate-limit policy) and Shopping Cart (spec, remediation, implementation). | `PA3/Reports/AIUsageReport.md` |
+| **PA4** | 17–21 Nov 2026 | OpenAI Codex (local desktop sessions) | `Backend-SWE`: Customer Order Management, Checkout (idempotency), Inventory, Voucher, Product Reviews, verification-policy amendment, API documentation. | `PA4/Reports/AI Usage Log.md` |
 | **PA5** | 6 – 17 Dec 2026 | OpenAI Codex Desktop (GPT-6.2 Sol), Claude Code desktop app (Claude Sonnet 5.5) | `Backend-SWE`: My Reviews + delete-review endpoints; Spec 020 points wallet + VNPAY checkout + paid-order cancellation (`V44`–`V49`); `draft/version-1` merge-conflict resolution (PR #36); reset password + account deactivation/purge (`V50`–`V51`); voucher category reference (`V52`); backend defect review and fix (`V57`, PR #58). | ChatGPT shared Codex links; local Codex Desktop and Claude Code session logs; Git history |
 
-> **Language note:** Only chats written in English are recorded below. Chats written in Vietnamese are intentionally not included.
+> **Source note:** The PA2–PA4 records below are copied unchanged from the archived team reports (`PA2/Reports/AIUsageReport.md`, `PA3/Reports/AIUsageReport.md`, `PA4/Reports/AI Usage Log.md`); only the heading levels were adjusted and each record title is prefixed with its phase. The PA5 records were written for this report from English-language chats only; Vietnamese-language chats are intentionally not included.
+
+---
+
+### Phase 1 (PA1 — October 2026): Project Initiation
+
+- **Note:** No formal AI Usage Report was required during PA1.
+
+---
+
+### Phase 2 (PA2 — October 2026): Backend Spec Kit Workflows
+
+*Source: `PA2/Reports/AIUsageReport.md`, Member 2 (Trinh Van Thanh), reviewed by Trinh Van Thanh.*
+
+**Tool/model/platform:** OpenAI Codex; GPT-6.1 Sol
+
+#### PA2 — **Record 1: Backend Constitution Review**
+
+**Access log:** 24 October 2026
+
+**Commands used:** speckit-constitution.
+
+**Purpose:** To review and refine the existing backend engineering principles.
+
+**Original prompt excerpts:** “Review and refine the existing \`Backend-SWE Java Backend Constitution\` based on the findings below…”; “Review the current \`.specify/memory/constitution.md\` and perform a final, narrowly scoped refinement…”
+
+**AI Output Summary:** Refined .specify/memory/constitution.md, including architecture, validation, persistence, security, testing, API contracts and amendment metadata.
+
+**Human Contribution/Review:** I supplied the review requirements and requested targeted changes while preserving confirmed architectural decisions and existing HTTP contracts. I asked for field-specific update behavior to be documented explicitly.
+
+#### PA2 — **Record 2: User Profiles and Address Management**
+
+**Access log:** 26 October 2026
+
+**Commands used:** speckit-specify, speckit-clarify, speckit-plan, speckit-checklist, speckit-tasks, speckit-analyze and speckit-implement.
+
+**Purpose:** To specify, plan and implement profile and address APIs.
+
+**Original prompt excerpts:** “Write a feature specification for User Profiles and Address Management in the current single-vendor Spring Boot e-commerce project…”; “clarify the requirments about user and address features”; “A and use pessimistic locking”; “read all source specs, i have checked all of them”.
+
+**AI Output Summary:** Generated specs/001-user-profiles-addresses artifacts and implemented controllers, services, DTOs, validation, persistence and tests.
+
+**Human Contribution/Review:** I defined public-profile privacy, owner-only updates, field lengths and normalization; selected pessimistic locking; and confirmed that User/Address implementation should precede Authentication and Media with minimal integration contracts.
+
+#### PA2 — **Record 3: JWT Authentication and Session Lifecycle**
+
+**Access log:** 26 October 2026
+
+**Commands used:** speckit-specify, speckit-plan, speckit-checklist, speckit-tasks and speckit-implement.
+
+**Purpose:** To add registration, login, JWT access tokens, refresh-token rotation and session revocation.
+
+**Original prompt excerpts:** “Write an English specification for authentication, JWT access tokens, refresh-token rotation and authentication-session revocation in the current Spring Boot project…”;... 
+
+**AI Output Summary:** Generated specs/002-auth-session-tokens and implemented authentication, session handling, permission/ownership checks, migrations and tests.
+
+**Human Contribution/Review:** I retained the original User validation rules; confirmed USER/ACTIVE defaults, BCrypt strength 10, password limits, HS256 and an external signing secret; and approved Resource Server/Jose dependencies. Actual email/Google verification was deferred, with email provisionally trusted for this scope.
+
+#### PA2 — **Record 4: Image Storage and Avatar Integration**
+
+**Access log:** 27 October 2026
+
+**Commands used:** speckit-specify, speckit-plan, speckit-tasks, speckit-checklist, speckit-analyze and speckit-implement.
+
+**Purpose:** To specify and implement shared image storage and avatar references.
+
+**Original prompt excerpts:** “Specify an image storage feature for this Spring Boot project, using Amazon S3-compatible storage with LocalStack for local development and AWS S3 for production…”; “q1: B q2: A, q3: postponse simultaneous-completion test; hold object-replacement test…”.
+
+**AI Output Summary:** Generated specs/003-image-storage and implemented upload/completion/view flows, storage adapters, avatar references and automated checks.
+
+**Human Contribution/Review:** I answered the specification questions, clarified identical-content and metadata-only behavior during the command workflow, requested distinct adapter and orchestration tests without redundant facade tests, and kept authoritative requirements in spec.md. Deferred tests and unresolved storage behavior were not treated as independently verified results.
+
+#### PA2 — **Record 5: Product Wishlist**
+
+**Access log:** 30 October 2026
+
+**Commands used:** speckit-specify, speckit-plan, speckit-tasks, speckit-analyze, speckit-checklist and speckit-implement.
+
+**Purpose:** To specify and implement permission-protected wishlist add/list/remove operations.
+
+**Original prompt excerpts:** “Specify a product wishlist feature for the current Backend-SWE project…”; “Use PostgreSQL \`INSERT ... ON CONFLICT DO NOTHING\` for duplicate wishlist additions…”; “Do not introduce pessimistic locking for this operation…”
+
+**AI Output Summary:** Generated specs/004-product-wishlist artifacts, a V10 migration, wishlist implementation and regression tests.
+
+**Human Contribution/Review:** I answered the specification questions and resolved analysis findings, selecting conflict-ignore insertion and duplicate additions as successful no-ops. The test results above are Codex-reported verification, not an independent manual test run by me.
+
+**Status:** The wishlist work was local and uncommitted on feature/wishlist when checked; no merge into main is claimed.
+
+**Access-metadata note from the PA2 report (Section 3):** Member 2 – Trinh Van Thanh: The five records above cover only Backend-SWE Spec Kit command workflows in Codex for Visual Studio Code. They include recorded access times, model/platform, original prompt excerpts, AI outputs and contributor decisions. Codex Desktop and unrelated conversations are excluded. No separate screenshot or chat-history attachment is supplied; this scoped summary alone does not fulfill the guideline’s evidence requirement or the sprint-wide requirement to disclose all AI usage.  
+
+---
+
+### Phase 3 (PA3 — November 2026): Email/Google Authentication and Shopping Cart
+
+*Source: `PA3/Reports/AIUsageReport.md`, Member Trinh Van Thanh.*
+
+**AI Usage Declaration (PA3)**
+
+- **Did this member use AI tools during the PA3 work period?** Yes.
+- **Scope:** Backend-SWE Spec Kit specification-to-implementation workflows and their direct implementation/validation follow-ups after the work already disclosed in PA2. Earlier PA2 records are not repeated. General knowledge questions, architecture/course discussions, standalone Git/CI/submission operations and other projects are excluded.
+
+**Tool/model/platform:** OpenAI Codex desktop app; GPT-6.1 Sol (gpt-6.1-sol)
+
+#### PA3 — Record 1: Email Verification and Google OAuth2 — Specification and Security Review
+- **Access log:** 4 November 2026, 23:01–23:49; 5 November 2026, 00:07–00:47 (UTC+7).
+- **Purpose:** To define the email-verification, Google login/linking and first-password flows before implementing `specs/006-email-google-auth`.
+- **Original prompt excerpts:**
+  - “Review and clarify the combined Email Verification and Google OAuth2 Login feature against the current Backend-SWE repository.”
+  - “Google’s verified email. Existing accounts would still require explicit Connect Google linking.”
+  - “Resolve all findings I1, U1, I2, U2 and D1 directly in the existing specification artifacts.”
+- **AI Output Summary:** Generated and revised the specification, plan, data model, HTTP contracts, checklists and task list. Analysis exposed conflicting registration rules, incomplete linking-proof tasks and browser cookie races; the revised design used pending registration, explicit account linking and response-order-safe browser correlation. The task list reached 71 tasks. This record concerns design work, not executed application tests.
+- **Human Contribution/Review:** I supplied the feature requirements; chose email/password registration with an email-derived username, six-digit verification codes, one linked Google identity and revoke-all session behavior for first-password setup. I requested pending-only registration and direct corrections across artifacts rather than accepting inconsistent amendments.
+- **Evidence:** Codex history: “Clarify email verification and OAuth2”, 4–5 November 2026; `specs/006-email-google-auth/{spec.md,plan.md,data-model.md,tasks.md,contracts/http.md}`.
+
+#### PA3 — Record 2: Email/Google Authentication — Implementation and Rate-Limit Policy Change
+- **Access log:** 5 November 2026, 00:48–01:36 and 08:18–10:00; policy revision at 10:12, resumed 13:22–13:24 (UTC+7).
+- **Purpose:** To implement the approved authentication flows, then revise the implementation after deciding not to apply rate limits.
+- **Original prompt excerpts:**
+  - “$speckit-implement”
+  - “Approve mail dependency”
+  - “continue the current job which was interrupted because of reaching usage limit”
+- **AI Output Summary:** Implemented verification/challenge delivery, pending registration, Google login and explicit linking, password setup, persistence, cleanup and tests. Codex initially reported 283 unit/MVC and 311 integration tests passed, with 70/71 tasks complete; the human walkthrough/production acceptance task T070 remained open. After the policy change, Codex removed quotas, resend cooldowns, failed-attempt limits and 429/Retry-After behavior while retaining authentication, expiry and single-use checks. It reported a clean 579-test build and six additional regressions.
+- **Human Contribution/Review:** I approved the mail dependency, requested continuation after usage-limit interruptions and explicitly changed the product policy to remove rate limits. These are documented human decisions; the code generation and automated test runs were performed by Codex. The test counts describe separate historical runs and are not combined into a new total.
+- **Evidence:** Codex history: “Clarify email verification and OAuth2”, 5 November 2026; `specs/006-email-google-auth/tasks.md` and `quickstart.md`; authentication code and migration history.
+
+#### PA3 — Record 3: Shopping Cart — Specification, Planning and Analysis Remediation
+- **Access log:** 11 November 2026, 16:41–18:47 (UTC+7); the storage implementation within this interval is disclosed separately in Record 5.
+- **Purpose:** To adapt cart behavior to Backend-SWE and resolve scope, API, DTO and transaction-contract issues before implementation.
+- **Original prompt excerpts:**
+  - “Specify a shopping cart feature for the existing Backend-SWE project.”
+  - “Q1: A, Q2: A: 1000 and explain more about Q3”
+  - “Q3: approve D1–D8”
+  - “I1: B, C1: prioritize `401/403` instead of `405/415`, give me detail information about U1,U2”
+  - “Resolve C2 by moving CartReadSeed, PreparedCart, and AddCartResult to cart/dto/response as required by Constitution III.”
+- **AI Output Summary:** Generated `specs/007-shopping-cart` artifacts and 46 dependency-ordered tasks. Revisions staged service/DTO introductions by story, documented security-first errors, resource-free image preparation and timeout-before-lock behavior, and placed the prepared/result DTOs under `cart/dto/response` as immutable Lombok classes. The final analysis reported no actionable design findings; task coverage at this stage was not implementation completion.
+- **Human Contribution/Review:** I deferred inventory/stock validation, set the per-variant quantity maximum to 1,000, approved D1–D8 and selected the error-precedence and incremental-service options. I explicitly requested the DTO correction and prohibited cart implementation until the design work was resolved.
+- **Evidence:** Codex history: “Specify shopping cart feature”, 11 November 2026; `specs/007-shopping-cart/{spec.md,plan.md,tasks.md,data-model.md,contracts/api.md,contracts/internal-services.md}`.
+
+#### PA3 — Record 4: Shopping Cart — Full Backend Implementation and Verification
+- **Access log:** 11 November 2026, 23:23 to 12 November 2026, 00:13 (UTC+7).
+- **Purpose:** To execute the approved 46-task cart plan after the analysis findings were resolved.
+- **Original prompt excerpts:**
+  - “$speckit-implement” (invoked after the final speckit-analyze result).
+- **AI Output Summary:** Implemented the authenticated persistent cart, add/update/variant switch/merge/remove operations, item/bulk selection, exact VND totals, unavailable-item snapshots, permission grants, migration and tests. Codex reported 46/46 tasks complete and a full verify result of 342 unit/controller plus 337 integration tests, with no failures or skips. The recorded checks included real HTTP, database constraints, signing rollback, lock contention and complete 105-row reads. This was backend/database delivery; it did not establish completion of the team’s frontend, demo video or production deployment.
+- **Human Contribution/Review:** I invoked implementation only after setting the business policies and requesting the earlier design corrections. The history supports my requirements/approval role; it does not establish that I manually authored the generated code or independently reran every test. The 679-test result is attributed to Codex’s session verification, not to a personal manual test claim.
+- **Evidence:** Codex history: “Specify shopping cart feature”, 11–12 November 2026; `specs/007-shopping-cart/tasks.md` and `quickstart.md`; the session’s `demo/target/cart-verify-complete.log` and Surefire/Failsafe reports.
+
+---
+
+### Phase 4 (PA4 — November 2026): Orders, Checkout, Inventory, Voucher and Product Reviews
+
+*Source: `PA4/Reports/AI Usage Log.md`, section "PA4 AI Usage Notes — Trinh Van Thanh".*
+
+**1. AI Usage Declaration**
+
+**Member**: Trinh Van Thanh
+
+Scope: Backend-SWE Spec Kit workflows and direct implementation, regression and API-documentation follow-ups recorded 17–21 November 2026, after the Cart work disclosed in PA3. The original PA3 Cart implementation is excluded; its later business-rule revision is disclosed separately. This is one member’s log, not a declaration for the whole team. Standalone Git operations, general knowledge questions and other projects are excluded.
+
+**Tool/model/platform**: OpenAI Codex, local desktop coding sessions using Backend-SWE and repository-local Spec Kit skills. Exact model/version is not exposed in the retrieved turn history and remains unverified; the PA3 model label is not assumed for PA4.
+
+Access-time convention: All times below are Asia/Saigon (UTC+7), derived from recorded turn timestamps and rounded to the minute. Ranges summarize related turns and include possible gaps; they do not measure continuous usage. Prompts are original excerpts, not a claim to reproduce every full prompt. Retained chat history is the full evidence source.
+
+**2. Detailed AI Usage Logs**
+
+#### PA4 — Record 1: Customer Order Management — Specification, Planning and Analysis
+
+**Access log**: 17 November 2026, 20:05–21:10 (UTC+7).
+
+**Purpose**: To define customer order browsing, historical details and eligible cancellation.
+
+**Original prompt excerpts**: “Specify Customer Order Management for the existing Backend-SWE single-vendor application.”; “Also allow CONFIRMED; reason optional”; “when cancellation repeats on an already-CANCELLED order, return \*\*204 success\*\*”; “Use a count-first shortcut. Calculate the offset using \`long\` arithmetic.”
+
+**AI Output Summary**: Generated English specification, repository context, checklist, plan, research, data model, API/internal contracts and 49 tasks through specify, plan, tasks and analyze. Analysis identified pagination overflow and inconsistent error catalogues; the artifacts were corrected and reanalysis reported no remaining findings. No application tests were executed during these design steps.
+
+**Human Contribution/Review**: I chose cancellation for PENDING and CONFIRMED orders with optional reason, deferred receipt confirmation, chose distinct-row counts and three-row previews, required synchronized concurrency tests and specified repeat-cancellation and pagination/error fixes before implementation.
+
+**Evidence**: “Specify customer order management”, thread 01a1e99c-807d-7b43-8bb1-a11fa48aa554; specs/008-customer-order-management/{spec.md,plan.md,tasks.md,contracts/api.md,contracts/internal-services.md}.
+
+#### PA4 — Record 2: Customer Order Management — Implementation and Validation
+
+**Access log**: 17 November 2026, 21:10–22:14; 18 November, 09:38–09:48 (UTC+7).
+
+**Purpose**: To execute the approved 49-task backend plan.
+
+**Original prompt excerpts**: “\$speckit-implement”; “continue the current work”.
+
+**AI Output Summary**: Implemented private order lists, historical detail and cancellation, including repeated 204 responses. Codex marked 49/49 tasks complete and reported 87 feature tests passed. Its validation record distinguishes the 486-test unit run, correction of three stale permission assertions, the passing 18-test affected rerun and 447 passing integration reports; these are historical runs rather than a new aggregate.
+
+**Human Contribution/Review**: I initiated implementation after the design corrections and resumed the interrupted work. My recorded contribution was requirements and workflow direction. Generated application/test code and test execution are attributed to Codex.
+
+**Evidence**: Same order-management chat; specs/008-customer-order-management/implementation-validation.md and tasks.md.
+
+#### PA4 — Record 3: Checkout — Specification, Idempotency Design and Analysis Remediation
+
+**Access log**: 18 November 2026, 10:19–11:01 (UTC+7).
+
+**Purpose**: To define selected-item checkout, historical order creation and safe successful-request replay.
+
+**Original prompt excerpts**: “Specify Checkout for the existing Backend-SWE single-vendor application.”; “Q1: A, Q2: A, Q3: A”; “Accept and resolve both findings (C1 and I1) before proceeding with implementation.”
+
+**AI Output Summary**: Generated specification, planning/design artifacts and 60 tasks. Analysis found incorrect address-test placement and a fence-first algorithm that could reject a completed replay. Revised the design to look up committed receipts before fencing, recheck after acquiring the fence and recheck before returning an in-progress conflict. Reanalysis reported no remaining findings; this was design evidence, not runtime verification.
+
+**Human Contribution/Review**: I approved lifetime successful-receipt retention, case-sensitive ASCII keys, immutable receipts with HTTP 201 on first success and replay, and normally discovered concurrency tests. I explicitly required the test relocation without lost assertions and receipt-first concurrency fixes.
+
+**Evidence**: Order-management chat; specs/009-customer-checkout/{spec.md,plan.md,tasks.md,contracts/internal-services.md}.
+
+#### PA4 — Record 4: Checkout — Implementation and Full Verification
+
+**Access log**: 18 November 2026, 11:02–12:06 and 14:46–15:16 (UTC+7).
+
+**Purpose**: To implement the approved atomic checkout and idempotency contract.
+
+**Original prompt excerpts**: “\$speckit-implement”; “continue the current work”.
+
+**AI Output Summary**: Implemented authenticated selected-only/partial checkout, current-price calculation, historical address/item snapshots, atomic cart consumption/order/receipt persistence and permanent immutable replay. Completed 60/60 tasks. The recorded unrestricted Maven verification passed 534 unit and 529 integration tests, 1,063 total, including 41 concurrency cases, with zero failures/errors/skips.
+
+**Human Contribution/Review**: I approved the earlier scope and contracts, invoked implementation and requested continuation after interruption. Codex generated code/tests and ran Maven. This backend/database evidence does not establish frontend end-to-end acceptance or production deployment.
+
+**Evidence**: Order-management chat; specs/009-customer-checkout/implementation-validation.md, final gate T058–T060; session log demo/target/checkout-full-verify.log.
+
+#### PA4 — Record 5: Inventory — Specification, Scope Corrections, Plan and Tasks
+
+**Access log**: 19 November 2026, 22:16–23:54 (UTC+7).
+
+**Purpose**: To define Inventory foundations and integrate stock availability/reservations with Cart, Checkout and Order lifecycle.
+
+**Original prompt excerpts**: “Specify Inventory Management and its integration with checkout and order lifecycle for the existing Backend-SWE single-vendor application.”; “no, just do the specify skill, i will implement the inventory feature and integrate with cart, checkout, order in the following spec kit steps”; “Resolve finding C1 (CRITICAL) in \`specs/010-inventory-management\` before implementation.”
+
+**AI Output Summary**: Produced 24 functional requirements, 10 success criteria, design contracts and 72 tasks. Repository review found no existing Inventory foundation/payment flow to reuse. After scope correction, Codex removed prematurely created implementation artifacts and returned to specify-only, then followed the requested plan/tasks/analyze sequence. Corrected planned catalog test packages and reassessed the Constitution gate before implementation.
+
+**Human Contribution/Review**: I clarified that the missing Inventory foundation should be built, deferred admin stock management and public receipt confirmation, allowed FAILED vocabulary while deferring its transition/processing, and insisted on separate Spec Kit stages. I required corrected test paths while preserving assertions and discovery.
+
+**Evidence**: Order-management chat; specs/010-inventory-management/{spec.md,plan.md,tasks.md,quickstart.md} and integration-review.md.
+
+#### PA4 — Record 6: Inventory — Implementation and Cross-Domain Verification
+
+**Access log**: 20 November 2026, 00:00–00:32; resumed at 09:18, 11:23 and 14:36, with final response at 14:37 (UTC+7).
+
+**Purpose**: To implement stock/reserved invariants, order-owned reservations and their connected Cart/Checkout/Order behavior.
+
+**Original prompt excerpts**: “\$speckit-implement”; “continue the current work”; “continue the verification and final review”; “continue the current work that have been stopped because of reaching usage limit”.
+
+**AI Output Summary**: Implemented availability checks, reservation on checkout, release once on cancellation, internal completion consumption and compatible historical/replay behavior. Codex completed 72/72 tasks. An initial full run exposed four stale catalog contract assertions; targeted correction passed 9 checks. A subsequent unrestricted full run passed 572 unit and 585 integration tests with no failures/errors/skips and successful packaging.
+
+**Human Contribution/Review**: I directed continuation and final review and had defined the lifecycle/scope boundaries. Codex performed implementation and automated checks. Admin supply, public confirmation, FAILED/refusal processing, expiry and payment workflows remained deferred.
+
+**Evidence**: Order-management chat; specs/010-inventory-management/implementation-validation.md, final completion; session log demo/target/inventory-full-verified.log. Resumption timestamps are chat events, not proof of continuous active use between them.
+
+#### PA4 — Record 7: Voucher — Specification, Planning, Tasks and Temporal-Validation Fix
+
+**Access log**: 20 November 2026, 14:41–15:39 (UTC+7).
+
+**Purpose**: To define owned voucher entitlements, Cart price previews, atomic Checkout redemption and historical discounts.
+
+**Original prompt excerpts**: “Specify Voucher Support with Cart Price Preview and Order-Level Discounts for the existing Backend-SWE single-vendor application.”; “Acquire the required Voucher locks first, then sample the authoritative event and validate eligibility. Reuse that event for order, redemption and receipt timestamps. Add a synchronized expiry-during-lock-wait regression.”
+
+**AI Output Summary**: Generated specification, plan, data model, API/internal contracts and 61 tasks. Revised initial code-based proposals to wallet-only owned entitlements, automatic invalid-selection cleanup, invalid-voucher checkout rejection and consumption of only the chosen grant. Analysis found a pre-lock timestamp flaw; revised lock-then-clock eligibility and synchronized expiration tests, with clean reanalysis.
+
+**Human Contribution/Review**: I supplied the custom selection/checkout policy, approved calculation rules and deferred cancellation quota policy. I explicitly requested post-lock authoritative time and timestamp reuse, rather than accepting the first temporal design.
+
+**Evidence**: Order-management chat; specs/011-voucher-support/{spec.md,plan.md,tasks.md,contracts/internal-services.md}; custom-policy prompt attachment in the source chat.
+
+#### PA4 — Record 8: Verification Policy — Constitution Amendment and Voucher Synchronization
+
+**Access log**: 20 November 2026, 15:43–15:55 (UTC+7).
+
+**Purpose**: To reduce repeated expensive verification while retaining required security and integrity checks.
+
+**Original prompt excerpts**: “Update the Constitution to establish a project-wide \*\*Risk-Based Verification and Regression Testing Policy\*\*.”; “Resolve the CRITICAL Constitution alignment finding C1 for Voucher Support.”
+
+**AI Output Summary**: Used speckit-constitution to amend the Constitution to v1.2.0 while preserving its 17 principles. Added targeted checks after changes, cross-domain checkpoints, one unrestricted full verification near completion, conditional reruns and truthful execution-status records. Analysis detected that Voucher artifacts had not inherited the amendment; synchronized only plan.md, tasks.md and quickstart.md, retaining all 61 task IDs and T058. Final analysis reported no remaining findings. No application tests ran for these document-only edits.
+
+**Human Contribution/Review**: I identified excessive checking cost, specified the exact policy and its constraints, and required synchronization before implementation without weakening mandatory risk-specific tests or claiming unexecuted tests passed.
+
+**Evidence**: Order-management chat; .specify/memory/constitution.md and specs/011-voucher-support/{plan.md,tasks.md,quickstart.md}.
+
+#### PA4 — Record 9: Voucher — Implementation, Full Run and Subsequent Focused Fixes
+
+**Access log**: 20 November 2026, 15:56–16:40 and 19:53–20:50 (UTC+7).
+
+**Purpose**: To implement wallet selection, discount preview, quota-safe redemption and immutable discounted history.
+
+**Original prompt excerpts**: “\$speckit-implement”; “continue the current work that have been stopped because of reaching usage limit”.
+
+**AI Output Summary**: Implemented all 61 tasks. Codex reported an unrestricted full snapshot with 1,281 passing tests. Subsequent compatible-JSON/body handling and lock/integrity fixes were verified by 33 unit/MVC and 174 connected integration checks; the current application was repackaged. The earlier full run is attributed to its earlier source snapshot and is not relabeled a full run of the later fixes.
+
+**Human Contribution/Review**: I initiated the approved plan and resumed work after a usage-limit interruption. My policy decisions concerned owned grants, selection cleanup, calculation and deferred cancellation rules; generated code and executed checks were Codex work. Admin provisioning and cancellation-quota policy remained deferred.
+
+**Evidence**: Order-management chat; specs/011-voucher-support/implementation-validation.md and tasks.md, including post-full command register and closing criterion/task register.
+
+#### PA4 — Record 10: Product Reviews — Specification, Planning, Tasks and Approval Corrections
+
+**Access log**: 20 November 2026, 22:00–22:29; 21 November, 08:07–08:38 (UTC+7).
+
+**Purpose**: To define purchase-eligible reviews, ratings, optional images, public reads and editing.
+
+**Original prompt excerpts**: “Specify Product Reviews and Ratings with Optional Images for Backend-SWE.”; “Q1: Exclude from this release.”; “Q2: allow all with maximum 2000 length comment”; “C1: all proposals are approved”; “I1:Align selectors with the actual planned test classes.”
+
+**AI Output Summary**: Created specification, checklist, plan, research, data model, API contract and 59 tasks. Analysis found incomplete proposal approval, mismatched test selectors, checkpoint ordering and duplicated acceptance coverage. Updated approvals including MANAGE\_ORDER, corrected selectors, put the flow test before checkpoint B and separated invalid-rating from optional-content scenarios. Final design analysis reported no actionable findings.
+
+**Human Contribution/Review**: I excluded review deletion, allowed optional content with a 2,000-character comment maximum, approved anonymous reads only for published products and retained inactive authors as Former customer. I approved remaining proposals and explicitly directed all four analysis corrections.
+
+**Evidence**: “Specify product reviews and ratings”, thread 01a1f979-222b-7542-a84a-23dae4976f7b; specs/012-product-reviews/{spec.md,plan.md,tasks.md,contracts/product-reviews.md}.
+
+#### PA4 — Record 11: Product Reviews — Implementation and Migration-Test Compatibility
+
+**Access log**: 21 November 2026, 08:38–09:51 (UTC+7).
+
+**Purpose**: To implement the approved review feature and execute its generated verification plan.
+
+**Original prompt excerpts**: “/speckit-implement”; “just complete the source test and let maven run the test and after completing testing phase, you check it.”
+
+**AI Output Summary**: Implemented review creation, ratings, optional images, public reading/statistics and edits; completed 59 tasks. The unrestricted run passed 690 unit/MVC tests but ran 699 integration tests with 10 migration-fixture failures. Codex corrected outdated migration assumptions and passed all 19 affected rerun checks. The original full command remains FAILED for its pre-fix test snapshot; no second successful unrestricted run is claimed.
+
+**Human Contribution/Review**: I initiated implementation, set the requested Maven-monitoring approach and had defined/approved the feature contracts. AI generated application/test code, diagnosed fixture failures and ran the checks. The interactive developer-environment smoke script was not executed; automatic flow coverage is documented separately.
+
+**Evidence**: Product-reviews chat; specs/012-product-reviews/verification.md, Final outcome, and verification-summary.json.
+
+#### PA4 — Record 12: Product Reviews Follow-up — CI Checkout Regression Diagnosis
+
+**Access log**: 21 November 2026, 10:16–10:18 (UTC+7).
+
+**Purpose**: To investigate the failed CI run after review implementation.
+
+**Original prompt excerpts**: “không merge”; “\# Commit 7012337”; “test failed, kiểm tra”.
+
+**AI Output Summary**: Codex inspected the CI failure: 690 unit tests passed, while 699 integration tests included one CheckoutServiceIT failure. Diagnosed a cumulative trigger-statistics assumption (612 observed versus 410 expected), changed the assertion to before/after deltas and reran the full affected class: 38 tests passed. This targeted rerun does not establish a later successful full CI run.
+
+**Human Contribution/Review**: I identified the failed commit, requested investigation and explicitly prohibited merging during diagnosis. Codex made the test correction and executed the targeted verification.
+
+**Evidence**: Product-reviews chat; CI run https\://github.com/Adiff-git/Backend-SWE/actions/runs/44858588990; subsequent fix commit 071eb52 recorded in that chat.
+
+#### PA4 — Record 13: Connected API Documentation — Generated Contract Updates
+
+**Access log**: 20 November 2026, 21:33–21:47; 21 November, 14:06–14:16 (UTC+7).
+
+**Purpose**: To align API documentation with implemented commerce/review features and the later merged source.
+
+**Original prompt excerpts**: “read the current souce code and update openapi documentation”; “cập nhật openapi doc, tôi đã tự hoàn thành solve conflict và merge rồi”.
+
+**AI Output Summary**: Updated docs/openapi.json and docs/README.md from source. The first documentation validation reported 54 operations and 91 schemas; the later merged-source update reported 61 operations and 100 schemas, including four review and three recommendation APIs, with zero document-validation errors. These are contract checks, not runtime API or frontend acceptance tests; the latter readback also reflected teammates’ merged recommendation code.
+
+**Human Contribution/Review**: I requested both source-based documentation updates and stated that I had personally resolved conflicts and completed the merge before the second update. AI generated/validated the documentation; the history does not attribute merged recommendation implementation to me.
+
+**Evidence**: Both source chats; docs/openapi.json and docs/README.md. Standalone Git push/packaging requests are outside this focused Spec Kit usage log.
 
 ---
 
@@ -385,7 +734,7 @@ Performed by: Trịnh Văn Thành | Reviewed by: Trịnh Văn Thành | Edited by
 
 Performed by: Trịnh Văn Thành | Reviewed by: Trịnh Văn Thành | Edited by: Trịnh Văn Thành
 
-- All 9 records above come from verifiable sources: the two ChatGPT shared Codex chats, the local Codex Desktop and Claude Code session logs, and the `Backend-SWE` Git history and migrations.
+- The PA2–PA4 records are carried over unchanged from the archived team reports; the PA5 records (Records 1–9) come from verifiable sources: the two ChatGPT shared Codex chats, the local Codex Desktop and Claude Code session logs, and the `Backend-SWE` Git history and migrations.
 - Code edits, test runs and script execution were done by the AI tools. My own contribution was task scoping, business-rule and policy decisions (points-wallet refunds, 30-day account recovery, voucher category rule), approvals of each checkpoint, manual sandbox payment and environment setup, and merging the pull requests.
 - Time ranges are the first and last message of each session in UTC+7, taken from the local Codex Desktop and Claude Code session logs (the shared ChatGPT pages do not show timestamps).
 
@@ -816,6 +1165,175 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by:
 | **PA3** | Nov 2026 | Google Antigravity | `AI-SWE` agent foundation, LLM integration, prompt structure, and read-only catalog tool interfaces (`SWE-65`–`SWE-68`). | `PA3/Reports/AIUsageReport.md` |
 | **PA4** | Nov 2026 | Google Antigravity | Backend catalog/filter tool adapters, `list_categories`, `get_product_reviews`, C4 AI architecture diagrams, and agent evaluation scripts. | `PA4/Reports/AI Usage Log.md` |
 | **PA5** | Dec 2026 | Google Antigravity (Gemini models), OpenAI `gpt-4.1-mini` | `plan_setup_bundle`, multimodal schema, cached AI Review Summary endpoint, Frontend UX integration, live UI/UX audit, off-topic scope guard, and final PA5 docs. | Local Antigravity logs & Git history |
+
+---
+
+> **Source note:** The original PA2–PA4 records below are copied unchanged from the archived team reports (`PA2/Reports/AIUsageReport.md`, `PA3/Reports/AIUsageReport.md`, `PA4/Reports/AI Usage Log.md`); only heading levels were adjusted and each record title is prefixed with its phase.
+
+### Phase 2 (PA2 — October 2026): Original Records
+
+
+#### PA2 — Record 1: Vision Document Drafting and Requirements Review
+
+Tool Name: ChatGPT (OpenAI)  
+Related discussion date: 30 October 2026 — Vision Document review and template alignment. Exact AI access hour: not verified.  
+Purpose: To support drafting and reviewing the Vision Document for the electronics e-commerce platform, especially the scope, stakeholder needs, and AI-supported shopping capabilities.  
+Prompts Provided: Supplied the project proposal, course template, and team decisions; requested structured drafts for the Vision sections, then asked for revisions to improve clarity, consistency, and alignment with the agreed project scope.  
+AI Output Summary: Proposed section drafts, reorganized descriptions of business needs and product capabilities, and identified wording that was ambiguous or inconsistent across the proposal and Vision.  
+Human Verification/Modifications: I checked the drafts against the course template and team requirements, adjusted the feature scope and terminology, and coordinated the document review with teammates. The generated text was treated as a starting point rather than an automatically approved requirement.
+
+#### PA2 — Record 2: AI and LLM Service Foundation
+
+Tool Name: ChatGPT (OpenAI), with AI coding-agent assistance where applicable  
+Related discussion date: 29 October 2026 — AI service environment and configuration discussion. Exact AI access hour: not verified.  
+Purpose: To plan and support the initial setup of the AI/LLM component and its communication with the Backend services.  
+Prompts Provided: Requested help breaking down the AI service setup, environment configuration, service/API boundaries, development workflow, and integration tasks into implementable steps.  
+AI Output Summary: Suggested an implementation sequence, configuration guidance, API integration considerations, and task-level instructions for the AI service foundation.  
+Human Verification/Modifications: I adapted the suggestions to the existing AI repository and Backend contracts, reviewed configuration choices, and separated foundational setup from features that still required implementation and testing. Sprint reporting recorded AI/LLM setup and Backend API progress, not a completed end-to-end shopping assistant.
+
+#### PA2 — Record 3: AI Repository Tasks and Spec Kit Planning
+
+Tool Name: ChatGPT (OpenAI)  
+Related discussion date: 29 October 2026 — AI team Jira tasks and Spec Kit workflow. Exact AI access hour: not verified.  
+Purpose: To clarify AI-team Jira work items and prepare manageable, reviewable tasks using the team's Git and Spec Kit conventions.  
+Prompts Provided: Asked for help interpreting assigned Jira tasks, organizing branch-by-branch implementation prompts for an AI coding agent, and reviewing the roles of constitution.md, specifications, plans, tasks, and review steps in the Spec Kit workflow.  
+AI Output Summary: Produced suggested task breakdowns, branch and Pull Request workflows, and review checkpoints for generated code and documentation; explained how specification artifacts should guide implementation.  
+Human Verification/Modifications: I mapped the suggestions back to the team's Jira ownership and repository conventions, reviewed the scope before applying changes, and retained human review and testing as requirements before marking a task complete.
+
+#### PA2 — Record 4: AI Chatbox and Automatic Assistant UI Design Planning
+
+Tool Name: ChatGPT (OpenAI)  
+Related discussion date: 28 October 2026 — AI Chatbox and Automatic Assistant UI planning. Exact AI access hour: not verified.  
+Purpose: To explore the user experience of the AI shopping assistant and prepare a UI design workflow consistent with the storefront and existing team designs.  
+Prompts Provided: Described the proposed AI Chatbox and Automatic Assistant features, referenced existing login, home and cart designs, and asked for a workflow combining prompt development, UI generation, Figma refinement, and design consistency checks.  
+AI Output Summary: Suggested interaction flows, chatbox states, confirmation steps for shopping actions, and a process for iterating UI concepts while maintaining consistency with the existing design system.  
+Human Verification/Modifications: I selected the concepts relevant to our project, prioritized consistency with the shared components and existing screens, and kept the UI implementation and final design review as pending work at the Sprint 2 reporting checkpoint.
+
+**Access-metadata note from the PA2 report (Section 3):** Member 5 – Le Duc Thinh: R1 Vision Document \[ChatGPT model / platform / time / original prompt / evidence: pending\]; R2 AI/LLM Foundation \[tool/model actually used / platform / time / original prompt / evidence: pending\]; R3 AI Repository and Spec Kit \[same: pending\]; R4 Chatbox UI Planning \[same: pending\].  
+
+---
+
+### Phase 3 (PA3 — November 2026): Original Records
+
+**AI Usage Declaration (PA3)**
+
+- **Did this member use AI tools during the PA3 work period?** Yes.
+- **Scope:** ChatGPT supported Sprint 3 AI-task planning, PA3 use-case specification drafting, Vision revision and traceability, weekly-report preparation, and UI prototype consistency review. AI contributions were drafting and analysis assistance; unverified meetings, screenshots, implemented features, tests, or reviewer approvals are not claimed.
+
+**Tool/model/platform:** OpenAI ChatGPT (web); exact model/version not retained in the source conversations.
+
+#### PA3 — Record 1: Sprint 3 AI Workstream Planning and Task Decomposition
+- **Access log:** 9–13 November 2026 (UTC+7; exact session times not retained).
+- **Purpose:** To clarify the AI team's Sprint 3 responsibilities and translate the agreed Recommendation System (RS) and AI Shopping Agent work into trackable tasks.
+- **Original prompt excerpts:**
+  - “tuần này bên AI t làm task là hoàn thiện RS với tích hợp RS nha”
+  - “Từ các task này bạn có thể chuyên thành các Jira ticket task ko”
+- **AI Output Summary:** Helped organize RS completion/integration and Shopping Agent development into deliverables, dependencies and task descriptions. The team register and PA3 weekly-report draft separately list Agent tools, Chat API and scenario validation as Thịnh's planned responsibilities; they do not establish implementation completion.
+- **Human Contribution/Review:** I supplied the teammate's RS direction, clarified that Gia and I formed the AI workstream, and determined which responsibilities belonged to each member. Jira assignments/statuses must be confirmed from the board before submission.
+- **Evidence:** Sprint 3 team task register; PA3 > Weekly Report PA3 (`SWE-165`, `SWE-166`, `SWE-167` listed as assigned/to-do at the 13 November checkpoint); related 9 November ChatGPT conversation.
+
+#### PA3 — Record 2: PA3 Use-Case Specification Drafting and Coverage Review
+- **Access log:** 13–14 November 2026 (UTC+7; exact session times not retained).
+- **Purpose:** To organize and refine assigned use-case specifications for product management, order management, and the AI shopping assistant, using the team's existing requirements and peer specifications as reference.
+- **Original prompt excerpt:**
+  - “Sau đó dựa vào các UseCase Specification của Thành mà làm cho tôi các phần được giao à FG-06, FG-07, FG-10.”
+- **AI Output Summary:** Assisted with structuring use-case coverage, actor identification, preconditions, basic and alternative flows, postconditions, and consistency checks. The working index covers FG-06 (`UC-030`–`UC-038`), FG-07 (`UC-039`–`UC-044`), and FG-10 (`UC-052`–`UC-059`). AI assistance does not by itself verify that every individual specification or prototype screenshot is complete.
+- **Human Contribution/Review:** I selected the assigned functional groups, provided the team's reference material, and requested alignment with the actual frontend design. Final per-use-case coverage, prototype screenshots, and reviewer sign-off remained items to check.
+- **Evidence:** PA3 > Use-Case Specification > Thịnh tab (FG-06, FG-07, FG-10 index); PA3 assignment and prototype requirements; related 13–14 November ChatGPT conversations.
+
+#### PA3 — Record 3: Detailed Vision Revision and Requirements Traceability
+- **Access log:** 13 November 2026 (UTC+7; exact session times not retained).
+- **Purpose:** To prepare the second-submission Vision revision while preserving the earlier PA2 document and identifying the changes required for PA3.
+- **Original prompt excerpts:**
+  - “Sau đó là làm phần Detailed Vision cần hoàn thiện”
+  - “tập trung tab Vision. Dựa đúng trên các tính năng và vai trò thực tế trong Vision”
+- **AI Output Summary:** Helped draft a Vision v1.4 change summary, clearer user environments and role boundaries, AI MVP scope and implementation boundaries, and a traceability check for FG-01–FG-10/`UC-001`–`UC-059`. Proposed workflow/diagram adjustments were checked conceptually against the requirements rather than presented as automatically approved.
+- **Human Contribution/Review:** I directed the revision to retain the prior Vision, emphasized consistency with actual team features, and identified TA feedback, team approval and the shared `Changes.md` merge as pending verification.
+- **Evidence:** PA3 > Vision (include `Changes.md`) tab, “PA3 VISION DELIVERABLE — VERSION 1.4 (13 NOV 2026)”; canonical Vision link and outstanding review checklist there.
+
+#### PA3 — Record 4: Weekly Report Drafting and Evidence-Risk Review
+- **Access log:** 13–14 November 2026 (UTC+7; exact session times not retained).
+- **Purpose:** To prepare the PA3 weekly report using the PA2 format and the latest team task/assignment information.
+- **Original prompt excerpt:**
+  - “Bạn hãy giúp tôi làm weekly report. Template lấy từ PA2 Weekly Report.”
+- **AI Output Summary:** Assisted with organizing Sprint Planning, Scrum meeting and Sprint Review sections, owner/action summaries, Jira evidence requirements, risk items and submission checks. The report distinguishes draft/planned work from verified demonstrations and includes explicit placeholders for unconfirmed meeting records, screenshots, test evidence and reviewer decisions.
+- **Human Contribution/Review:** I specified the PA2 template, assigned workstream and submission scope. Meeting attendance, decisions, Jira screenshots, demo links and reviewer approval require independent confirmation; AI-generated meeting minutes are not evidence that a meeting occurred.
+- **Evidence:** PA3 > Weekly Report PA3 tab (evidence-status notes, planned owner matrix, Jira references and verification placeholders).
+
+#### PA3 — Record 5: UI Prototype and Frontend Design Consistency Consultation
+- **Access log:** 14 November 2026 (UTC+7; exact session times not retained).
+- **Purpose:** To clarify the PA3 UI prototype requirement and assess whether use-case screenshots should match the frontend team's Figma design.
+- **Original prompt excerpts:**
+  - “prototype có phải là UI đã được design lấy từ team frontend lúc design giao diện cho app ko”
+  - “nếu tôi gửi bạn link figma frontend của nhóm tôi, bạn có thể sửa lại toàn bộ screenshot ở các file ko”
+- **AI Output Summary:** Provided guidance on the difference between prototypes and implemented UI and the importance of keeping specification screenshots consistent with the team's design. This was consultation and planning; it did not establish that screenshots were already replaced.
+- **Human Contribution/Review:** I identified a mismatch between current screenshots and the frontend design and shared the actual Figma reference. Screenshot updates and final visual verification remained pending.
+- **Evidence:** 14 November ChatGPT conversation; frontend Figma reference supplied in that conversation.
+
+---
+
+### Phase 4 (PA4 — November 2026): Original Records
+
+
+Performed by: Lê Đức Thịnh \| Edited by: Lê Đức Thịnh
+
+**1. AI Usage Declaration**
+
+Member: Lê Đức Thịnh  
+Did this member use AI tools during the PA4 work period? Yes.  
+Scope: Sprint 4 AI work allocation, AI-SWE implementation planning, debugging support, frontend chatbox integration planning, and PA4 documentation preparation.  
+Tool/model/platform: OpenAI ChatGPT, web interface. Exact model/version for the historical sessions is not verified. Coding-agent execution details and model information should be added from the original agent sessions if applicable.
+
+**2. Detailed AI Usage Logs**
+
+#### PA4 — Record 1: Sprint 4 Planning and AI Task Allocation
+
+Access log: 21 November 2026 (UTC+7).  
+Purpose: To organize remaining AI work and divide responsibilities between the two AI team members.  
+Original prompt excerpt: “Hiện tôi là team lead AI nên giờ tôi cần viết task và chia ra cho tôi và Gia là 2 thành viên.”  
+AI Output Summary: Suggested a task breakdown based on the existing Jira issues and project context. The proposed allocation covered Agent–Backend integration, Chat API implementation, and real-product scenario validation (SWE-165/166/167), and Recommendation System integration and testing (SWE-162/163/164). It also clarified the distinction between AI service implementation and frontend chatbox integration.  
+Human Contribution/Review: I specified the team roles, requested the task allocation in Google Docs before changing Jira, and asked for shorter task descriptions. I pointed out that Gia had already implemented the recommendation baseline and should not review his own work.  
+Evidence: ChatGPT conversation “Chia task Sprint 4”; PA4 overview and AI Team task allocation in the team document.
+
+#### PA4 — Record 2: AI-SWE Repository Review and Implementation Planning
+
+Access log: 24–25 November 2026 (UTC+7).  
+Purpose: To identify remaining AI tasks, prioritize implementation, and prepare focused prompts for a coding agent.  
+Original prompt excerpt: “Bạn có thể giúp tôi check code trên github của repo SWE-AI, rồi sau đó giúp tôi tạo prompt để có thể làm các task được ko. Cố gắng chia nhỏ prompt để làm.”  
+AI Output Summary: Proposed a sequence of small implementation tasks for the Chat API, Backend integration, and validation against real product scenarios. The guidance discussed when Spec Kit was appropriate and separated AI implementation from frontend integration. Prompts included verification steps rather than treating generated code as automatically complete.  
+Human Contribution/Review: I identified the relevant repositories and Jira scope, requested AI tasks as the first priority, and directed the work to be split into manageable steps. I considered whether Spec Kit was needed for the remaining work.  
+Evidence: ChatGPT conversation “Kiểm tra task Jira”; AI-SWE repository (https\://github.com/Adiff-git/AI-SWE); Jira SWE-165, SWE-166 and SWE-167. These references identify the work scope, not proof of completed implementation.
+
+#### PA4 — Record 3: Implementation Follow-up and Debugging
+
+Access log: 24–27 November 2026 (UTC+7; related follow-up conversation).  
+Purpose: To decide how to handle an issue encountered while following the implementation prompt sequence.  
+Original prompt excerpt: “Tôi bị như thế này sau prompt 2 có nên nói agent sửa lỗi luôn ko, hay tiếp tục với prompt 3”.  
+AI Output Summary: The interaction was used to assess whether the encountered issue should be resolved before continuing dependent implementation tasks. The original screenshot and coding-agent output are the appropriate evidence for the specific error and any subsequent fix.  
+Human Contribution/Review: I supplied a screenshot of the encountered issue and asked how to proceed. Successful fixes and test results are not asserted in this record without the original execution evidence.  
+Evidence: ChatGPT conversation “Kiểm tra task Jira”, follow-up screenshot after Prompt 2\.
+
+#### PA4 — Record 4: Frontend Chatbox Integration and Branch Preparation
+
+Access log: 27 November 2026 (UTC+7).  
+Purpose: To prepare the latest frontend code before integrating the chatbox with the AI-related API.  
+Original prompt excerpt: “Hiện tại bên repo Frontend thì đang chưa có code mới nhất trên main mà ở trên nhánh khác, giúp tôi lệnh check code fetch code các nhánh khác về và check. Sau đó mới làm prompt 8 và 9”.  
+AI Output Summary: Provided Git workflow guidance for inspecting remote branches before continuing integration. The proposed approach was to account for newer feature-branch changes rather than assume main contained all current frontend code.  
+Human Contribution/Review: I identified that the latest frontend implementation was not on main and required the branch inspection step before the remaining integration prompts. I retained responsibility for executing the Git commands, resolving conflicts if needed, and verifying the integrated frontend.  
+Evidence: ChatGPT conversation “Kiểm tra task Jira”; Frontend-SWE repository (https\://github.com/Adiff-git/Frontend-SWE). Branch integration and runtime results remain subject to verification.
+
+#### PA4 — Record 5: PA4 Documentation and Submission Evidence Review
+
+Access log: 27 November 2026 (UTC+7).  
+Purpose: To review the PA4 documentation assignments, identify missing evidence, and prepare my personal AI usage declaration.  
+Original prompt excerpts: “Tôi cần bạn giúp tôi check công việc viết doc cho PA4”; “Ok phần AI Usage report này thì bây giờ làm đi, viết phần của tôi trước”.  
+AI Output Summary: Reviewed the PA4 Google Docs sections, identified incomplete or unverified deliverables, proposed a prioritized checklist, and drafted this personal usage report from available conversation history. It also suggested Git log export commands and submission checks.  
+Human Contribution/Review: I raised the missing Git log issue from PA3, selected the order of work, and requested that Git logs be exported near the submission deadline. I am responsible for confirming this declaration and checking the final evidence.  
+Evidence: ChatGPT PA4 documentation review and AI usage report conversation; PA4 tabs in the team document.
+
+**3. Evidence and Review Notes**
+
+The records summarize AI assistance actually evidenced in the available project conversations. They do not establish that all proposed code changes were implemented, merged, or tested. Exact historical model versions, complete agent prompts/outputs, commit references, and execution results should be supplemented from original sessions where available. Final member confirmation and independent team review are pending.
 
 ---
 
