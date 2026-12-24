@@ -1,0 +1,120 @@
+# Electronics Store E-commerce Website — Chạm Tech
+
+# FG-07 \-- 063 \-- Request VNPay Order Cancellation
+
+Version 1.0 — PA5
+
+# Revision History
+
+19/Dec/26 \| 1.0 \| Initial PA5 specification aligned with current Backend and PA5 Model \| Trịnh Văn Thành (AI-assisted)
+
+# Use-Case Name
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+UC-063 — Request VNPay Order Cancellation
+
+## Brief Description
+
+Customer requests cancellation of a confirmed paid VNPay order. Administrator review determines cancellation and wallet credit; submitting a request alone does not cancel or refund.
+
+Functional group: FG-07 — Order Management
+
+Actor(s): Customer; Administrator (review)
+
+Priority: Core / Concrete specialization of UC-041
+
+PA5 implementation status: Backend request/review/refund-to-points implementation and frontend clients available; runtime verification pending.
+
+# Flow of Events
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Basic Flow
+
+1\. Customer opens owned CONFIRMED VNPay order and chooses Request Cancellation.
+
+2\. Customer supplies nonblank reason (up to 500 Unicode code points after normalization) and confirms request.
+
+3\. Send POST /api/me/orders/{orderId}/cancel. Backend locks owned order, checks paid-method/state and existing request.
+
+4\. Backend creates or returns the open REQUESTED cancellation request and returns 202; order remains CONFIRMED until eligible approval.
+
+5\. Customer reads latest cancellation request/credited amount via GET /api/me/orders/{orderId}.
+
+6\. Administrator reviews list/detail and approves or rejects through UC-044.
+
+7\. On eligible approval, Backend atomically cancels order, releases applicable reservations, credits total qualifying cash payable and used points to points wallet once, records REFUNDED and admin audit.
+
+8\. On rejection Backend records REJECTED and preserves order state. Customer can submit a new request if still eligible.
+
+## Alternative Flows
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Input validation and business-rule alternatives
+
+A1. Missing or blank reason/invalid input: reject 400\.
+
+A2. Not CONFIRMED for new request or other conflicting state: 409; unknown/foreign order: 404\.
+
+A3. Duplicate submission when request open: 202 same request; approved/refunded replay: 200 recorded request.
+
+A4. Duplicate approval/rejection: recorded compatible decision; conflicting review returns 409\.
+
+## Additional outcomes and service failures
+
+A5. Open request blocks conflicting fulfillment advancement/completion; resolve request before those transitions.
+
+A6. Auth/network error: reload order detail to determine actual request/credit; never infer refund from 202\.
+
+A7. No standalone return/partial refund or direct VNPay transfer; points credit is internal only.
+
+# Special Requirements
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Use-case quality and integrity constraints
+
+• Lock order then request/resources and wallet according to service; one approved credit per order, no duplicate stock release.
+
+• Order status remains CONFIRMED during open request; REQUESTED, REJECTED and REFUNDED are independent request states.
+
+• Refund-to-points is not a gateway refund; admin review and audit are required for customer-request flow.
+
+# Preconditions
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Conditions that must hold
+
+• Authenticated Customer owns a VNPay order; CONFIRMED for a new request and valid nonblank reason; eligible admin for review.
+
+# Postconditions
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Success and failure states
+
+• Open request: 202, no cancellation/credit yet. Approved: order CANCELLED, request REFUNDED and one qualifying wallet credit. Rejection: REJECTED without credit.
+
+# Extension Points
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Related use cases and scope
+
+Specializes UC-041; related UC-039/040, UC-028 and UC-044. Supersedes standalone UC-043 for this supported scenario.
+
+Implementation evidence: Backend-SWE main, commit 6072c1e (reviewed 23 December 2026); Frontend-SWE main, commit 7314188\. Code inspection and UI screenshots do not establish passed acceptance tests or reviewer approval.
+
+Source code:
+
+[order/controller/OrderController.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/OrderController.java)
+
+[order/controller/admin/AdminCancellationRequestController.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/admin/AdminCancellationRequestController.java)
+
+[order/service/impl/OrderCancellationServiceImpl.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderCancellationServiceImpl.java)
+
+PA5 Use-Case Model
+

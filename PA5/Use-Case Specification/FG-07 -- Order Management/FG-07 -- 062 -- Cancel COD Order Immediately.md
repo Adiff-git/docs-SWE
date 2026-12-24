@@ -1,0 +1,112 @@
+# Electronics Store E-commerce Website — Chạm Tech
+
+# FG-07 \-- 062 \-- Cancel COD Order Immediately
+
+Version 1.0 — PA5
+
+# Revision History
+
+19/Dec/26 \| 1.0 \| Initial PA5 specification aligned with current Backend and PA5 Model \| Trịnh Văn Thành (AI-assisted)
+
+# Use-Case Name
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+UC-062 — Cancel COD Order Immediately
+
+## Brief Description
+
+Customer directly cancels an eligible COD order without requiring administrator review.
+
+Functional group: FG-07 — Order Management
+
+Actor(s): Customer
+
+Priority: Core / Concrete specialization of UC-041
+
+PA5 implementation status: Backend immediate COD cancellation and frontend cancellation client implemented; runtime verification pending.
+
+# Flow of Events
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Basic Flow
+
+1\. Customer opens owned COD order detail (UC-039) and sees eligibility based on PENDING or CONFIRMED state.
+
+2\. Customer chooses Cancel Order, optionally provides reason and confirms.
+
+3\. System sends POST /api/me/orders/{orderId}/cancel with optional reason.
+
+4\. Backend validates reason, ownership and current state under transaction/lock, applies immediate cancellation, releases applicable managed reservations, returns points spent on order if applicable and records cancellation timestamp/reason.
+
+5\. Backend returns 204\. Frontend reloads detail and displays confirmed CANCELLED state.
+
+6\. Valid replay for already CANCELLED COD order returns 204 without a second stock release or points credit.
+
+## Alternative Flows
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Input validation and business-rule alternatives
+
+A1. Order is SHIPPING, COMPLETED, FAILED or otherwise ineligible: 409; preserve state.
+
+A2. Unknown or foreign order: 404; no disclosure.
+
+A3. Malformed or excessively long reason: reject per backend validation.
+
+A4. Concurrent state change: recheck under lock, return actual conflict or valid recorded outcome.
+
+## Additional outcomes and service failures
+
+A5. Authentication/authorization failure or lost response: retrieve authoritative owned detail before claiming cancelled.
+
+A6. VNPay order uses UC-063, not immediate cancellation.
+
+# Special Requirements
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Use-case quality and integrity constraints
+
+• Cancellation reason optional, max 500 Unicode code points after normalization; no duplicate resource release or points ledger credit.
+
+• Do not claim cash was refunded to an original payment instrument. COD payment and inventory follow persisted state.
+
+# Preconditions
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Conditions that must hold
+
+• Authenticated Customer owns COD order; PENDING or CONFIRMED for new cancel; valid CANCELLED replay permitted.
+
+# Postconditions
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Success and failure states
+
+• Order CANCELLED, managed reservation released once, spent points credited where applicable; 204/no body. Failed action has no unsupported side effect.
+
+# Extension Points
+
+Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Pending \| Edited by: ChatGPT (on behalf of Trịnh Văn Thành)
+
+## Related use cases and scope
+
+Specializes UC-041; extends order detail via UC-039; related UC-037 and UC-044.
+
+Implementation evidence: Backend-SWE main, commit 6072c1e (reviewed 23 December 2026); Frontend-SWE main, commit 7314188\. Code inspection and UI screenshots do not establish passed acceptance tests or reviewer approval.
+
+Source code:
+
+[order/controller/OrderController.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/OrderController.java)
+
+[order/service/impl/OrderCancellationServiceImpl.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderCancellationServiceImpl.java)
+
+[order/service/impl/OrderServiceImpl.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderServiceImpl.java)
+
+PA5 Use-Case Model
+
