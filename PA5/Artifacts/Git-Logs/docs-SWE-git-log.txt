@@ -1,3 +1,853 @@
+c3c5a80 | 2026-12-25 | Nguyen Hoang Gia | docs(PA5): add PA5 weekly report, expand live test cases to 131 (5 UCs >=10), restore AI tools usage reflection, and clean minor format issues
+ PA5/PA5.md                                         |   6 +-
+ PA5/PA5.pdf                                        | Bin 84665 -> 171365 bytes
+ PA5/Reflective Report/Reflective-Report.md         |  21 ++-
+ PA5/Reflective Report/Reflective-Report.pdf        | Bin 132306 -> 145950 bytes
+ PA5/Test Cases/Test-Cases.md                       |  48 +++++--
+ PA5/Test Cases/Test-Cases.pdf                      | Bin 1013428 -> 1164534 bytes
+ PA5/Test Cases/Test-Report.md                      |  30 ++--
+ PA5/Test Cases/Test-Report.pdf                     | Bin 432050 -> 438501 bytes
+ PA5/Test Plan/Test-Plan.md                         |  18 +--
+ PA5/Test Plan/Test-Plan.pdf                        | Bin 435537 -> 438641 bytes
+ .../FG-05 -- 025 -- Checkout.md                    |   2 +-
+ .../FG-05 -- 026 -- Place Order.md                 |   2 +-
+ .../FG-05 -- 027 -- Make Payment.md                |   2 +-
+ .../FG-05 -- 028 -- View Payment Status.md         |   2 +-
+ .../FG-05 -- 061 -- Redeem Points.md               |   2 +-
+ .../FG-06 -- 030 -- View Product Sales Overview.md |   2 +-
+ .../FG-06 -- 031 -- Manage Products.md             |   2 +-
+ .../FG-06 -- 032 -- Manage Product Categories.md   |   2 +-
+ .../FG-06 -- 033 -- Manage Product Brands.md       |   2 +-
+ ...6 -- 034 -- Manage Product Variants & Prices.md |   2 +-
+ .../FG-06 -- 035 -- Manage Product Images.md       |   2 +-
+ ...G-06 -- 036 -- Manage Product Specifications.md |   2 +-
+ .../FG-06 -- 037 -- Manage Product Stock.md        |   2 +-
+ .../FG-06 -- 038 -- Import Product Data.md         |   2 +-
+ ...FG-07 -- 039 -- View Order History & Details.md |   2 +-
+ .../FG-07 -- 040 -- Track Order Status.md          |   2 +-
+ .../FG-07 -- 041 -- Cancel Order.md                |   2 +-
+ .../FG-07 -- 042 -- Request Return.md              |   2 +-
+ .../FG-07 -- 043 -- Request Refund.md              |   2 +-
+ .../FG-07 -- 044 -- Process Customer Orders.md     |   2 +-
+ ...FG-07 -- 062 -- Cancel COD Order Immediately.md |   2 +-
+ ...7 -- 063 -- Request VNPay Order Cancellation.md |   2 +-
+ PA5/Weekly Reports/PA2-Weekly-Report.md            |   2 +-
+ PA5/Weekly Reports/PA2-Weekly-Report.pdf           | Bin 51072 -> 121251 bytes
+ PA5/Weekly Reports/PA3-Weekly-Reports.md           |  19 ++-
+ PA5/Weekly Reports/PA3-Weekly-Reports.pdf          | Bin 580829 -> 1454607 bytes
+ PA5/Weekly Reports/PA5-Weekly-Report.md            | 158 +++++++++++++++++++++
+ PA5/Weekly Reports/PA5-Weekly-Report.pdf           | Bin 0 -> 660802 bytes
+ 38 files changed, 278 insertions(+), 68 deletions(-)
+
+cd2fc0c | 2026-12-25 | DerZz | docs(pa5): normalize UC specs, fix cross-document inconsistencies, collect missing deliverables
+ PA5/Changes/Changes.md                             |   9 +-
+ PA5/Changes/Changes.pdf                            | Bin 163092 -> 132691 bytes
+ PA5/Demo/Video-Demo.md                             |  15 ++
+ PA5/Demo/Video-Demo.pdf                            | Bin 0 -> 32408 bytes
+ PA5/PA5.md                                         |   4 +
+ PA5/PA5.pdf                                        | Bin 158272 -> 84665 bytes
+ PA5/Project Proposal/Project-Proposal.md           |   2 +-
+ PA5/Project Proposal/Project-Proposal.pdf          | Bin 151460 -> 96856 bytes
+ .../Spec-Kit-Training-Evidence.md                  |  74 +++++++++
+ .../Spec-Kit-Training-Evidence.pdf                 | Bin 0 -> 124533 bytes
+ .../System-Context-Diagram.md                      |   2 +-
+ .../System-Context-Diagram.pdf                     | Bin 285499 -> 127253 bytes
+ PA5/Use-Case Model/Use-Case Model.md               |  13 +-
+ PA5/Use-Case Model/Use-Case Model.pdf              | Bin 2314012 -> 653866 bytes
+ .../FG-01 -- 001 -- Register Account.md            |  22 ++-
+ .../FG-01 -- 001 -- Register Account.pdf           | Bin 977348 -> 146228 bytes
+ .../FG-01 -- 002 -- Login.md                       |  21 ++-
+ .../FG-01 -- 002 -- Login.pdf                      | Bin 1035750 -> 132864 bytes
+ .../FG-01 -- 003 -- Logout.md                      |  21 ++-
+ .../FG-01 -- 003 -- Logout.pdf                     | Bin 968866 -> 132644 bytes
+ .../FG-01 -- 004 -- Verify Email.md                |  22 ++-
+ .../FG-01 -- 004 -- Verify Email.pdf               | Bin 961054 -> 148932 bytes
+ .../FG-01 -- 005 -- Reset Password.md              |  21 ++-
+ .../FG-01 -- 005 -- Reset Password.pdf             | Bin 1104364 -> 132500 bytes
+ .../FG-01 -- 006 -- Change Password.md             |  21 ++-
+ .../FG-01 -- 006 -- Change Password.pdf            | Bin 817844 -> 74860 bytes
+ .../FG-01 -- 007 -- Login with Google.md           |  21 ++-
+ .../FG-01 -- 007 -- Login with Google.pdf          | Bin 933600 -> 114302 bytes
+ .../FG-02 -- 009 -- Manage Profile.md              |  21 ++-
+ .../FG-02 -- 009 -- Manage Profile.pdf             | Bin 1293729 -> 141010 bytes
+ .../FG-02 -- 010 -- Manage Shipping Addresses.md   |  21 ++-
+ .../FG-02 -- 010 -- Manage Shipping Addresses.pdf  | Bin 1721927 -> 225877 bytes
+ .../FG-02 -- 011 -- Delete Account.md              |  21 ++-
+ .../FG-02 -- 011 -- Delete Account.pdf             | Bin 622336 -> 61696 bytes
+ .../FG-03 -- 012 -- Browse Product Catalog.md      |  21 ++-
+ .../FG-03 -- 012 -- Browse Product Catalog.pdf     | Bin 1939725 -> 306402 bytes
+ .../FG-03 -- 013 -- Search Products.md             |  21 ++-
+ .../FG-03 -- 013 -- Search Products.pdf            | Bin 1349747 -> 160109 bytes
+ .../FG-03 -- 014 -- Filter & Sort Products.md      |  21 ++-
+ .../FG-03 -- 014 -- Filter & Sort Products.pdf     | Bin 1470402 -> 180387 bytes
+ .../FG-03 -- 015 -- View Product Details.md        |  21 ++-
+ .../FG-03 -- 015 -- View Product Details.pdf       | Bin 1648252 -> 212505 bytes
+ .../FG-03 -- 016 -- Compare Products.md            |  21 ++-
+ .../FG-03 -- 016 -- Compare Products.pdf           | Bin 1091980 -> 100581 bytes
+ .../FG-03 -- 017 -- View Product Promotions.md     |  21 ++-
+ .../FG-03 -- 017 -- View Product Promotions.pdf    | Bin 1567824 -> 238983 bytes
+ ...G-03 -- 018 -- View Recently Viewed Products.md |  21 ++-
+ ...-03 -- 018 -- View Recently Viewed Products.pdf | Bin 1059488 -> 108505 bytes
+ ...G-03 -- 019 -- View Homepage Recommendations.md |  21 ++-
+ ...-03 -- 019 -- View Homepage Recommendations.pdf | Bin 1145010 -> 138276 bytes
+ ... -- 020 -- View Personalized Recommendations.md |  20 ++-
+ ...-- 020 -- View Personalized Recommendations.pdf | Bin 1330973 -> 214261 bytes
+ .../FG-04 -- 023 -- Manage Shopping Cart.md        |  21 ++-
+ .../FG-04 -- 023 -- Manage Shopping Cart.pdf       | Bin 1336297 -> 80099 bytes
+ .../FG-04 -- 024 -- Apply Discount Code.md         |  26 +--
+ .../FG-04 -- 024 -- Apply Discount Code.pdf        | Bin 598249 -> 56462 bytes
+ .../FG-04 -- 060 -- Manage Cart Voucher.md         |  22 ++-
+ .../FG-04 -- 060 -- Manage Cart Voucher.pdf        | Bin 1456713 -> 175199 bytes
+ .../FG-05 -- 025 -- Checkout.md                    | 171 +++++++++-----------
+ .../FG-05 -- 025 -- Checkout.pdf                   | Bin 454120 -> 259963 bytes
+ .../FG-05 -- 026 -- Place Order.md                 | 163 ++++++++-----------
+ .../FG-05 -- 026 -- Place Order.pdf                | Bin 352708 -> 281859 bytes
+ .../FG-05 -- 027 -- Make Payment.md                | 163 ++++++++-----------
+ .../FG-05 -- 027 -- Make Payment.pdf               | Bin 330345 -> 131947 bytes
+ .../FG-05 -- 028 -- View Payment Status.md         | 157 ++++++++----------
+ .../FG-05 -- 028 -- View Payment Status.pdf        | Bin 314823 -> 125639 bytes
+ .../FG-05 -- 061 -- Redeem Points.md               |  32 +++-
+ .../FG-05 -- 061 -- Redeem Points.pdf              | Bin 63932 -> 41169 bytes
+ .../FG-06 -- 030 -- View Product Sales Overview.md | 140 +++++++---------
+ ...FG-06 -- 030 -- View Product Sales Overview.pdf | Bin 350695 -> 145636 bytes
+ .../FG-06 -- 031 -- Manage Products.md             | 146 ++++++++---------
+ .../FG-06 -- 031 -- Manage Products.pdf            | Bin 416166 -> 166220 bytes
+ .../FG-06 -- 032 -- Manage Product Categories.md   | 142 +++++++---------
+ .../FG-06 -- 032 -- Manage Product Categories.pdf  | Bin 302504 -> 121973 bytes
+ .../FG-06 -- 033 -- Manage Product Brands.md       | 140 +++++++---------
+ .../FG-06 -- 033 -- Manage Product Brands.pdf      | Bin 302646 -> 123666 bytes
+ ...6 -- 034 -- Manage Product Variants & Prices.md | 144 ++++++++---------
+ ... -- 034 -- Manage Product Variants & Prices.pdf | Bin 281720 -> 104861 bytes
+ .../FG-06 -- 035 -- Manage Product Images.md       | 146 ++++++++---------
+ .../FG-06 -- 035 -- Manage Product Images.pdf      | Bin 247219 -> 79790 bytes
+ ...G-06 -- 036 -- Manage Product Specifications.md | 144 ++++++++---------
+ ...-06 -- 036 -- Manage Product Specifications.pdf | Bin 261656 -> 83548 bytes
+ .../FG-06 -- 037 -- Manage Product Stock.md        | 146 ++++++++---------
+ .../FG-06 -- 037 -- Manage Product Stock.pdf       | Bin 352541 -> 176355 bytes
+ .../FG-06 -- 038 -- Import Product Data.md         | 134 +++++++--------
+ .../FG-06 -- 038 -- Import Product Data.pdf        | Bin 237682 -> 72691 bytes
+ ...FG-07 -- 039 -- View Order History & Details.md | 143 +++++++---------
+ ...G-07 -- 039 -- View Order History & Details.pdf | Bin 336421 -> 112861 bytes
+ .../FG-07 -- 040 -- Track Order Status.md          | 140 +++++++---------
+ .../FG-07 -- 040 -- Track Order Status.pdf         | Bin 306549 -> 106288 bytes
+ .../FG-07 -- 041 -- Cancel Order.md                | 142 +++++++---------
+ .../FG-07 -- 041 -- Cancel Order.pdf               | Bin 287824 -> 110269 bytes
+ .../FG-07 -- 042 -- Request Return.md              | 132 +++++++--------
+ .../FG-07 -- 042 -- Request Return.pdf             | Bin 237729 -> 74749 bytes
+ .../FG-07 -- 043 -- Request Refund.md              | 142 +++++++---------
+ .../FG-07 -- 043 -- Request Refund.pdf             | Bin 329662 -> 123518 bytes
+ .../FG-07 -- 044 -- Process Customer Orders.md     | 154 ++++++++----------
+ .../FG-07 -- 044 -- Process Customer Orders.pdf    | Bin 366652 -> 146940 bytes
+ ...FG-07 -- 062 -- Cancel COD Order Immediately.md |  32 +++-
+ ...G-07 -- 062 -- Cancel COD Order Immediately.pdf | Bin 61867 -> 41375 bytes
+ ...7 -- 063 -- Request VNPay Order Cancellation.md |  32 +++-
+ ... -- 063 -- Request VNPay Order Cancellation.pdf | Bin 66449 -> 42884 bytes
+ ...-08 -- 045 -- View Product Reviews & Ratings.md |  26 ++-
+ ...08 -- 045 -- View Product Reviews & Ratings.pdf | Bin 181451 -> 138939 bytes
+ ...8 -- 046 -- Manage Product Reviews & Ratings.md |  26 ++-
+ ... -- 046 -- Manage Product Reviews & Ratings.pdf | Bin 190648 -> 243206 bytes
+ .../FG-08 -- 064 -- View My Reviews & Comments.md  |  26 ++-
+ .../FG-08 -- 064 -- View My Reviews & Comments.pdf | Bin 213187 -> 209585 bytes
+ ... -- Manage Store Settings & Homepage Content.md |  26 ++-
+ ...-- Manage Store Settings & Homepage Content.pdf | Bin 208105 -> 201865 bytes
+ .../FG-09 -- 048 -- Manage Customer Accounts.md    |  26 ++-
+ .../FG-09 -- 048 -- Manage Customer Accounts.pdf   | Bin 224733 -> 221348 bytes
+ ...FG-09 -- 049 -- Manage Promotions & Vouchers.md |  26 ++-
+ ...G-09 -- 049 -- Manage Promotions & Vouchers.pdf | Bin 228301 -> 228560 bytes
+ .../FG-09 -- 051 -- View Sales Statistics.md       |  26 ++-
+ .../FG-09 -- 051 -- View Sales Statistics.pdf      | Bin 216740 -> 218014 bytes
+ .../FG-10 -- 052 -- Chat with AI Assistant.md      |  26 ++-
+ .../FG-10 -- 052 -- Chat with AI Assistant.pdf     | Bin 330634 -> 311579 bytes
+ ...53 -- Search Products Using Natural Language.md |  26 ++-
+ ...3 -- Search Products Using Natural Language.pdf | Bin 223678 -> 189897 bytes
+ ...-10 -- 054 -- Get AI Product Recommendations.md |  26 ++-
+ ...10 -- 054 -- Get AI Product Recommendations.pdf | Bin 225164 -> 192681 bytes
+ .../FG-10 -- 055 -- Compare Products Using AI.md   |  26 ++-
+ .../FG-10 -- 055 -- Compare Products Using AI.pdf  | Bin 225457 -> 186689 bytes
+ .../FG-10 -- 056 -- Manage Shopping Cart via AI.md |  26 ++-
+ ...FG-10 -- 056 -- Manage Shopping Cart via AI.pdf | Bin 239290 -> 200786 bytes
+ .../FG-10 -- 057 -- Prepare Checkout via AI.md     |  26 ++-
+ .../FG-10 -- 057 -- Prepare Checkout via AI.pdf    | Bin 230591 -> 191453 bytes
+ .../FG-10 -- 058 -- Ask AI About Order Status.md   |  26 ++-
+ .../FG-10 -- 058 -- Ask AI About Order Status.pdf  | Bin 212934 -> 203373 bytes
+ PA5/Vision/Vision.md                               |   6 +-
+ PA5/Vision/Vision.pdf                              | Bin 375922 -> 154478 bytes
+ PA5/Weekly Reports/PA1-Weekly-Report.md            | 180 +++++++++++++++++++++
+ PA5/Weekly Reports/PA1-Weekly-Report.pdf           | Bin 0 -> 131659 bytes
+ PA5/Weekly Reports/PA2-Sprint-Planning-Report.md   |  58 +++++++
+ PA5/Weekly Reports/PA2-Sprint-Planning-Report.pdf  | Bin 0 -> 91560 bytes
+ PA5/Weekly Reports/PA2-Sprint-Review-Report.md     |  59 +++++++
+ PA5/Weekly Reports/PA2-Sprint-Review-Report.pdf    | Bin 0 -> 79306 bytes
+ PA5/Weekly Reports/PA2-Weekly-Report.md            | 164 +++++++++++++++++++
+ PA5/Weekly Reports/PA2-Weekly-Report.pdf           | Bin 0 -> 51072 bytes
+ PA5/Weekly Reports/PA3-Weekly-Reports.md           | 127 +++++++++++++++
+ PA5/Weekly Reports/PA3-Weekly-Reports.pdf          | Bin 0 -> 580829 bytes
+ PA5/Weekly Reports/PA4-Weekly-Report.md            | 109 +++++++++++++
+ PA5/Weekly Reports/PA4-Weekly-Report.pdf           | Bin 0 -> 202681 bytes
+ 144 files changed, 2714 insertions(+), 1826 deletions(-)
+
+d3b3e78 | 2026-12-25 | Nguyen Hoang Gia | docs(pa5): add PA1 baseline docs, full Spec Kit artifacts, Changes.md, fix links/PDFs & refresh Git logs
+ PA5/Artifacts/Git-Logs/Frontend-SWE-git-log.txt    |   425 +-
+ PA5/Artifacts/Git-Logs/docs-SWE-git-log.txt        |  1894 +-
+ PA5/Artifacts/Spec-Kit-Inventory.md                |    10 +-
+ PA5/Artifacts/Spec-Kit-Inventory.pdf               |   Bin 619060 -> 620255 bytes
+ PA5/Artifacts/Spec-Kit/AI-SWE/specify/.gitignore   |    14 +
+ .../Spec-Kit/AI-SWE/specify/init-options.json      |    10 +
+ .../Spec-Kit/AI-SWE/specify/integration.json       |    15 +
+ .../specify/integrations/codex.manifest.json       |    17 +
+ .../specify/integrations/speckit.manifest.json     |    19 +
+ .../specify/memory/.constitution-template.json     |     4 +
+ .../Spec-Kit/AI-SWE/specify/memory/constitution.md |    94 +
+ .../specify/scripts/bash/check-prerequisites.sh    |   249 +
+ .../Spec-Kit/AI-SWE/specify/scripts/bash/common.sh |   942 +
+ .../specify/scripts/bash/create-new-feature.sh     |   504 +
+ .../specify/scripts/bash/resolve-template.sh       |    57 +
+ .../AI-SWE/specify/scripts/bash/setup-plan.sh      |    89 +
+ .../AI-SWE/specify/scripts/bash/setup-tasks.sh     |    94 +
+ .../AI-SWE/specify/templates/checklist-template.md |    45 +
+ .../specify/templates/constitution-template.md     |    50 +
+ .../AI-SWE/specify/templates/plan-template.md      |   113 +
+ .../AI-SWE/specify/templates/spec-template.md      |   131 +
+ .../AI-SWE/specify/templates/tasks-template.md     |   252 +
+ .../AI-SWE/specify/workflows/speckit/workflow.yml  |    74 +
+ .../specify/workflows/workflow-registry.json       |    13 +
+ .../Spec-Kit/Backend-SWE/specify/.gitignore        |    14 +
+ .../Spec-Kit/Backend-SWE/specify/init-options.json |    10 +
+ .../Spec-Kit/Backend-SWE/specify/integration.json  |    15 +
+ .../specify/integrations/codex.manifest.json       |    17 +
+ .../specify/integrations/speckit.manifest.json     |    25 +
+ .../specify/memory/.constitution-template.json     |     4 +
+ .../Backend-SWE/specify/memory/constitution.md     |   507 +
+ .../specify/scripts/bash/check-prerequisites.sh    |   249 +
+ .../Backend-SWE/specify/scripts/bash/common.sh     |   942 +
+ .../specify/scripts/bash/create-new-feature.sh     |   504 +
+ .../specify/scripts/bash/resolve-template.sh       |    57 +
+ .../Backend-SWE/specify/scripts/bash/setup-plan.sh |    89 +
+ .../specify/scripts/bash/setup-tasks.sh            |    94 +
+ .../scripts/powershell/check-prerequisites.ps1     |   194 +
+ .../specify/scripts/powershell/common.ps1          |   813 +
+ .../scripts/powershell/create-new-feature.ps1      |   357 +
+ .../scripts/powershell/resolve-template.ps1        |    38 +
+ .../specify/scripts/powershell/setup-plan.ps1      |    90 +
+ .../specify/scripts/powershell/setup-tasks.ps1     |    93 +
+ .../specify/templates/checklist-template.md        |    45 +
+ .../specify/templates/constitution-template.md     |    50 +
+ .../Backend-SWE/specify/templates/plan-template.md |   113 +
+ .../Backend-SWE/specify/templates/spec-template.md |   131 +
+ .../specify/templates/tasks-template.md            |   252 +
+ .../specify/workflows/speckit/workflow.yml         |    74 +
+ .../specify/workflows/workflow-registry.json       |    13 +
+ .../001-product-catalog/checklists/requirements.md |    37 +
+ .../001-product-catalog/contracts/openapi.yaml     |   305 +
+ .../specs/001-product-catalog/data-model.md        |    54 +
+ .../Backend-SWE/specs/001-product-catalog/plan.md  |   146 +
+ .../specs/001-product-catalog/quickstart.md        |   147 +
+ .../specs/001-product-catalog/research.md          |    68 +
+ .../Backend-SWE/specs/001-product-catalog/spec.md  |   232 +
+ .../Backend-SWE/specs/001-product-catalog/tasks.md |   245 +
+ .../specs/001-product-catalog/upload-handoff.md    |    38 +
+ .../checklists/profiles-addresses.md               |   122 +
+ .../checklists/requirements.md                     |    61 +
+ .../contracts/engineering.md                       |   121 +
+ .../001-user-profiles-addresses/contracts/http.md  |    93 +
+ .../contracts/integration.md                       |    40 +
+ .../001-user-profiles-addresses/data-model.md      |    67 +
+ .../specs/001-user-profiles-addresses/plan.md      |   158 +
+ .../001-user-profiles-addresses/quickstart.md      |    62 +
+ .../specs/001-user-profiles-addresses/research.md  |    61 +
+ .../specs/001-user-profiles-addresses/spec.md      |   207 +
+ .../specs/001-user-profiles-addresses/tasks.md     |   173 +
+ .../checklists/auth-security.md                    |   101 +
+ .../checklists/requirements.md                     |    41 +
+ .../specs/002-auth-session-tokens/contracts.md     |   100 +
+ .../contracts/domain-services.md                   |    47 +
+ .../002-auth-session-tokens/contracts/http.md      |    49 +
+ .../contracts/transactions.md                      |    48 +
+ .../specs/002-auth-session-tokens/data-model.md    |    72 +
+ .../specs/002-auth-session-tokens/plan.md          |   149 +
+ .../specs/002-auth-session-tokens/quickstart.md    |    79 +
+ .../specs/002-auth-session-tokens/research.md      |    78 +
+ .../specs/002-auth-session-tokens/spec.md          |   215 +
+ .../specs/002-auth-session-tokens/tasks.md         |   205 +
+ .../003-image-storage/checklists/requirements.md   |    41 +
+ .../specs/003-image-storage/checklists/storage.md  |   103 +
+ .../003-image-storage/contracts/configuration.md   |    29 +
+ .../003-image-storage/contracts/consistency.md     |    45 +
+ .../003-image-storage/contracts/domain-services.md |    36 +
+ .../specs/003-image-storage/contracts/http.md      |    38 +
+ .../specs/003-image-storage/data-model.md          |    43 +
+ .../Backend-SWE/specs/003-image-storage/plan.md    |   126 +
+ .../specs/003-image-storage/quickstart.md          |   157 +
+ .../specs/003-image-storage/research.md            |   118 +
+ .../Backend-SWE/specs/003-image-storage/spec.md    |   242 +
+ .../Backend-SWE/specs/003-image-storage/tasks.md   |   211 +
+ .../checklists/requirements.md                     |    48 +
+ .../004-product-wishlist/checklists/wishlist.md    |    95 +
+ .../contracts/domain-integration.md                |    58 +
+ .../004-product-wishlist/contracts/engineering.md  |   133 +
+ .../specs/004-product-wishlist/contracts/http.md   |    51 +
+ .../specs/004-product-wishlist/data-model.md       |    37 +
+ .../implementation-validation.md                   |    63 +
+ .../Backend-SWE/specs/004-product-wishlist/plan.md |   120 +
+ .../specs/004-product-wishlist/quickstart.md       |    86 +
+ .../specs/004-product-wishlist/research.md         |    52 +
+ .../Backend-SWE/specs/004-product-wishlist/spec.md |   177 +
+ .../specs/004-product-wishlist/tasks.md            |   158 +
+ .../specs/005-catalog-data-enhancement/analysis.md |    15 +
+ .../checklists/requirements.md                     |    10 +
+ .../contracts/compatibility.md                     |     2 +
+ .../005-catalog-data-enhancement/data-model.md     |   266 +
+ .../specs/005-catalog-data-enhancement/plan.md     |    19 +
+ .../005-catalog-data-enhancement/quickstart.md     |     2 +
+ .../specs/005-catalog-data-enhancement/research.md |     2 +
+ .../specs/005-catalog-data-enhancement/spec.md     |    66 +
+ .../specs/005-catalog-data-enhancement/tasks.md    |    29 +
+ .../checklists/auth-security.md                    |    83 +
+ .../checklists/requirements.md                     |    34 +
+ .../specs/006-email-google-auth/contracts/http.md  |    69 +
+ .../specs/006-email-google-auth/data-model.md      |    61 +
+ .../specs/006-email-google-auth/plan.md            |    68 +
+ .../specs/006-email-google-auth/quickstart.md      |    91 +
+ .../specs/006-email-google-auth/research.md        |    50 +
+ .../specs/006-email-google-auth/review.md          |    15 +
+ .../specs/006-email-google-auth/spec.md            |   121 +
+ .../specs/006-email-google-auth/tasks.md           |   201 +
+ .../analysis-remediation.md                        |   127 +
+ .../approval-resolution-v2.md                      |   171 +
+ .../checklists/design-quality.md                   |   226 +
+ .../checklists/requirements.md                     |    39 +
+ .../contracts/openapi.yaml                         |   375 +
+ .../contracts/products-search.md                   |    80 +
+ .../cross-repository-audit-v1.md                   |   247 +
+ .../specs/007-product-search-filter/data-model.md  |    69 +
+ .../design-resolutions.md                          |   127 +
+ .../evidence/NormalizationParityProbe.java         |    32 +
+ .../approval-resolution-v2-span-checks.json        |  1008 +
+ .../evidence/approval-resolution-v2.json           |  1191 ++
+ .../evidence/artifact-index-final.json             |   686 +
+ .../evidence/audit-cross-repository-v1.py          |   101 +
+ .../evidence/audit-identifier-vocabulary.py        |    96 +
+ .../evidence/baseline-repository-results.json      |   429 +
+ .../evidence/baseline-repository-verification.md   |    48 +
+ .../007-product-search-filter/evidence/baseline.md |   175 +
+ .../evidence/collect-mvp-evidence.py               |    74 +
+ .../combined-plan-before-materialization.json      |  1587 ++
+ .../evidence/contract-compatibility-proposal.patch |    25 +
+ .../evidence/contract-implementation-validation.md |     7 +
+ .../evidence/contract-partial-results.json         |    75 +
+ .../evidence/contract-restoration-results.json     |    11 +
+ .../evidence/contract-validation.md                |    57 +
+ .../evidence/corpus-review.md                      |     3 +
+ .../evidence/cross-repository-audit-v1.json        | 19548 +++++++++++++++++++
+ .../cross-repository-corpus-candidates-v1.json     |   605 +
+ .../evidence/dependency-validation-final.json      |   507 +
+ .../evidence/deployment-capabilities.md            |     3 +
+ .../search-plans/PLAN-1499-parameters.json.gz      |   Bin 0 -> 261 bytes
+ .../final-artifacts/search-plans/PLAN-1499.json.gz |   Bin 0 -> 9708 bytes
+ .../search-plans/brand-parameters.json.gz          |   Bin 0 -> 281 bytes
+ .../final-artifacts/search-plans/brand.json.gz     |   Bin 0 -> 9135 bytes
+ .../search-plans/combined-parameters.json.gz       |   Bin 0 -> 299 bytes
+ .../final-artifacts/search-plans/combined.json.gz  |   Bin 0 -> 10955 bytes
+ .../search-plans/deep-parameters.json.gz           |   Bin 0 -> 264 bytes
+ .../final-artifacts/search-plans/deep.json.gz      |   Bin 0 -> 10414 bytes
+ .../search-plans/fuzzy-parameters.json.gz          |   Bin 0 -> 244 bytes
+ .../final-artifacts/search-plans/fuzzy.json.gz     |   Bin 0 -> 9853 bytes
+ .../search-plans/legacy-parameters.json.gz         |   Bin 0 -> 177 bytes
+ .../final-artifacts/search-plans/legacy.json.gz    |   Bin 0 -> 4136 bytes
+ .../search-plans/missingresult-parameters.json.gz  |   Bin 0 -> 269 bytes
+ .../search-plans/missingresult.json.gz             |   Bin 0 -> 9545 bytes
+ .../search-plans/partial-parameters.json.gz        |   Bin 0 -> 246 bytes
+ .../final-artifacts/search-plans/partial.json.gz   |   Bin 0 -> 9854 bytes
+ .../search-plans/prefix-parameters.json.gz         |   Bin 0 -> 246 bytes
+ .../final-artifacts/search-plans/prefix.json.gz    |   Bin 0 -> 9833 bytes
+ .../search-plans/scale-1-metadata.json.gz          |   Bin 0 -> 113 bytes
+ .../final-artifacts/search-plans/scale-1.json.gz   |   Bin 0 -> 9544 bytes
+ .../search-plans/scale-20-metadata.json.gz         |   Bin 0 -> 119 bytes
+ .../final-artifacts/search-plans/scale-20.json.gz  |   Bin 0 -> 9601 bytes
+ .../search-plans/scale-5-metadata.json.gz          |   Bin 0 -> 118 bytes
+ .../final-artifacts/search-plans/scale-5.json.gz   |   Bin 0 -> 9533 bytes
+ .../search-plans/short-parameters.json.gz          |   Bin 0 -> 243 bytes
+ .../final-artifacts/search-plans/short.json.gz     |   Bin 0 -> 9835 bytes
+ .../search-plans/sony-alpha-parameters.json.gz     |   Bin 0 -> 277 bytes
+ .../search-plans/sony-alpha.json.gz                |   Bin 0 -> 10247 bytes
+ .../search-plans/sort-parameters.json.gz           |   Bin 0 -> 262 bytes
+ .../final-artifacts/search-plans/sort.json.gz      |   Bin 0 -> 10397 bytes
+ .../source-workload-plans/laptop.json.gz           |   Bin 0 -> 9518 bytes
+ .../source-workload-plans/samsnug.json.gz          |   Bin 0 -> 9540 bytes
+ .../final-artifacts/t015-evidence/fresh.json.gz    |   Bin 0 -> 963 bytes
+ .../t015-evidence/missing-collation.json.gz        |   Bin 0 -> 777 bytes
+ .../t015-evidence/missing-package.json.gz          |   Bin 0 -> 830 bytes
+ .../t015-evidence/missing-privilege.json.gz        |   Bin 0 -> 832 bytes
+ .../t015-evidence/successor-recovery.json.gz       |   Bin 0 -> 1194 bytes
+ .../final-artifacts/t015-evidence/upgrade.json.gz  |   Bin 0 -> 2156 bytes
+ .../t015-evidence/v16-fresh.json.gz                |   Bin 0 -> 1026 bytes
+ .../t015-evidence/v16-upgrade.json.gz              |   Bin 0 -> 1027 bytes
+ .../t015-evidence/v17-fresh.json.gz                |   Bin 0 -> 1052 bytes
+ .../t015-evidence/v17-upgrade.json.gz              |   Bin 0 -> 1055 bytes
+ .../t015-evidence/v18-fresh.json.gz                |   Bin 0 -> 1135 bytes
+ .../t015-evidence/v18-upgrade.json.gz              |   Bin 0 -> 1136 bytes
+ .../t015-evidence/v19-fresh.json.gz                |   Bin 0 -> 1175 bytes
+ .../t015-evidence/v19-upgrade.json.gz              |   Bin 0 -> 1178 bytes
+ .../t015-evidence/v19-upgrade14.json.gz            |   Bin 0 -> 1181 bytes
+ .../t019-evidence/jdbc-calibration.json.gz         |   Bin 0 -> 114 bytes
+ .../t019-evidence/listing-100.json.gz              |   Bin 0 -> 1692 bytes
+ .../t019-evidence/listing-20.json.gz               |   Bin 0 -> 1688 bytes
+ .../t019-evidence/runtime-environment.json.gz      |   Bin 0 -> 697 bytes
+ .../t019-evidence/search-100.json.gz               |   Bin 0 -> 2988 bytes
+ .../t019-evidence/search-20.json.gz                |   Bin 0 -> 2985 bytes
+ .../evidence/foundation-attempts.json              |   126 +
+ .../evidence/foundation-entry.md                   |    27 +
+ .../evidence/foundation-environment.json           |   159 +
+ .../evidence/foundation-jdbc-calibration.json      |     8 +
+ .../evidence/foundation-listing-100.json           |    10 +
+ .../evidence/foundation-listing-20.json            |    10 +
+ .../evidence/foundation-migration-results.json     |   877 +
+ .../foundation-repository-observations.json        |   150 +
+ .../evidence/foundation-results.json               |  1259 ++
+ .../evidence/foundation-results.md                 |    62 +
+ .../evidence/foundation-runtime-environment.json   |   121 +
+ .../evidence/foundation-scope-validation.json      |    45 +
+ .../evidence/foundation-test-output.txt            |  1233 ++
+ ...on-test-output.txt.before-whitespace-cleanup.gz |   Bin 0 -> 12117 bytes
+ .../evidence/fuzzy-calibration-initial.json        |   251 +
+ .../evidence/fuzzy-calibration-v2.json             |     1 +
+ .../evidence/fuzzy-calibration.md                  |     7 +
+ .../evidence/fuzzy-prototype.sql                   |    12 +
+ .../evidence/git-finalization-artifact-index.json  |   930 +
+ .../git-finalization-before-isolated-results.json  |  1428 ++
+ .../evidence/git-finalization-bytecode-proof.json  |     4 +
+ .../evidence/git-finalization-file-review.json     |  1818 ++
+ .../evidence/git-finalization-functional.log.gz    |   Bin 0 -> 70040 bytes
+ ...t-finalization-isolated-source-performance.json |     1 +
+ .../git-finalization-isolated-source.log.gz        |   Bin 0 -> 27731 bytes
+ .../evidence/git-finalization-log-formatting.json  |    35 +
+ .../git-finalization-mixed-revalidation.log.gz     |   Bin 0 -> 55846 bytes
+ .../git-finalization-mixed-source-performance.json |     1 +
+ .../evidence/git-finalization-openapi.log.gz       |   Bin 0 -> 112 bytes
+ .../git-finalization-operation-receipt.json        |    34 +
+ .../git-finalization-postmerge-regression.log.gz   |   Bin 0 -> 23930 bytes
+ .../git-finalization-postmerge-results.json        |    75 +
+ .../git-finalization-review-first-attempt.md       |    36 +
+ .../evidence/git-finalization-review.json          |   129 +
+ .../evidence/git-finalization-review.md            |    45 +
+ .../evidence/handoff-before-policy-revision.md     |    62 +
+ .../007-product-search-filter/evidence/handoff.md  |    72 +
+ .../evidence/identifier-review-cases.json          |   110 +
+ .../evidence/identifier-review-matrix.json         |  4709 +++++
+ .../evidence/identifier-review-matrix.md           |    95 +
+ .../evidence/identifier-review-results.json        |   786 +
+ .../evidence/identifier-scope.md                   |   112 +
+ .../evidence/identifier-vocabulary-proposal.json   |  2603 +++
+ .../evidence/implementation-coverage.md            |    34 +
+ .../evidence/integration-results.md                |    18 +
+ .../evidence/keyword-contract-results.json         |   194 +
+ .../evidence/keyword-contract-test-output.txt      |   201 +
+ ...ct-test-output.txt.before-whitespace-cleanup.gz |   Bin 0 -> 3359 bytes
+ .../evidence/keyword-contract-verification.md      |    43 +
+ .../keyword-foundation-regression-output.txt       |   129 +
+ ...ression-output.txt.before-whitespace-cleanup.gz |   Bin 0 -> 2421 bytes
+ .../keyword-foundation-regression-results.json     |   255 +
+ .../evidence/keyword-service-results.json          |    71 +
+ .../evidence/keyword-service-test-output.txt       |    54 +
+ ...ce-test-output.txt.before-whitespace-cleanup.gz |   Bin 0 -> 1480 bytes
+ .../evidence/keyword-service-verification.md       |    36 +
+ .../evidence/keyword-test-scope-validation.json    |    66 +
+ .../evidence/listing-integration-results.json      |   140 +
+ .../evidence/listing-integration-test.log          |   133 +
+ .../evidence/listing-integration-verification.md   |    33 +
+ .../evidence/local-data-policy-audit.json          |  1464 ++
+ .../evidence/migration-recovery-results.md         |     7 +
+ .../evidence/mission-baseline.json                 |  2289 +++
+ .../evidence/mission-file-baseline.json            |     1 +
+ .../evidence/normalization-parity-inputs.json      |    55 +
+ .../evidence/normalization-parity-results.json     |  1774 ++
+ .../evidence/normalization-prototype.sql           |    82 +
+ .../evidence/normalization-verification.md         |    37 +
+ ...openapi-capability-results-pre-restoration.json |   432 +
+ .../evidence/openapi-capability-results.json       |   676 +
+ .../evidence/openapi-semantic-verification.json    |   264 +
+ .../evidence/openapi-validator-proposal.json       |    34 +
+ .../evidence/parser-listing-results.json           |   176 +
+ .../evidence/parser-listing-verification.md        |    35 +
+ .../evidence/performance-before-prefilter.json     |     1 +
+ .../evidence/performance-final.json                |     1 +
+ .../performance-policy-final-test-results.json     |  4734 +++++
+ .../performance-policy-functional-results.json     |  4673 +++++
+ .../evidence/performance-policy-functional.log.gz  |   Bin 0 -> 70035 bytes
+ .../evidence/performance-policy-investigation.md   |    25 +
+ .../performance-policy-migration-receipts.json     |  2993 +++
+ .../evidence/performance-policy-openapi.log.gz     |   Bin 0 -> 112 bytes
+ .../performance-policy-plan-comparison.json        |    17 +
+ .../evidence/performance-policy-preservation.json  |    22 +
+ .../performance-policy-run1-plan-laptop.json.gz    |   Bin 0 -> 9508 bytes
+ .../performance-policy-run1-plan-samsnug.json.gz   |   Bin 0 -> 9492 bytes
+ .../evidence/performance-policy-run1.json          |     1 +
+ .../evidence/performance-policy-run1.log.gz        |   Bin 0 -> 4554 bytes
+ .../performance-policy-run2-plan-laptop.json.gz    |   Bin 0 -> 9542 bytes
+ .../performance-policy-run2-plan-samsnug.json.gz   |   Bin 0 -> 9592 bytes
+ .../evidence/performance-policy-run2.json          |     1 +
+ .../evidence/performance-policy-run2.log.gz        |   Bin 0 -> 4373 bytes
+ .../evidence/performance-policy-runtime-run1.json  |    26 +
+ .../evidence/performance-policy-runtime-run2.json  |    27 +
+ .../performance-policy-source-snapshot.json        |   503 +
+ .../performance-policy-synthetic-legacy.log.gz     |   Bin 0 -> 4809 bytes
+ .../performance-policy-synthetic-results.json      |     1 +
+ .../evidence/performance-policy.md                 |    35 +
+ .../evidence/performance-results.md                |    17 +
+ .../evidence/postgres-capabilities.md              |    35 +
+ .../evidence/preservation-final.json               |   231 +
+ .../evidence/primitive-foundation-results.json     |   161 +
+ .../evidence/primitive-foundation.md               |    38 +
+ .../evidence/probe-openapi-capabilities.py         |   114 +
+ .../evidence/registry-approval.json                |   140 +
+ .../evidence/registry-runtime-verification.md      |     7 +
+ .../evidence/resume-baseline.json                  |    75 +
+ .../evidence/resume-checkpoint.md                  |   212 +
+ ...sume-checkpoint.md.before-whitespace-cleanup.gz |   Bin 0 -> 8465 bytes
+ .../evidence/review-identifiers.py                 |   108 +
+ .../evidence/search-evaluation-corpus.json         |   411 +
+ .../evidence/search-imageless-race-red.log.gz      |   Bin 0 -> 5395 bytes
+ .../search-mvp-family-final-functional.log.gz      |   Bin 0 -> 67383 bytes
+ ...search-mvp-family-final-http-performance.log.gz |   Bin 0 -> 29916 bytes
+ .../evidence/search-mvp-final-functional.log.gz    |   Bin 0 -> 65573 bytes
+ .../search-mvp-final-http-performance.log.gz       |   Bin 0 -> 4596 bytes
+ .../evidence/search-mvp-final-measured.log.gz      |   Bin 0 -> 21239 bytes
+ .../evidence/search-mvp-final-openapi.log.gz       |   Bin 0 -> 141 bytes
+ .../evidence/search-publication-fix-green.log.gz   |   Bin 0 -> 5341 bytes
+ .../evidence/search-resume-openapi.log.gz          |   Bin 0 -> 138 bytes
+ .../evidence/search-support-migration-results.json |  1184 ++
+ .../search-support-migration-verification.md       |    75 +
+ .../evidence/source-plans-before/laptop.json       |  2875 +++
+ .../evidence/source-plans-before/samsnug.json      |  2875 +++
+ .../source-workload-before-token-cache.json        |     1 +
+ .../source-workload-performance-final.json         |     1 +
+ ...ce-workload-v19-before-publication-recheck.json |     1 +
+ .../evidence/t004-t006-final-scope-check.json      |    23 +
+ .../evidence/t006-validator-freeze.txt             |    32 +
+ .../evidence/task-completion-matrix.json           |   404 +
+ .../evidence/task-state-before-family-recheck.json |   398 +
+ .../evidence/test-results-final.json               |  4729 +++++
+ .../evidence/us1-acceptance.md                     |     3 +
+ .../evidence/us1-core-acceptance.md                |     3 +
+ .../evidence/us2-acceptance.md                     |     3 +
+ .../evidence/us3-acceptance.md                     |     3 +
+ .../evidence/us4-acceptance.md                     |     3 +
+ .../evidence/validate-contract-partial.py          |    43 +
+ .../evidence/verification-protocol.md              |    68 +
+ .../evidence/verification-summary.md               |    16 +
+ .../evidence/verify-normalization-parity.py        |    46 +
+ .../evidence/vocabulary-approval-v1.json           |    28 +
+ .../evidence/write-mvp-handoff.py                  |   121 +
+ .../007-product-search-filter/mission-scope.md     |    29 +
+ .../specs/007-product-search-filter/plan.md        |   140 +
+ .../planning-validation.md                         |    90 +
+ .../specs/007-product-search-filter/quickstart.md  |   127 +
+ .../registry-inventory.md                          |    32 +
+ .../specs/007-product-search-filter/research.md    |   112 +
+ .../specs/007-product-search-filter/spec.md        |   209 +
+ .../specs/007-product-search-filter/tasks.md       |   576 +
+ .../007-shopping-cart/checklists/requirements.md   |    49 +
+ .../specs/007-shopping-cart/contracts/api.md       |    36 +
+ .../007-shopping-cart/contracts/engineering.md     |    11 +
+ .../contracts/internal-services.md                 |    22 +
+ .../specs/007-shopping-cart/data-model.md          |    25 +
+ .../Backend-SWE/specs/007-shopping-cart/plan.md    |    32 +
+ .../specs/007-shopping-cart/quickstart.md          |    36 +
+ .../specs/007-shopping-cart/research.md            |    11 +
+ .../Backend-SWE/specs/007-shopping-cart/spec.md    |    67 +
+ .../Backend-SWE/specs/007-shopping-cart/tasks.md   |    12 +
+ .../checklists/requirements.md                     |    35 +
+ .../008-customer-order-management/contracts/api.md |   142 +
+ .../contracts/internal-services.md                 |    79 +
+ .../008-customer-order-management/data-model.md    |    83 +
+ .../implementation-validation.md                   |   100 +
+ .../specs/008-customer-order-management/plan.md    |   121 +
+ .../008-customer-order-management/quickstart.md    |    69 +
+ .../repository-context.md                          |    44 +
+ .../008-customer-order-management/research.md      |    67 +
+ .../specs/008-customer-order-management/spec.md    |   192 +
+ .../specs/008-customer-order-management/tasks.md   |   167 +
+ .../checklists/requirements.md                     |    36 +
+ .../specs/009-customer-checkout/contracts/api.md   |    84 +
+ .../contracts/internal-services.md                 |    94 +
+ .../specs/009-customer-checkout/data-model.md      |    63 +
+ .../implementation-validation.md                   |    94 +
+ .../specs/009-customer-checkout/plan.md            |   111 +
+ .../specs/009-customer-checkout/quickstart.md      |    67 +
+ .../specs/009-customer-checkout/research.md        |    59 +
+ .../specs/009-customer-checkout/spec.md            |   163 +
+ .../specs/009-customer-checkout/tasks.md           |   175 +
+ .../checklists/requirements.md                     |    41 +
+ .../010-inventory-management/contracts/api.md      |   102 +
+ .../contracts/internal-services.md                 |   130 +
+ .../specs/010-inventory-management/data-model.md   |   103 +
+ .../implementation-validation.md                   |   142 +
+ .../010-inventory-management/integration-review.md |    54 +
+ .../specs/010-inventory-management/plan.md         |   141 +
+ .../specs/010-inventory-management/quickstart.md   |    81 +
+ .../010-inventory-management/repository-context.md |    51 +
+ .../specs/010-inventory-management/research.md     |   105 +
+ .../specs/010-inventory-management/spec.md         |   195 +
+ .../specs/010-inventory-management/tasks.md        |   204 +
+ .../011-voucher-support/checklists/requirements.md |    34 +
+ .../specs/011-voucher-support/contracts/api.md     |    46 +
+ .../contracts/internal-services.md                 |    52 +
+ .../specs/011-voucher-support/data-model.md        |    49 +
+ .../implementation-validation.md                   |   152 +
+ .../Backend-SWE/specs/011-voucher-support/plan.md  |   186 +
+ .../specs/011-voucher-support/quickstart.md        |   100 +
+ .../011-voucher-support/repository-context.md      |    19 +
+ .../specs/011-voucher-support/research.md          |    58 +
+ .../Backend-SWE/specs/011-voucher-support/spec.md  |   154 +
+ .../Backend-SWE/specs/011-voucher-support/tasks.md |   191 +
+ .../012-product-reviews/checklists/requirements.md |    44 +
+ .../contracts/product-reviews.md                   |   110 +
+ .../specs/012-product-reviews/data-model.md        |    52 +
+ .../final-source-fingerprint.txt                   |     1 +
+ .../implementation-decisions.md                    |    12 +
+ .../Backend-SWE/specs/012-product-reviews/plan.md  |   138 +
+ .../specs/012-product-reviews/quickstart.md        |    91 +
+ .../specs/012-product-reviews/research.md          |    74 +
+ .../Backend-SWE/specs/012-product-reviews/spec.md  |   168 +
+ .../Backend-SWE/specs/012-product-reviews/tasks.md |   184 +
+ .../tested-source-fingerprint.txt                  |     1 +
+ .../012-product-reviews/verification-summary.json  |    38 +
+ .../specs/012-product-reviews/verification.md      |    81 +
+ .../audit-preflight-design.md                      |    35 +
+ .../auditor-operations.md                          |    78 +
+ .../checklists/plan-quality.md                     |    22 +
+ .../checklists/requirements.md                     |    84 +
+ .../clarification-validation.md                    |    50 +
+ .../013-admin-catalog-management/compatibility.md  |    84 +
+ .../contracts/admin-api.md                         |   100 +
+ .../contracts/consistency.md                       |    76 +
+ .../data-preflight-allocation-integrity.sql        |   107 +
+ .../contracts/data-preflight.sql                   |   181 +
+ .../013-admin-catalog-management/data-model.md     |    86 +
+ .../data-preflight-evidence.md                     |    53 +
+ .../database-gate-readiness.md                     |   116 +
+ .../final-verification.md                          |    67 +
+ .../implementation-acceptance.md                   |   269 +
+ .../implementation-evidence.md                     |  1255 ++
+ .../legacy-test-compatibility.md                   |   167 +
+ .../legacy-test-execution.md                       |   123 +
+ .../local-verification-guide.md                    |   126 +
+ .../migration-rehearsal.md                         |    67 +
+ .../specs/013-admin-catalog-management/plan.md     |   143 +
+ .../planning-validation.md                         |    32 +
+ .../production-release-gates.md                    |    66 +
+ .../013-admin-catalog-management/quickstart.md     |    93 +
+ .../remediation-record.md                          |    56 +
+ .../specs/013-admin-catalog-management/research.md |    96 +
+ .../rollout-readiness.md                           |    89 +
+ .../specs/013-admin-catalog-management/spec.md     |   382 +
+ .../013-admin-catalog-management/task-inventory.md |    96 +
+ .../tasks-traceability.md                          |   220 +
+ .../tasks-validation.md                            |    84 +
+ .../specs/013-admin-catalog-management/tasks.md    |   226 +
+ .../testing-strategy.md                            |    67 +
+ .../verification-test-inventory.tsv                |   317 +
+ .../checklists/requirements.md                     |    36 +
+ .../specs/013-variant-review-sale/contracts/api.md |    58 +
+ .../contracts/engineering.md                       |    56 +
+ .../specs/013-variant-review-sale/data-model.md    |    77 +
+ .../implementation-validation.md                   |   216 +
+ .../specs/013-variant-review-sale/plan.md          |   154 +
+ .../specs/013-variant-review-sale/quickstart.md    |    94 +
+ .../013-variant-review-sale/repository-context.md  |    46 +
+ .../specs/013-variant-review-sale/research.md      |    81 +
+ .../specs/013-variant-review-sale/spec.md          |   173 +
+ .../specs/013-variant-review-sale/tasks.md         |   231 +
+ .../validation/export_review.py                    |    23 +
+ .../validation/preflight.sql                       |    49 +
+ .../checklists/requirements.md                     |    40 +
+ .../contracts/admin-api.md                         |    31 +
+ .../contracts/transactions.md                      |    22 +
+ .../014-admin-inventory-management/data-model.md   |    33 +
+ .../014-admin-inventory-management/decisions.md    |    19 +
+ .../specs/014-admin-inventory-management/plan.md   |    53 +
+ .../014-admin-inventory-management/quickstart.md   |    83 +
+ .../repository-context.md                          |    40 +
+ .../014-admin-inventory-management/research.md     |    13 +
+ .../specs/014-admin-inventory-management/spec.md   |   155 +
+ .../tasks-traceability.md                          |    94 +
+ .../tasks-validation.md                            |    35 +
+ .../specs/014-admin-inventory-management/tasks.md  |    75 +
+ .../checklists/requirements.md                     |    51 +
+ .../014-demo-data-bootstrap/contracts/artifact.md  |    66 +
+ .../014-demo-data-bootstrap/contracts/startup.md   |    67 +
+ .../contracts/verification.md                      |    63 +
+ .../specs/014-demo-data-bootstrap/data-model.md    |    97 +
+ .../014-demo-data-bootstrap/dependency-proposal.md |   153 +
+ .../specs/014-demo-data-bootstrap/plan.md          |   177 +
+ .../specs/014-demo-data-bootstrap/quickstart.md    |   113 +
+ .../specs/014-demo-data-bootstrap/research.md      |    91 +
+ .../specs/014-demo-data-bootstrap/spec.md          |   385 +
+ .../specs/014-demo-data-bootstrap/tasks.md         |   183 +
+ .../specs/015-admin-order-management/analysis.md   |     8 +
+ .../checklists/requirements.md                     |     7 +
+ .../specs/015-admin-order-management/closeout.md   |    18 +
+ .../015-admin-order-management/contracts/api.md    |     3 +
+ .../specs/015-admin-order-management/data-model.md |     3 +
+ .../specs/015-admin-order-management/plan.md       |     7 +
+ .../specs/015-admin-order-management/quickstart.md |    22 +
+ .../specs/015-admin-order-management/research.md   |     7 +
+ .../specs/015-admin-order-management/spec.md       |    67 +
+ .../specs/015-admin-order-management/tasks.md      |     8 +
+ .../016-admin-customer-management/analysis.md      |    17 +
+ .../checklists/requirements.md                     |     5 +
+ .../016-admin-customer-management/closeout.md      |    19 +
+ .../016-admin-customer-management/contracts/api.md |     9 +
+ .../contracts/internal-services.md                 |     5 +
+ .../016-admin-customer-management/data-model.md    |     5 +
+ .../016-admin-customer-management/decisions.md     |     5 +
+ .../specs/016-admin-customer-management/plan.md    |     7 +
+ .../016-admin-customer-management/quickstart.md    |     6 +
+ .../016-admin-customer-management/research.md      |     7 +
+ .../specs/016-admin-customer-management/spec.md    |    18 +
+ .../specs/016-admin-customer-management/tasks.md   |     8 +
+ .../specs/017-admin-sales-overview/analysis.md     |    16 +
+ .../checklists/requirements.md                     |     6 +
+ .../specs/017-admin-sales-overview/closeout.md     |    17 +
+ .../017-admin-sales-overview/contracts/api.md      |     7 +
+ .../contracts/internal-queries.md                  |     3 +
+ .../specs/017-admin-sales-overview/data-model.md   |     3 +
+ .../specs/017-admin-sales-overview/plan.md         |     7 +
+ .../specs/017-admin-sales-overview/quickstart.md   |     3 +
+ .../specs/017-admin-sales-overview/research.md     |     9 +
+ .../specs/017-admin-sales-overview/spec.md         |    16 +
+ .../specs/017-admin-sales-overview/tasks.md        |     7 +
+ .../specs/018-compare-products/contracts/api.md    |    11 +
+ .../specs/018-compare-products/data-model.md       |     3 +
+ .../Backend-SWE/specs/018-compare-products/plan.md |     3 +
+ .../specs/018-compare-products/quickstart.md       |     3 +
+ .../Backend-SWE/specs/018-compare-products/spec.md |     5 +
+ .../specs/018-compare-products/tasks.md            |    10 +
+ .../019-admin-voucher-management/contracts/api.md  |    15 +
+ .../019-admin-voucher-management/data-model.md     |     3 +
+ .../specs/019-admin-voucher-management/plan.md     |     3 +
+ .../019-admin-voucher-management/quickstart.md     |     3 +
+ .../specs/019-admin-voucher-management/spec.md     |     5 +
+ .../specs/019-admin-voucher-management/tasks.md    |    10 +
+ .../Backend-SWE/specs/020-store-settings/plan.md   |    39 +
+ .../specs/020-store-settings/quickstart.md         |    52 +
+ .../Backend-SWE/specs/020-store-settings/spec.md   |    65 +
+ .../Backend-SWE/specs/020-store-settings/tasks.md  |    14 +
+ .../checklists/requirements.md                     |    17 +
+ .../contracts/http-api.md                          |    51 +
+ .../specs/020-vnpay-checkout-refunds/data-model.md |    59 +
+ .../specs/020-vnpay-checkout-refunds/plan.md       |    45 +
+ .../specs/020-vnpay-checkout-refunds/quickstart.md |   106 +
+ .../specs/020-vnpay-checkout-refunds/research.md   |    64 +
+ .../specs/020-vnpay-checkout-refunds/spec.md       |    48 +
+ .../specs/020-vnpay-checkout-refunds/tasks.md      |   156 +
+ .../Spec-Kit/Backend-SWE/specs/draft-version-1.md  |    14 +
+ .../Spec-Kit/Frontend-SWE/specify/.gitignore       |    14 +
+ .../Frontend-SWE/specify/init-options.json         |     9 +
+ .../Spec-Kit/Frontend-SWE/specify/integration.json |    15 +
+ .../specify/integrations/opencode.manifest.json    |    17 +
+ .../specify/integrations/speckit.manifest.json     |    25 +
+ .../specify/memory/.constitution-template.json     |     4 +
+ .../Frontend-SWE/specify/memory/constitution.md    |   130 +
+ .../scripts/powershell/check-prerequisites.ps1     |   194 +
+ .../specify/scripts/powershell/common.ps1          |   813 +
+ .../scripts/powershell/create-new-feature.ps1      |   357 +
+ .../scripts/powershell/resolve-template.ps1        |    38 +
+ .../specify/scripts/powershell/setup-plan.ps1      |    90 +
+ .../specify/scripts/powershell/setup-tasks.ps1     |    93 +
+ .../python/__pycache__/common.cpython-311.pyc      |   Bin 0 -> 34715 bytes
+ .../specify/scripts/python/check_prerequisites.py  |   300 +
+ .../Frontend-SWE/specify/scripts/python/common.py  |   721 +
+ .../specify/scripts/python/create_new_feature.py   |   466 +
+ .../specify/scripts/python/resolve_template.py     |    64 +
+ .../specify/scripts/python/setup_plan.py           |   117 +
+ .../specify/scripts/python/setup_tasks.py          |   176 +
+ .../specify/templates/checklist-template.md        |    45 +
+ .../specify/templates/constitution-template.md     |    50 +
+ .../specify/templates/plan-template.md             |   113 +
+ .../specify/templates/spec-template.md             |   131 +
+ .../specify/templates/tasks-template.md            |   252 +
+ .../specify/workflows/speckit/workflow.yml         |    74 +
+ .../specify/workflows/workflow-registry.json       |    13 +
+ .../checklists/auth-security.md                    |    43 +
+ .../checklists/requirements.md                     |    33 +
+ .../contracts/auth-api.md                          |   187 +
+ .../contracts/user-profile-api.md                  |   219 +
+ .../001-auth-user-profile-management/data-model.md |   211 +
+ .../specs/001-auth-user-profile-management/plan.md |   225 +
+ .../001-auth-user-profile-management/quickstart.md |   161 +
+ .../001-auth-user-profile-management/research.md   |   102 +
+ .../001-auth-user-profile-management/review.md     |    81 +
+ .../specs/001-auth-user-profile-management/spec.md |   172 +
+ .../001-auth-user-profile-management/tasks.md      |   128 +
+ .../contracts/frontend-module.md                   |    92 +
+ .../contracts/product-detail-api.md                |   132 +
+ .../specs/002-product-detail-api/data-model.md     |   216 +
+ .../specs/002-product-detail-api/plan.md           |   181 +
+ .../specs/002-product-detail-api/quickstart.md     |   105 +
+ .../specs/002-product-detail-api/research.md       |   148 +
+ .../specs/002-product-detail-api/spec.md           |   109 +
+ .../specs/002-product-detail-api/tasks.md          |   214 +
+ .../checklists/data-integrity.md                   |    95 +
+ .../checklists/requirements.md                     |    35 +
+ .../003-cart-api-integration/contracts/cart-api.md |    69 +
+ .../contracts/frontend-module.md                   |    69 +
+ .../specs/003-cart-api-integration/data-model.md   |   139 +
+ .../specs/003-cart-api-integration/plan.md         |   135 +
+ .../specs/003-cart-api-integration/quickstart.md   |    46 +
+ .../specs/003-cart-api-integration/research.md     |    67 +
+ .../specs/003-cart-api-integration/spec.md         |   272 +
+ .../specs/003-cart-api-integration/tasks.md        |   423 +
+ .../checklists/auth-security.md                    |    15 +
+ .../checklists/requirements.md                     |    15 +
+ .../contracts/auth-recovery-security-api.md        |    60 +
+ .../data-model.md                                  |    52 +
+ .../plan.md                                        |    76 +
+ .../quickstart.md                                  |    46 +
+ .../research.md                                    |    32 +
+ .../review.md                                      |    40 +
+ .../spec.md                                        |   113 +
+ .../tasks.md                                       |    38 +
+ .../checklists/requirements.md                     |    16 +
+ .../contracts/admin-portal-api.md                  |    63 +
+ .../contracts/frontend-module.md                   |    37 +
+ .../005-admin-portal-management/data-model.md      |    44 +
+ .../specs/005-admin-portal-management/plan.md      |    77 +
+ .../005-admin-portal-management/quickstart.md      |    50 +
+ .../specs/005-admin-portal-management/research.md  |    34 +
+ .../specs/005-admin-portal-management/review.md    |    46 +
+ .../specs/005-admin-portal-management/spec.md      |   115 +
+ .../specs/005-admin-portal-management/tasks.md     |    42 +
+ PA5/Changes/Changes.md                             |    93 +
+ PA5/Changes/Changes.pdf                            |   Bin 0 -> 163092 bytes
+ .../Backend-Component-Diagram.pdf                  |   Bin 376920 -> 1929497 bytes
+ .../Frontend-Component-Diagram.pdf                 |   Bin 501118 -> 604349 bytes
+ PA5/Container Diagram/Container-Diagram.pdf        |   Bin 198457 -> 443632 bytes
+ PA5/DeploymentDiagram/Deployment Diagram.pdf       |   Bin 513792 -> 1196814 bytes
+ PA5/Existing App Survey/Existing-App-Survey.md     |   144 +
+ PA5/Existing App Survey/Existing-App-Survey.pdf    |   Bin 0 -> 3031834 bytes
+ PA5/PA5.md                                         |    56 +-
+ PA5/PA5.pdf                                        |   Bin 148446 -> 158272 bytes
+ PA5/Team Contract/Team-Contract.md                 |   379 +
+ PA5/Team Contract/Team-Contract.pdf                |   Bin 0 -> 150826 bytes
+ .../Tools-and-Process-set-up.md                    |   104 +
+ .../Tools-and-Process-set-up.pdf                   |   Bin 0 -> 222207 bytes
+ ...08 -- 045 -- View Product Reviews & Ratings.pdf |   Bin 181371 -> 181451 bytes
+ ... -- 046 -- Manage Product Reviews & Ratings.pdf |   Bin 190526 -> 190648 bytes
+ .../FG-08 -- 064 -- View My Reviews & Comments.pdf |   Bin 213219 -> 213187 bytes
+ ...-- Manage Store Settings & Homepage Content.pdf |   Bin 207808 -> 208105 bytes
+ .../FG-09 -- 048 -- Manage Customer Accounts.pdf   |   Bin 225246 -> 224733 bytes
+ ...G-09 -- 049 -- Manage Promotions & Vouchers.pdf |   Bin 228707 -> 228301 bytes
+ .../FG-09 -- 051 -- View Sales Statistics.pdf      |   Bin 216979 -> 216740 bytes
+ .../FG-10 -- 052 -- Chat with AI Assistant.pdf     |   Bin 330959 -> 330634 bytes
+ ...3 -- Search Products Using Natural Language.pdf |   Bin 224036 -> 223678 bytes
+ ...10 -- 054 -- Get AI Product Recommendations.pdf |   Bin 225596 -> 225164 bytes
+ .../FG-10 -- 055 -- Compare Products Using AI.pdf  |   Bin 225847 -> 225457 bytes
+ ...FG-10 -- 056 -- Manage Shopping Cart via AI.pdf |   Bin 239209 -> 239290 bytes
+ .../FG-10 -- 057 -- Prepare Checkout via AI.pdf    |   Bin 230575 -> 230591 bytes
+ .../FG-10 -- 058 -- Ask AI About Order Status.pdf  |   Bin 212814 -> 212934 bytes
+ 659 files changed, 123859 insertions(+), 1554 deletions(-)
+
 c6a2794 | 2026-12-25 | Nguyen Hoang Gia | docs(pa5): finalize Test Plan/Cases/Report, Reflective Report, C4 diagrams, Proposal/Plan/Vision, Jira Sprint 5 & PDFs
  PA5/Architecture/AI-Architecture-Update-PA5.md     | 107 -------
  PA5/Architecture/AI-Architecture-Update-PA5.pdf    | Bin 108271 -> 0 bytes
@@ -2893,18 +3743,3 @@ dbeef4e | 2026-11-28 | Trịnh Văn Thành | Merge pull request #5 from Adiff-gi
  PA4/DeploymentDiagram/Deployment Diagram.md  |  1096 +
  PA4/DeploymentDiagram/Deployment Diagram.pdf | 42380 +++++++++++++++++++++++++
  2 files changed, 43476 insertions(+)
-
-931997b | 2026-11-28 | Ng Cong Kien | add: ai usage log for pa4
- PA4/Reports/AI Usage Log.md  | 467 +++++++++++++++++++++++++++++++++++++++++++
- PA4/Reports/AI Usage Log.pdf | Bin 0 -> 317389 bytes
- 2 files changed, 467 insertions(+)
-
-56dca59 | 2026-11-28 | TrinhThanh-25 | PA4: add Container Diagram
- PA4/Container Diagram/Container-Diagram.md  | 136 ++++++++++++++++++++++++++++
- PA4/Container Diagram/Container-Diagram.pdf | Bin 0 -> 266296 bytes
- 2 files changed, 136 insertions(+)
-
-655cf68 | 2026-11-28 | DerZz | finish weekly report
- PA4/Reports/WeeklyReport.md  |  12 ++++++------
- PA4/Reports/WeeklyReport.pdf | Bin 629396 -> 623926 bytes
- 2 files changed, 6 insertions(+), 6 deletions(-)
