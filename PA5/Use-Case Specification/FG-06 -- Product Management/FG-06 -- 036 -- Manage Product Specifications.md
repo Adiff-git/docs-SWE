@@ -1,138 +1,120 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 036 \-- Manage Product Specifications**
+# FG-06 \-- 036 \-- Manage Product Specifications
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Distinguish catalog specifications from admin mutation. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-036 — Manage Product Specifications
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator reads or replaces a typed technical specification document of a particular Product Variant.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 036 \-- Manage Product Specifications** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Open variant editor within selected product.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. Read specifications via GET /api/admin/catalog/products/{productId}/variants/{variantId}/specifications; obtain document and current Product/taxonomy revisions.
 
-   2. UC-036 — Manage Product Specifications
+3\. Edit typed values under schema\_version 1; use backend-supported fact structure and keys.
 
-   3. ## **Brief Description**
+4\. On explicit save, send PUT on the same endpoint with the replacement specification document plus required revisions.
 
-2. Administrator reads or replaces a typed technical specification document of a particular Product Variant.
+5\. Backend validates parent/variant, schema and values; validates aggregate constraints and persists replacement, returning updated variant/version.
 
-3. Functional group: FG-06 — Product Management
+6\. Reload product detail or comparison; only currently available validated data is displayed.
 
-4. Actor(s): Administrator
+## Alternative Flows
 
-5. Priority: Core
+### Input validation and business-rule alternatives
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+A1. Malformed document, invalid schema version, unsupported type or null values: reject; false and zero are data, not missing fields.
 
-7. # **Flow of Events**
+#### State and authorization conditions
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A2. Empty valid values map clears that addressed variant's facts when permitted; it does not clear siblings.
 
-   2. ## **Basic Flow** 
+A3. Missing variant, wrong parent, archived restriction or stale revisions: reject.
 
-   3. 1\. Open variant editor within selected product.
+### Additional outcomes and service failures
 
-   4. 2\. Read specifications via GET /api/admin/catalog/products/{productId}/variants/{variantId}/specifications; obtain document and current Product/taxonomy revisions.
+A4. Missing facts in catalog/AI comparison: report unavailable; do not infer values.
 
-   5. 3\. Edit typed values under schema\_version 1; use backend-supported fact structure and keys.
+A5. Auth/service failure: keep previously stored document intact.
 
-   6. 4\. On explicit save, send PUT on the same endpoint with the replacement specification document plus required revisions.
+# Special Requirements
 
-   7. 5\. Backend validates parent/variant, schema and values; validates aggregate constraints and persists replacement, returning updated variant/version.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   8. 6\. Reload product detail or comparison; only currently available validated data is displayed.
+## Use-case quality and integrity constraints
 
-   9. ## **Alternative Flows**
+- Specifications are variant-level; no independent product-level mutation is assumed. PUT replaces the addressed specification document only.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Facts must remain typed, stable and validated. Revision checks prevent lost updates.
 
-      2. ### *Input validation and business-rule alternatives*
+# Preconditions
 
-         1. A1. Malformed document, invalid schema version, unsupported type or null values: reject; false and zero are data, not missing fields.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         2. #### State and authorization conditions
+## Conditions that must hold
 
-      3. A2. Empty valid values map clears that addressed variant's facts when permitted; it does not clear siblings.
+- Eligible ROLE\_ADMIN; Product/Variant exists, valid revision tokens and valid schema.
 
-      4. A3. Missing variant, wrong parent, archived restriction or stale revisions: reject.
+# Postconditions
 
-      5. ### *Additional outcomes and service failures*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-8. A4. Missing facts in catalog/AI comparison: report unavailable; do not infer values.
+## Success and failure states
 
-9. A5. Auth/service failure: keep previously stored document intact.
+- Valid replacement persists only for addressed variant; no unrelated spec changes.
 
-10. # **Special Requirements**
+# Extension Points
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-    2. ## **Use-case quality and integrity constraints**
-
-11. • Specifications are variant-level; no independent product-level mutation is assumed. PUT replaces the addressed specification document only.
-
-12. • Facts must remain typed, stable and validated. Revision checks prevent lost updates.
-
-13. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-14. • Eligible ROLE\_ADMIN; Product/Variant exists, valid revision tokens and valid schema.
-
-15. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-16. • Valid replacement persists only for addressed variant; no unrelated spec changes.
-
-17. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Extends UC-034; related Product Detail, Compare Products and AI comparison.
 

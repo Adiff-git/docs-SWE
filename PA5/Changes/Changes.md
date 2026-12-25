@@ -62,7 +62,10 @@ Performed by: Nguyễn Hoàng Gia, Phan Thị Thanh Huyền, Trịnh Văn Thành
   1. Audited the Use-Case Model and Specifications against the live integrated application on `main`.
   2. Removed unimplemented deferred specifications (`UC-050` Moderate Product Reviews and `UC-059` Manage AI Conversation History).
   3. Added new PA5 specifications matching implemented backend/frontend features: `UC-060` (Manage Cart Voucher), `UC-061` (Redeem Points), `UC-062` (Cancel COD Order Immediately), `UC-063` (Request VNPay Order Cancellation), and `UC-064` (View My Reviews & Comments).
-  4. Updated 14 specifications across `FG-08`, `FG-09`, and `FG-10` with 13 live application screenshots (`Use-Case Specification/images/`) and exported paired `.pdf` files with uncropped image scaling.
+  4. Removed `UC-022` Manage Wishlist from the final scope: only the backend `/api/me/wishlist` API exists and no storefront UI was delivered. Wishlist mentions were removed from the Vision (§3.1, §5.1), the Project Proposal (FG-02) and the System Context Diagram (Customer actor); the deferred list in Vision §4.2 now names it.
+  5. Added a "Deferred Use Cases" section to the Use-Case Model listing `UC-038`, `UC-042` and `UC-043`, which keep their specifications for traceability but are outside the delivered scope, and corrected the FG-10 text that still referred to `UC-059`.
+  6. Normalized all 58 specifications to one Markdown layout: removed Google Docs export artifacts in `FG-05`–`FG-07` (empty headings, `#heading=h.*` table-of-contents links, headings nested inside numbered lists, empty revision rows), regenerated each table of contents, and added a "Performed by / Reviewed by / Edited by" line under every section heading.
+  7. Updated 14 specifications across `FG-08`, `FG-09`, and `FG-10` with 13 live application screenshots (`Use-Case Specification/images/`) and exported paired `.pdf` files with uncropped image scaling.
 
 ---
 
@@ -87,6 +90,10 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
   - `Reflective Report/Reflective-Report.md` (+ `.pdf`) — Team Reflective Report covering Team Experience, Spec Kit Experience, SDLC Feedback, and Individual Contributions of all 5 members.
   - `Reports/AI-Usage-Report.md` (+ `.pdf`) — Project-wide consolidated AI Usage Report (PA1–PA5) covering all 5 members with all 7 mandatory fields.
   - `Artifacts/` — Full Spec Kit artifacts (`.specify/` + `specs/` from all 3 code repos), updated Sprint 5 Jira screenshots (`jira-01..04-*.png`), and refreshed Git logs for all 4 repositories.
+- **Earlier Deliverables Collected into `PA5/` for the Final Package:**
+  - `Weekly Reports/` — Weekly, Sprint Planning and Sprint Review reports from PA1–PA4 (`.md` + `.pdf`); section attribution lines were added to the PA2 and PA4 weekly reports where they were missing.
+  - `Spec Kit Training/Spec-Kit-Training-Evidence.md` (+ `.pdf`) — PA2 Spec Kit training evidence, copied unchanged.
+  - `Demo/Video-Demo.md` (+ `.pdf`) — YouTube links of the PA3 and PA4 narrated demos.
 - **PA1 Baseline Documents Retained Unchanged (Copied into `PA5/` for Complete Final Package):**
   - `Existing App Survey/Existing-App-Survey.md` (+ `.pdf`) — No revisions required; competitive baseline remains valid and referenced by Vision v2.0.
   - `Team Contract/Team-Contract.md` (+ `.pdf`) — No revisions required; team rules remained in effect through PA5.

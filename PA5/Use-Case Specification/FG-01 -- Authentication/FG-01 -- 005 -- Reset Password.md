@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-01 \-- 005 \-- Reset Password**
+# FG-01 \-- 005 \-- Reset Password
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
    UC-005 — Reset Password
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -86,6 +89,8 @@
 
 # Special Requirements
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • The new password must contain at least eight characters.
@@ -96,11 +101,15 @@
 
 # Preconditions
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The actor can access the recovery mailbox; the recovery service is enabled.
 
 # Postconditions
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -113,6 +122,8 @@
    • Rejected recovery leaves the password unchanged and does not disclose account existence.
 
 # Extension Points
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

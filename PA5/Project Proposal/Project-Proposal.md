@@ -57,7 +57,7 @@ The application is organized into **10 functional groups** matching the finalize
 
 ### FG-02: Profile Management
 - **Personal Profile & Account Lifecycle:** Customers can view and update their display name, phone number, avatar image, and verified email address (with reauthentication proof). Customers can also deactivate their account with a 30-day self-recovery window before automated PII anonymization, protecting user privacy while preserving unsettled order integrity.
-- **Shipping Address Book & Wishlist:** Customers can save multiple delivery addresses, designate a default address, and edit or delete entries so checkout takes only one click. They can also maintain a personal wishlist of favorite products to revisit and compare later.
+- **Shipping Address Book:** Customers can save multiple delivery addresses, designate a default address, and edit or delete entries so checkout takes only one click.
 
 ### FG-03: Search and Browse
 - **Keyword Search, Filtering & Sorting:** Customers search the catalog by product name, brand, or Vietnamese/English keywords and narrow results by category, brand, price range, and technical specifications (such as RAM, CPU, and screen size) with sorting by price, name, or relevance. Because electronics buyers rely heavily on specs and budget, multi-facet filtering cuts a 1,500-item catalog down to suitable candidates in seconds.

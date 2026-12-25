@@ -1,10 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-10 \-- 056 \-- Manage Shopping Cart via AI**
+# FG-10 \-- 056 \-- Manage Shopping Cart via AI
 
-# **Version 1.3**
+# Version 1.3
 
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -27,11 +27,13 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-  - [Related use cases and scope](#related-use-cases-and-scope)
-  - [Implementation and Live Verification](#implementation-and-live-verification)
-  - [Application Screens](#application-screens)
+    - [Related use cases and scope](#related-use-cases-and-scope)
+    - [Implementation and Live Verification](#implementation-and-live-verification)
+    - [Application Screens](#application-screens)
 
 # Use-Case Name
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
    UC-056 — Manage Shopping Cart via AI
 
@@ -46,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Basic Flow
 
@@ -79,6 +83,8 @@
 
 # Special Requirements
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Use-case quality and integrity constraints
 
    • **Human-in-the-loop safety**: AI-SWE must never directly mutate `/api/me/cart/**`; every mutation must be returned as a `PendingAction` with `requiresConfirmation: true` and executed by the Frontend only upon explicit user click.
@@ -89,6 +95,8 @@
 
 # Preconditions
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Conditions that must hold
 
    • The Customer is authenticated (`ROLE_USER`).
@@ -96,6 +104,8 @@
    • The AI Chat Widget (`UC-052`) is open and Backend + AI-SWE are operational.
 
 # Postconditions
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Success and failure states
 
@@ -110,6 +120,8 @@
    • Declined, cancelled, timed-out or rejected proposals leave the Customer's persisted cart unchanged.
 
 # Extension Points
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ### Related use cases and scope
 

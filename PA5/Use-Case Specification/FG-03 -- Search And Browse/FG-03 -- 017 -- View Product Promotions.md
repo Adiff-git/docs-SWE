@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-03 \-- 017 \-- View Product Promotions**
+# FG-03 \-- 017 \-- View Product Promotions
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
    UC-017 — View Product Promotions
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Optional
 
 # Flow of Events
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -82,6 +85,8 @@
 
 # Special Requirements
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • Promotion eligibility, validity periods, discount types, and eligible products/categories must be determined by authoritative Backend promotion data.
@@ -94,6 +99,8 @@
 
 # Preconditions
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The storefront and relevant product listing/detail page are reachable.
@@ -103,6 +110,8 @@
    • No authenticated session is required to view public product promotions.
 
 # Postconditions
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -117,6 +126,8 @@
    • Viewing promotions does not modify cart, voucher, inventory, or order records.
 
 # Extension Points
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

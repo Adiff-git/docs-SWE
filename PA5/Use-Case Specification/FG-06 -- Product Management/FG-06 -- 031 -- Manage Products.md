@@ -1,140 +1,122 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 031 \-- Manage Products**
+# FG-06 \-- 031 \-- Manage Products
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify incomplete admin product management and separate actions. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-031 — Manage Products
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator lists, creates and edits catalog products and explicitly manages publication lifecycle while preserving product identity and historical order snapshots.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 031 \-- Manage Products** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Open product administration; list/filter via GET /api/admin/catalog/products; load detail by ID and current revision tokens.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. For create, submit POST /api/admin/catalog/products with valid name and category, optional description/brand and relevant preconditions. Backend creates DRAFT product.
 
-   2. UC-031 — Manage Products
+3\. For edit, submit PATCH /api/admin/catalog/products/{id} with editable fields and expectedVersion/expectedTaxonomyVersion (plus expectedBrandVersion when assigning a changed brand); omitted editable fields preserve current values.
 
-   3. ## **Brief Description**
+4\. Manage variants, gallery, specifications and stock in their own related operations.
 
-2. Administrator lists, creates and edits catalog products and explicitly manages publication lifecycle while preserving product identity and historical order snapshots.
+5\. Choose publish, unpublish, archive or restore and explicitly confirm; POST /api/admin/catalog/products/{id}/{action} with current revisions.
 
-3. Functional group: FG-06 — Product Management
+6\. Backend validates lifecycle and aggregate constraints, performs atomic mutation and returns updated product detail/version; UI refreshes authoritative state.
 
-4. Actor(s): Administrator
+## Alternative Flows
 
-5. Priority: Core
+### Input validation and business-rule alternatives
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+A1. Missing/invalid fields or references: reject without mutation; brand/category dependency errors are shown.
 
-7. # **Flow of Events**
+#### State and authorization conditions
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A2. Invalid publication requirements or forbidden transition: reject; DRAFT/PUBLISHED/UNPUBLISHED/ARCHIVED states are distinct. Restore targets DRAFT, not automatic publication.
 
-   2. ## **Basic Flow** 
+A3. Stale Product or Taxonomy revision: conflict, reload and review before resubmission.
 
-   3. 1\. Open product administration; list/filter via GET /api/admin/catalog/products; load detail by ID and current revision tokens.
+### Additional outcomes and service failures
 
-   4. 2\. For create, submit POST /api/admin/catalog/products with valid name and category, optional description/brand and relevant preconditions. Backend creates DRAFT product.
+A4. Invalid role/authentication, unavailable resource or service: do not claim saved state.
 
-   5. 3\. For edit, submit PATCH /api/admin/catalog/products/{id} with editable fields and expectedVersion/expectedTaxonomyVersion (plus expectedBrandVersion when assigning a changed brand); omitted editable fields preserve current values.
+A5. Do not expose hard-delete of products; archive/unpublish are explicit actions.
 
-   6. 4\. Manage variants, gallery, specifications and stock in their own related operations.
+# Special Requirements
 
-   7. 5\. Choose publish, unpublish, archive or restore and explicitly confirm; POST /api/admin/catalog/products/{id}/{action} with current revisions.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   8. 6\. Backend validates lifecycle and aggregate constraints, performs atomic mutation and returns updated product detail/version; UI refreshes authoritative state.
+## Use-case quality and integrity constraints
 
-   9. ## **Alternative Flows**
+- UUID identity and historical order snapshots remain stable. Product aggregate revisions guard concurrent edits, including nested variant/gallery/specification writes.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Public visibility follows publication rules; archived products have restricted mutations.
 
-      2. ### *Input validation and business-rule alternatives*
+- No generic idempotency key or arbitrary state update is assumed for these versioned admin commands.
 
-         1. A1. Missing/invalid fields or references: reject without mutation; brand/category dependency errors are shown.
+# Preconditions
 
-         2. #### State and authorization conditions
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      3. A2. Invalid publication requirements or forbidden transition: reject; DRAFT/PUBLISHED/UNPUBLISHED/ARCHIVED states are distinct. Restore targets DRAFT, not automatic publication.
+## Conditions that must hold
 
-      4. A3. Stale Product or Taxonomy revision: conflict, reload and review before resubmission.
+- Eligible ROLE\_ADMIN; valid taxonomy references and current required revision tokens for existing products.
 
-      5. ### *Additional outcomes and service failures*
+# Postconditions
 
-8. A4. Invalid role/authentication, unavailable resource or service: do not claim saved state.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-9. A5. Do not expose hard-delete of products; archive/unpublish are explicit actions.
+## Success and failure states
 
-10. # **Special Requirements**
+- A successful mutation persists one validated product update and returns current revisions; failed mutation leaves prior state intact.
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+# Extension Points
 
-    2. ## **Use-case quality and integrity constraints**
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-11. • UUID identity and historical order snapshots remain stable. Product aggregate revisions guard concurrent edits, including nested variant/gallery/specification writes.
-
-12. • Public visibility follows publication rules; archived products have restricted mutations.
-
-13. • No generic idempotency key or arbitrary state update is assumed for these versioned admin commands.
-
-14. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-15. • Eligible ROLE\_ADMIN; valid taxonomy references and current required revision tokens for existing products.
-
-16. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-17. • A successful mutation persists one validated product update and returns current revisions; failed mutation leaves prior state intact.
-
-18. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 UC-034 and UC-035 extend UC-031 in PA5 Model; related UC-032/033, UC-036 and UC-037.
 

@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-02 \-- 010 \-- Manage Shipping Addresses**
+# FG-02 \-- 010 \-- Manage Shipping Addresses
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
    UC-010 — Manage Shipping Addresses
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -92,6 +95,8 @@
 
 # Special Requirements
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • Validate the recipient name, delivery phone and address before saving. Preserve these fields when changing the default address.
@@ -100,6 +105,8 @@
 
 # Preconditions
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The Customer is authenticated.
@@ -107,6 +114,8 @@
    • Successful mutation targets an owned address; required fields satisfy the approved validation contract.
 
 # Postconditions
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -119,6 +128,8 @@
    • Rejected operations leave the book unchanged and expose no other Customer’s address.
 
 # Extension Points
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-03 \-- 012 \-- Browse Product Catalog**
+# FG-03 \-- 012 \-- Browse Product Catalog
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
    UC-012 — Browse Product Catalog
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -84,6 +87,8 @@
 
 # Special Requirements
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • Catalog browsing is available to both Guests and Customers; authentication is not required to view public categories and product listings.
@@ -98,6 +103,8 @@
 
 # Preconditions
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The storefront is reachable.
@@ -107,6 +114,8 @@
    • The Guest or Customer can access the public storefront. No authenticated session is required for this use case.
 
 # Postconditions
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -127,6 +136,8 @@
    • No persistent business data is changed.
 
 # Extension Points
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

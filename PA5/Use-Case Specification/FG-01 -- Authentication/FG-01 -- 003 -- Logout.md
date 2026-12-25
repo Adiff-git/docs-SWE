@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-01 \-- 003 \-- Logout**
+# FG-01 \-- 003 \-- Logout
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
    UC-003 — Logout
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -82,6 +85,8 @@
 
 # Special Requirements
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • The System limits logout to the session identified by the refresh token.
@@ -92,11 +97,15 @@
 
 # Preconditions
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The actor has a current or locally remembered session to terminate.
 
 # Postconditions
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -109,6 +118,8 @@
    • No unrelated session is revoked; an uncertain server outcome is not reported as confirmed.
 
 # Extension Points
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

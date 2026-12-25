@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-03 \-- 015 \-- View Product Details**
+# FG-03 \-- 015 \-- View Product Details
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
    UC-015 — View Product Details
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -90,6 +93,8 @@
 
 # Special Requirements
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • Product identity, variant IDs, prices, discounts, stock, warranty, and specifications must come from authoritative catalog records.
@@ -106,6 +111,8 @@
 
 # Preconditions
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The public storefront is reachable.
@@ -115,6 +122,8 @@
    • No authenticated session is required to view public product details.
 
 # Postconditions
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -131,6 +140,8 @@
    • Viewing product details does not change inventory, cart, order, or review records.
 
 # Extension Points
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

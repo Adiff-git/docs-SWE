@@ -1,10 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-10 \-- 058 \-- Ask AI About Order Status**
+# FG-10 \-- 058 \-- Ask AI About Order Status
 
-# **Version 1.3**
+# Version 1.3
 
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -28,11 +28,13 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-  - [Related use cases and scope](#related-use-cases-and-scope)
-  - [Implementation and Live Verification](#implementation-and-live-verification)
-  - [Application Screens](#application-screens)
+    - [Related use cases and scope](#related-use-cases-and-scope)
+    - [Implementation and Live Verification](#implementation-and-live-verification)
+    - [Application Screens](#application-screens)
 
 # Use-Case Name
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
    UC-058 — Ask AI About Order Status
 
@@ -47,6 +49,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Basic Flow
 
@@ -78,6 +82,8 @@
 
 # Special Requirements
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Use-case quality and integrity constraints
 
    • Strictly scope order lookups to the authenticated Customer's own JWT (`/api/me/orders`); never expose another customer's orders or shipping details.
@@ -88,6 +94,8 @@
 
 # Preconditions
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Conditions that must hold
 
    • The Customer is signed in (`ROLE_USER`) and has opened the AI Chat Widget (`UC-052`).
@@ -95,6 +103,8 @@
    • Backend and AI-SWE are running.
 
 # Postconditions
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Success and failure states
 
@@ -107,6 +117,8 @@
    • No private order data is leaked; unauthenticated or failed lookups show a clear message and leave all orders unchanged.
 
 # Extension Points
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ### Related use cases and scope
 

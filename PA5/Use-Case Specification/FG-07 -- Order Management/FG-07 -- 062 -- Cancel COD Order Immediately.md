@@ -8,9 +8,27 @@ Version 1.0 — PA5
 
 19/Dec/26 \| 1.0 \| Initial PA5 specification aligned with current Backend and PA5 Model \| Trịnh Văn Thành (AI-assisted)
 
+# Table of Contents
+
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+  - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+  - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+
 # Use-Case Name
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
 UC-062 — Cancel COD Order Immediately
 
@@ -28,7 +46,7 @@ PA5 implementation status: Backend immediate COD cancellation and frontend cance
 
 # Flow of Events
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
 ## Basic Flow
 
@@ -45,8 +63,6 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 6\. Valid replay for already CANCELLED COD order returns 204 without a second stock release or points credit.
 
 ## Alternative Flows
-
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
 
 ## Input validation and business-rule alternatives
 
@@ -66,7 +82,7 @@ A6. VNPay order uses UC-063, not immediate cancellation.
 
 # Special Requirements
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
 ## Use-case quality and integrity constraints
 
@@ -76,7 +92,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 # Preconditions
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
 ## Conditions that must hold
 
@@ -84,7 +100,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 # Postconditions
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
 ## Success and failure states
 
@@ -92,7 +108,7 @@ Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed b
 
 # Extension Points
 
-Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
 ## Related use cases and scope
 

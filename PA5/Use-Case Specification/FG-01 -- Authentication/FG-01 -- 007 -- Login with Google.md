@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-01 \-- 007 \-- Login with Google**
+# FG-01 \-- 007 \-- Login with Google
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
    UC-007 — Login with Google
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Optional
 
 # Flow of Events
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -82,6 +85,8 @@
 
 # Special Requirements
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • Google email equality alone cannot prove authority to link an existing account.
@@ -92,11 +97,15 @@
 
 # Preconditions
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • Google authentication is configured and enabled; the Guest controls the provider account.
 
 # Postconditions
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -109,6 +118,8 @@
    • No unsafe auto-link or false authenticated session is created.
 
 # Extension Points
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

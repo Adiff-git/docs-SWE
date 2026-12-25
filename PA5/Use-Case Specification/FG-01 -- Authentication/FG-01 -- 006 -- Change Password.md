@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-01 \-- 006 \-- Change Password**
+# FG-01 \-- 006 \-- Change Password
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
    UC-006 — Change Password
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -82,6 +85,8 @@
 
 # Special Requirements
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • The new password must contain at least eight characters.
@@ -90,11 +95,15 @@
 
 # Preconditions
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • An active Customer has a valid session and an existing local password.
 
 # Postconditions
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -107,6 +116,8 @@
    • Rejected changes retain the previous password; no unrelated account changes.
 
 # Extension Points
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

@@ -1,134 +1,116 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 030 \-- View Product Sales Overview**
+# FG-06 \-- 030 \-- View Product Sales Overview
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify sales-report scope and prototype status. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-030 — View Product Sales Overview
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator reviews product sales performance from persisted order and catalog records, not sample dashboard metrics.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 030 \-- View Product Sales Overview** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Administrator opens product sales overview.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. System sends GET /api/admin/sales/overview with supported filters: from, to, page, size, sort, categoryId and q.
 
-   2. UC-030 — View Product Sales Overview
+3\. Backend validates authorization and query, reads a consistent report snapshot and aggregates placed, completed and cancelled order events and completed-order sales value/units.
 
-   3. ## **Brief Description**
+4\. System displays the requested period, asOf, totals, daily UTC trend and paged product rows; previously unlinked product sales are reported separately where provided.
 
-2. Administrator reviews product sales performance from persisted order and catalog records, not sample dashboard metrics.
+5\. Administrator changes filters, sort or page; system reloads report from the API.
 
-3. Functional group: FG-06 — Product Management
+## Alternative Flows
 
-4. Actor(s): Administrator
+### Input validation and business-rule alternatives
 
-5. Priority: Core
+A1. Invalid range, unsupported filter, sort or pagination: reject invalid request; keep previous verified data clearly labeled.
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+#### State and authorization conditions
 
-7. # **Flow of Events**
+A2. No eligible completed orders: use zero totals/empty rows and zero trend values, not sample data.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A3. Historical unlinked product records: show separately; do not silently invent current product associations.
 
-   2. ## **Basic Flow** 
+### Additional outcomes and service failures
 
-   3. 1\. Administrator opens product sales overview.
+A4. Missing/invalid credentials or wrong role: deny access; network/service failure: display retry.
 
-   4. 2\. System sends GET /api/admin/sales/overview with supported filters: from, to, page, size, sort, categoryId and q.
+# Special Requirements
 
-   5. 3\. Backend validates authorization and query, reads a consistent report snapshot and aggregates placed, completed and cancelled order events and completed-order sales value/units.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   6. 4\. System displays the requested period, asOf, totals, daily UTC trend and paged product rows; previously unlinked product sales are reported separately where provided.
+## Use-case quality and integrity constraints
 
-   7. 5\. Administrator changes filters, sort or page; system reloads report from the API.
+- Use VND, backend-defined completed-order value and units; do not treat placed orders as revenue.
 
-   8. ## **Alternative Flows**
+- Overview is read-only; period boundaries and daily grouping are UTC. Keep UC-051 sales statistics/export distinct.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+# Preconditions
 
-      2. ### *Input validation and business-rule alternatives*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         1. A1. Invalid range, unsupported filter, sort or pagination: reject invalid request; keep previous verified data clearly labeled.
+## Conditions that must hold
 
-         2. #### State and authorization conditions
+- Authenticated eligible ROLE\_ADMIN account.
 
-      3. A2. No eligible completed orders: use zero totals/empty rows and zero trend values, not sample data.
+# Postconditions
 
-      4. A3. Historical unlinked product records: show separately; do not silently invent current product associations.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      5. ### *Additional outcomes and service failures*
+## Success and failure states
 
-8. A4. Missing/invalid credentials or wrong role: deny access; network/service failure: display retry.
+- Authorized view presents backend-derived figures for requested filters; no data mutation.
 
-9. # **Special Requirements**
+# Extension Points
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   2. ## **Use-case quality and integrity constraints**
-
-10. • Use VND, backend-defined completed-order value and units; do not treat placed orders as revenue.
-
-11. • Overview is read-only; period boundaries and daily grouping are UTC. Keep UC-051 sales statistics/export distinct.
-
-12. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-13. • Authenticated eligible ROLE\_ADMIN account.
-
-14. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-15. • Authorized view presents backend-derived figures for requested filters; no data mutation.
-
-16. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Related UC-031 Manage Products and UC-051 View Sales Statistics.
 

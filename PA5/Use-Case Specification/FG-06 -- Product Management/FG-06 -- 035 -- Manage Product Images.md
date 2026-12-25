@@ -1,140 +1,122 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 035 \-- Manage Product Images**
+# FG-06 \-- 035 \-- Manage Product Images
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify implemented image attachment and unverified admin UI. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-035 — Manage Product Images
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator uploads verified product media, attaches it to a Product gallery, chooses the primary image, reorders and removes gallery associations.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 035 \-- Manage Product Images** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Open gallery via GET /api/admin/catalog/products/{id}/images; read image list and current aggregate revision.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. For a new file, request upload slot POST /api/image-uploads, upload image bytes to issued signed URL and complete with POST /api/image-uploads/{imageId}/complete.
 
-   2. UC-035 — Manage Product Images
+3\. Backend validates and prepares image; only a valid eligible image reference can be attached. Do not submit arbitrary storage URLs or keys.
 
-   3. ## **Brief Description**
+4\. Attach existing verified image via POST /api/admin/catalog/products/{id}/images with imageId, required altText and supported primary/order metadata and current revision tokens.
 
-2. Administrator uploads verified product media, attaches it to a Product gallery, chooses the primary image, reorders and removes gallery associations.
+5\. To select primary, reorder or remove, use PUT .../images/primary, PUT .../images/order or DELETE .../images/{imageId}, providing required revisions and replacement when required.
 
-3. Functional group: FG-06 — Product Management
+6\. Backend validates gallery ownership, limits, primary and ordering rules; commits association changes and returns authoritative gallery/revisions.
 
-4. Actor(s): Administrator
+## Alternative Flows
 
-5. Priority: Core
+### Input validation and business-rule alternatives
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+A1. Invalid content type, corrupt/oversized or incomplete media: fail preparation; preserve existing gallery.
 
-7. # **Flow of Events**
+A2. Duplicate content, maximum active gallery limit (10), or conflicting display order: reject as applicable; compatible replay of attachment returns recorded association.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+#### State and authorization conditions
 
-   2. ## **Basic Flow** 
+A3. Invalid order permutation, primary/replacement or gallery constraints: reject.
 
-   3. 1\. Open gallery via GET /api/admin/catalog/products/{id}/images; read image list and current aggregate revision.
+A4. Foreign image/resource, stale version or archived restrictions: reject.
 
-   4. 2\. For a new file, request upload slot POST /api/image-uploads, upload image bytes to issued signed URL and complete with POST /api/image-uploads/{imageId}/complete.
+### Additional outcomes and service failures
 
-   5. 3\. Backend validates and prepares image; only a valid eligible image reference can be attached. Do not submit arbitrary storage URLs or keys.
+A5. Upload response lost: use authoritative image status before attaching; never claim upload or attachment completed without verified response.
 
-   6. 4\. Attach existing verified image via POST /api/admin/catalog/products/{id}/images with imageId, required altText and supported primary/order metadata and current revision tokens.
+A6. Unauthorized or unavailable storage/API: preserve last confirmed gallery.
 
-   7. 5\. To select primary, reorder or remove, use PUT .../images/primary, PUT .../images/order or DELETE .../images/{imageId}, providing required revisions and replacement when required.
+# Special Requirements
 
-   8. 6\. Backend validates gallery ownership, limits, primary and ordering rules; commits association changes and returns authoritative gallery/revisions.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   9. ## **Alternative Flows**
+## Use-case quality and integrity constraints
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Media upload is separate from gallery attachment. Signed transfer URLs are temporary; images are verified before publication.
 
-      2. ### *Input validation and business-rule alternatives*
+- Versioned Product aggregate protects gallery changes. Preserve valid primary and unique ordering; no arbitrary object key manipulation.
 
-         1. A1. Invalid content type, corrupt/oversized or incomplete media: fail preparation; preserve existing gallery.
+# Preconditions
 
-         2. A2. Duplicate content, maximum active gallery limit (10), or conflicting display order: reject as applicable; compatible replay of attachment returns recorded association.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         3. #### State and authorization conditions
+## Conditions that must hold
 
-      3. A3. Invalid order permutation, primary/replacement or gallery constraints: reject.
+- Eligible ROLE\_ADMIN; valid Product and revisions, eligible completed media for attach.
 
-      4. A4. Foreign image/resource, stale version or archived restrictions: reject.
+# Postconditions
 
-      5. ### *Additional outcomes and service failures*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-8. A5. Upload response lost: use authoritative image status before attaching; never claim upload or attachment completed without verified response.
+## Success and failure states
 
-9. A6. Unauthorized or unavailable storage/API: preserve last confirmed gallery.
+- Successful operation persists validated image associations and current gallery/version; failed operation does not replace unrelated images.
 
-10. # **Special Requirements**
+# Extension Points
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-    2. ## **Use-case quality and integrity constraints**
-
-11. • Media upload is separate from gallery attachment. Signed transfer URLs are temporary; images are verified before publication.
-
-12. • Versioned Product aggregate protects gallery changes. Preserve valid primary and unique ordering; no arbitrary object key manipulation.
-
-13. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-14. • Eligible ROLE\_ADMIN; valid Product and revisions, eligible completed media for attach.
-
-15. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-16. • Successful operation persists validated image associations and current gallery/version; failed operation does not replace unrelated images.
-
-17. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Extends UC-031; related product detail and media upload.
 

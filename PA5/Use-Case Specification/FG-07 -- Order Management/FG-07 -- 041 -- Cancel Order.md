@@ -1,136 +1,118 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-07 \-- 041 \-- Cancel Order**
+# FG-07 \-- 041 \-- Cancel Order
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Specify cancellation eligibility, idempotence and inventory effects. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-041 — Cancel Order
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Abstract customer cancellation use case in PA5. It dispatches by recorded payment method to UC-062 (COD immediate cancellation) or UC-063 (VNPay request requiring administrator review).
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-07 — Order Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Customer; Administrator (review in UC-063/044)
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core / Abstract
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Implemented as method-dependent endpoint and concrete child use cases; not a separate third cancellation operation.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-07 \-- 041 \-- Cancel Order** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Customer opens owned order detail and chooses cancellation where eligible.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. System identifies recorded payment method and validates current state; customer confirms action and provides reason according to method.
 
-   2. UC-041 — Cancel Order
+3\. Send POST /api/me/orders/{orderId}/cancel.
 
-   3. ## **Brief Description**
+4\. For COD, execute UC-062; valid immediate cancellation/replay returns 204\.
 
-2. Abstract customer cancellation use case in PA5. It dispatches by recorded payment method to UC-062 (COD immediate cancellation) or UC-063 (VNPay request requiring administrator review).
+5\. For VNPay, execute UC-063; an eligible request returns 202 and remains subject to admin approval; replay of refunded request returns 200\.
 
-3. Functional group: FG-07 — Order Management
+6\. Reload order detail and show actual order/cancellation request and credited points where available.
 
-4. Actor(s): Customer; Administrator (review in UC-063/044)
+## Alternative Flows
 
-5. Priority: Core / Abstract
+### Input validation and business-rule alternatives
 
-6. PA5 implementation status: Implemented as method-dependent endpoint and concrete child use cases; not a separate third cancellation operation.
+A1. Unowned/missing order: 404\.
 
-7. # **Flow of Events**
+#### State and authorization conditions
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A2. Invalid reason, status or malformed request: reject; COD and VNPay eligibility differ.
 
-   2. ## **Basic Flow** 
+A3. Repeated request uses recorded result according to method; no double cancellation, release or credit.
 
-   3. 1\. Customer opens owned order detail and chooses cancellation where eligible.
+### Additional outcomes and service failures
 
-   4. 2\. System identifies recorded payment method and validates current state; customer confirms action and provides reason according to method.
+A4. Reject unauthorized/expired auth; timeout: read authoritative order/request state before claiming success.
 
-   5. 3\. Send POST /api/me/orders/{orderId}/cancel.
+# Special Requirements
 
-   6. 4\. For COD, execute UC-062; valid immediate cancellation/replay returns 204\.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   7. 5\. For VNPay, execute UC-063; an eligible request returns 202 and remains subject to admin approval; replay of refunded request returns 200\.
+## Use-case quality and integrity constraints
 
-   8. 6\. Reload order detail and show actual order/cancellation request and credited points where available.
+- Do not show a single unconditional cancellation outcome. VNPay requires nonblank reason and confirmed order for new customer request; COD immediate rule differs.
 
-   9. ## **Alternative Flows**
+- Inventory and points changes follow the concrete cancellation transaction. Refund-to-points is not a provider refund.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+# Preconditions
 
-      2. ### *Input validation and business-rule alternatives*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         1. A1. Unowned/missing order: 404\.
+## Conditions that must hold
 
-         2. #### State and authorization conditions
+- Authenticated Customer; owned order; applicable method-specific conditions.
 
-      3. A2. Invalid reason, status or malformed request: reject; COD and VNPay eligibility differ.
+# Postconditions
 
-      4. A3. Repeated request uses recorded result according to method; no double cancellation, release or credit.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      5. ### *Additional outcomes and service failures*
+## Success and failure states
 
-8. A4. Reject unauthorized/expired auth; timeout: read authoritative order/request state before claiming success.
+- One concrete flow succeeds or a valid recorded replay is returned; rejected action does not imply cancellation.
 
-9. # **Special Requirements**
+# Extension Points
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   2. ## **Use-case quality and integrity constraints**
-
-10. • Do not show a single unconditional cancellation outcome. VNPay requires nonblank reason and confirmed order for new customer request; COD immediate rule differs.
-
-11. • Inventory and points changes follow the concrete cancellation transaction. Refund-to-points is not a provider refund.
-
-12. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-13. • Authenticated Customer; owned order; applicable method-specific conditions.
-
-14. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-15. • One concrete flow succeeds or a valid recorded replay is returned; rejected action does not imply cancellation.
-
-16. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Extends UC-039; generalized by UC-062 and UC-063; UC-044 reviews paid cancellation. UC-043 standalone refund removed from final Model.
 

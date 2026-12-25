@@ -1,10 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-10 \-- 053 \-- Search Products Using Natural Language**
+# FG-10 \-- 053 \-- Search Products Using Natural Language
 
-# **Version 1.3**
+# Version 1.3
 
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -27,11 +27,13 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-  - [Related use cases and scope](#related-use-cases-and-scope)
-  - [Implementation and Live Verification](#implementation-and-live-verification)
-  - [Application Screens](#application-screens)
+    - [Related use cases and scope](#related-use-cases-and-scope)
+    - [Implementation and Live Verification](#implementation-and-live-verification)
+    - [Application Screens](#application-screens)
 
 # Use-Case Name
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
    UC-053 — Search Products Using Natural Language
 
@@ -46,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Basic Flow
 
@@ -75,6 +79,8 @@
 
 # Special Requirements
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Use-case quality and integrity constraints
 
    • Every product name, price and link presented as a Chạm Tech catalog item must originate from a successful Backend catalog tool call in the same turn.
@@ -85,6 +91,8 @@
 
 # Preconditions
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Conditions that must hold
 
    • The actor has opened the AI Chat Widget (`UC-052`).
@@ -92,6 +100,8 @@
    • Backend catalog endpoints and AI-SWE are reachable.
 
 # Postconditions
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Success and failure states
 
@@ -104,6 +114,8 @@
    • An empty-result or service-unavailable notice is displayed; no fabricated products are shown.
 
 # Extension Points
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ### Related use cases and scope
 

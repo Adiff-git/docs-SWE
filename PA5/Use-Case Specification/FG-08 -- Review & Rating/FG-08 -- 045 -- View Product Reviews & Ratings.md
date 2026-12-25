@@ -1,10 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-08 \-- 045 \-- View Product Reviews & Ratings**
+# FG-08 \-- 045 \-- View Product Reviews & Ratings
 
-# **Version 1.3**
+# Version 1.3
 
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -28,11 +28,13 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-  - [Related use cases and scope](#related-use-cases-and-scope)
-  - [Implementation and Live Verification](#implementation-and-live-verification)
-  - [Application Screens](#application-screens)
+    - [Related use cases and scope](#related-use-cases-and-scope)
+    - [Implementation and Live Verification](#implementation-and-live-verification)
+    - [Application Screens](#application-screens)
 
 # Use-Case Name
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
    UC-045 — View Product Reviews & Ratings
 
@@ -47,6 +49,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
 ## Basic Flow
 
@@ -82,6 +86,8 @@
 
 # Special Requirements
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
+
 ## Use-case quality and integrity constraints
 
    • Compute the average rating and 1-to-5-star distribution consistently from the authoritative server-side review records; round only for display.
@@ -94,6 +100,8 @@
 
 # Preconditions
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
+
 ## Conditions that must hold
 
    • The Guest or Customer can access the public storefront.
@@ -101,6 +109,8 @@
    • A valid product identifier is provided via the product detail route (`/products/:productId`).
 
 # Postconditions
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
 ## Success and failure states
 
@@ -113,6 +123,8 @@
    • No private customer data is disclosed; failed reads leave persisted review records unchanged and preserve access to other product details.
 
 # Extension Points
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
 ### Related use cases and scope
 

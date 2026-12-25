@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-03 \-- 018 \-- View Recently Viewed Products**
+# FG-03 \-- 018 \-- View Recently Viewed Products
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -34,6 +33,8 @@
 
 # Use-Case Name
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
    UC-018 — View Recently Viewed Products
 
 ## Brief Description
@@ -47,6 +48,8 @@
    Priority: Optional
 
 # Flow of Events
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -80,6 +83,8 @@
 
 # Special Requirements
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • The history must be scoped to the authenticated Customer. One Customer must never see another Customer's viewed-product history.
@@ -92,6 +97,8 @@
 
 # Preconditions
 
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The Customer is authenticated.
@@ -101,6 +108,8 @@
    • The Customer has permission to access only their own activity history.
 
 # Postconditions
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Success and failure states
 
@@ -115,6 +124,8 @@
    • Viewing history does not modify product, inventory, cart, or order data.
 
 # Extension Points
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

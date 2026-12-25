@@ -1,140 +1,122 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 037 \-- Manage Product Stock**
+# FG-06 \-- 037 \-- Manage Product Stock
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify inventory implementation versus admin stock workflow. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-037 — Manage Product Stock
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator views variant stock and audit history and makes authorized replenishments or corrections without violating inventory reservations.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 037 \-- Manage Product Stock** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. List inventory via GET /api/admin/inventory/variants; open detail via /{variantId} and history via /{variantId}/history with pagination.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. System displays authoritative on-hand, reserved and available quantities and status as returned by Backend.
 
-   2. UC-037 — Manage Product Stock
+3\. Choose replenish or correct. Enter signed integer delta and reason; replenishment requires positive delta, correction nonzero delta.
 
-   3. ## **Brief Description**
+4\. Submit POST /api/admin/inventory/variants/{variantId}/replenishments or /corrections with operationId, delta and reason.
 
-2. Administrator views variant stock and audit history and makes authorized replenishments or corrections without violating inventory reservations.
+5\. Backend validates target, command and stock constraints; applies atomic operation and journals it with actor and operation identity.
 
-3. Functional group: FG-06 — Product Management
+6\. Refresh balances and history from backend response; exact replay of committed operation does not add inventory again.
 
-4. Actor(s): Administrator
+## Alternative Flows
 
-5. Priority: Core
+### Input validation and business-rule alternatives
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+A1. Invalid operationId, quantity or reason: reject; no journal entry for a successful mutation is fabricated.
 
-7. # **Flow of Events**
+A2. Correction would cause negative/invalid balance or violate reserved capacity: conflict/validation failure.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+#### State and authorization conditions
 
-   2. ## **Basic Flow** 
+A3. Missing or archived variant: reject; archived inventory read-only.
 
-   3. 1\. List inventory via GET /api/admin/inventory/variants; open detail via /{variantId} and history via /{variantId}/history with pagination.
+A4. Reused operationId with incompatible command or concurrent change: conflict; retrieve current state.
 
-   4. 2\. System displays authoritative on-hand, reserved and available quantities and status as returned by Backend.
+### Additional outcomes and service failures
 
-   5. 3\. Choose replenish or correct. Enter signed integer delta and reason; replenishment requires positive delta, correction nonzero delta.
+A5. Lost response: retry the same logical command with same operationId, not a new one.
 
-   6. 4\. Submit POST /api/admin/inventory/variants/{variantId}/replenishments or /corrections with operationId, delta and reason.
+A6. Unauthorized or unavailable service: do not claim stock changed.
 
-   7. 5\. Backend validates target, command and stock constraints; applies atomic operation and journals it with actor and operation identity.
+# Special Requirements
 
-   8. 6\. Refresh balances and history from backend response; exact replay of committed operation does not add inventory again.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   9. ## **Alternative Flows**
+## Use-case quality and integrity constraints
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Distinguish on-hand, reserved and available. Checkout uses reservation, release and consumption, not generic stock overwrite.
 
-      2. ### *Input validation and business-rule alternatives*
+- Use operation identity and atomic journal \+ balance operations; enforce integrity under concurrent checkout/admin edits.
 
-         1. A1. Invalid operationId, quantity or reason: reject; no journal entry for a successful mutation is fabricated.
+# Preconditions
 
-         2. A2. Correction would cause negative/invalid balance or violate reserved capacity: conflict/validation failure.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         3. #### State and authorization conditions
+## Conditions that must hold
 
-      3. A3. Missing or archived variant: reject; archived inventory read-only.
+- Eligible ROLE\_ADMIN; target variant writable and valid adjustment.
 
-      4. A4. Reused operationId with incompatible command or concurrent change: conflict; retrieve current state.
+# Postconditions
 
-      5. ### *Additional outcomes and service failures*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-8. A5. Lost response: retry the same logical command with same operationId, not a new one.
+## Success and failure states
 
-9. A6. Unauthorized or unavailable service: do not claim stock changed.
+- Atomic adjustment and corresponding journal entry; exact replay returns recorded result; invalid adjustment leaves inventory unchanged.
 
-10. # **Special Requirements**
+# Extension Points
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-    2. ## **Use-case quality and integrity constraints**
-
-11. • Distinguish on-hand, reserved and available. Checkout uses reservation, release and consumption, not generic stock overwrite.
-
-12. • Use operation identity and atomic journal \+ balance operations; enforce integrity under concurrent checkout/admin edits.
-
-13. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-14. • Eligible ROLE\_ADMIN; target variant writable and valid adjustment.
-
-15. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-16. • Atomic adjustment and corresponding journal entry; exact replay returns recorded result; invalid adjustment leaves inventory unchanged.
-
-17. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Related UC-025/026, UC-031/034, UC-062/063 and UC-044.
 

@@ -1,136 +1,118 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-07 \-- 043 \-- Request Refund**
+# FG-07 \-- 043 \-- Request Refund
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Mark refund request as upcoming. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-043 — Request Refund
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Historical standalone request-refund use case is not an independent PA5 API. Actual refund behavior is credit to the internal points wallet on approved VNPay order cancellation, handled by UC-063 and UC-044.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-07 — Order Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Customer; Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Optional / Superseded standalone use case
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Standalone request/partial item refund not implemented; refund-to-points for eligible paid cancellations is implemented elsewhere.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-07 \-- 043 \-- Request Refund** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. No executable standalone Request Refund action in final PA5 Model.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. For eligible confirmed VNPay order, Customer follows UC-063 using the cancellation endpoint and required reason.
 
-   2. UC-043 — Request Refund
+3\. Administrator reviews via UC-044; approval cancels eligible order, releases relevant inventory reservations and credits qualifying cash payable plus points used to wallet once.
 
-   3. ## **Brief Description**
+4\. System records REFUNDED cancellation request and credited amount; customer views result in order detail.
 
-2. Historical standalone request-refund use case is not an independent PA5 API. Actual refund behavior is credit to the internal points wallet on approved VNPay order cancellation, handled by UC-063 and UC-044.
+5\. There is no assertion of direct VNPay transfer, item-level refund or electronic return flow.
 
-3. Functional group: FG-07 — Order Management
+## Alternative Flows
 
-4. Actor(s): Customer; Administrator
+### Input validation and business-rule alternatives
 
-5. Priority: Optional / Superseded standalone use case
+A1. Ineligible order or unauthorized request: reject according to UC-063.
 
-6. PA5 implementation status: Standalone request/partial item refund not implemented; refund-to-points for eligible paid cancellations is implemented elsewhere.
+#### State and authorization conditions
 
-7. # **Flow of Events**
+A2. Reject cancellation request: no refund credit; order remains in its actual current state.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A3. Duplicate approval: recorded result, no second credit.
 
-   2. ## **Basic Flow** 
+### Additional outcomes and service failures
 
-   3. 1\. No executable standalone Request Refund action in final PA5 Model.
+A4. Direct refund to original payment instrument or partial return/refund is outside implemented flow; do not advertise it.
 
-   4. 2\. For eligible confirmed VNPay order, Customer follows UC-063 using the cancellation endpoint and required reason.
+A5. COD cancellation returns spent points when applicable through UC-062.
 
-   5. 3\. Administrator reviews via UC-044; approval cancels eligible order, releases relevant inventory reservations and credits qualifying cash payable plus points used to wallet once.
+# Special Requirements
 
-   6. 4\. System records REFUNDED cancellation request and credited amount; customer views result in order detail.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   7. 5\. There is no assertion of direct VNPay transfer, item-level refund or electronic return flow.
+## Use-case quality and integrity constraints
 
-   8. ## **Alternative Flows**
+- Credit to points is not an external provider refund. Ledger and order cancellation are transactional; no independent refund request entity is assumed.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Preserve historical prototype only for traceability; test refund-to-points under UC-063/044.
 
-      2. ### *Input validation and business-rule alternatives*
+# Preconditions
 
-         1. A1. Ineligible order or unauthorized request: reject according to UC-063.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         2. #### State and authorization conditions
+## Conditions that must hold
 
-      3. A2. Reject cancellation request: no refund credit; order remains in its actual current state.
+- For supported refund-to-points, eligible paid VNPay order/cancellation and admin approval per UC-063/044; standalone UC-043 not applicable.
 
-      4. A3. Duplicate approval: recorded result, no second credit.
+# Postconditions
 
-      5. ### *Additional outcomes and service failures*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-8. A4. Direct refund to original payment instrument or partial return/refund is outside implemented flow; do not advertise it.
+## Success and failure states
 
-9. A5. COD cancellation returns spent points when applicable through UC-062.
+- Supported cancellation approval records exactly one points credit; no unsupported gateway refund or item-return status is claimed.
 
-10. # **Special Requirements**
+# Extension Points
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-    2. ## **Use-case quality and integrity constraints**
-
-11. • Credit to points is not an external provider refund. Ledger and order cancellation are transactional; no independent refund request entity is assumed.
-
-12. • Preserve historical prototype only for traceability; test refund-to-points under UC-063/044.
-
-13. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-14. • For supported refund-to-points, eligible paid VNPay order/cancellation and admin approval per UC-063/044; standalone UC-043 not applicable.
-
-15. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-16. • Supported cancellation approval records exactly one points credit; no unsupported gateway refund or item-return status is claimed.
-
-17. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Removed as independent use case in PA5 Model; superseded by UC-063 and UC-044; related UC-028 and UC-039.
 

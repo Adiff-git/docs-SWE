@@ -1,148 +1,130 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-07 \-- 044 \-- Process Customer Orders**
+# FG-07 \-- 044 \-- Process Customer Orders
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify planned admin processing and supported order states. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-044 — Process Customer Orders
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator processes customer orders through allowed state transitions, confirms COD collection at completion, and reviews paid VNPay cancellation requests with refund-to-points.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-07 — Order Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin order and cancellation APIs and frontend clients implemented; reviewed against the current source and UI.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-07 \-- 044 \-- Process Customer Orders** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Administrator lists GET /api/admin/orders with supported status, orderNumber, from, to, page, size and sort filters; opens detail GET /api/admin/orders/{orderId}.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. System displays customer, immutable purchase/item detail, payment record and admin transitions.
 
-   2. UC-044 — Process Customer Orders
+3\. Administrator explicitly chooses permitted state update; submit PATCH /api/admin/orders/{orderId}/status with status and cancellation reason if applicable.
 
-   3. ## **Brief Description**
+4\. Backend validates current state under lock: PENDING → CONFIRMED, CONFIRMED → SHIPPING, eligible SHIPPING → COMPLETED; corresponding valid repeats are no-ops. Conditional cancellation follows allowed COD or VNPay rules.
 
-2. Administrator processes customer orders through allowed state transitions, confirms COD collection at completion, and reviews paid VNPay cancellation requests with refund-to-points.
+5\. Completion consumes applicable reservations; when COD, database payment becomes PAID and admin collection confirmation is recorded. Persist transition audit and return 204\.
 
-3. Functional group: FG-07 — Order Management
+6\. For VNPay cancellation requests, list/detail via /api/admin/order-cancellation-requests, choose approve or reject (POST /{requestId}/approve or /reject).
 
-4. Actor(s): Administrator
+7\. Approval of eligible open request cancels the order, releases applicable reservations and credits points once (cash payable plus prior points used), recording REFUNDED request; rejection records REJECTED without refund.
 
-5. Priority: Core
+8\. Administrator may directly cancel an eligible paid VNPay order using current admin order status operation with required reason; code delegates to paid cancellation service. This is not a provider refund.
 
-6. PA5 implementation status: Backend admin order and cancellation APIs and frontend clients implemented; reviewed against the current source and UI.
+9\. Reload authoritative order/request state and audit information.
 
-7. # **Flow of Events**
+## Alternative Flows
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+### Input validation and business-rule alternatives
 
-   2. ## **Basic Flow** 
+A1. Illegal status transition, stale order state or ineligible cancellation: 409; no unauthorized mutation.
 
-   3. 1\. Administrator lists GET /api/admin/orders with supported status, orderNumber, from, to, page, size and sort filters; opens detail GET /api/admin/orders/{orderId}.
+A2. An open cancellation request blocks shipping advancement or completion; process request first.
 
-   4. 2\. System displays customer, immutable purchase/item detail, payment record and admin transitions.
+#### State and authorization conditions
 
-   5. 3\. Administrator explicitly chooses permitted state update; submit PATCH /api/admin/orders/{orderId}/status with status and cancellation reason if applicable.
+A3. Invalid reason/status/media type or absent resource: reject according to API.
 
-   6. 4\. Backend validates current state under lock: PENDING → CONFIRMED, CONFIRMED → SHIPPING, eligible SHIPPING → COMPLETED; corresponding valid repeats are no-ops. Conditional cancellation follows allowed COD or VNPay rules.
+A4. Duplicate compatible approval/rejection or completed transition: recorded result/no duplicate inventory or points mutation; conflicting review decision returns conflict.
 
-   7. 5\. Completion consumes applicable reservations; when COD, database payment becomes PAID and admin collection confirmation is recorded. Persist transition audit and return 204\.
+### Additional outcomes and service failures
 
-   8. 6\. For VNPay cancellation requests, list/detail via /api/admin/order-cancellation-requests, choose approve or reject (POST /{requestId}/approve or /reject).
+A5. Stock, payment, point ledger or transaction conflict: do not report status update as successful.
 
-   9. 7\. Approval of eligible open request cancels the order, releases applicable reservations and credits points once (cash payable plus prior points used), recording REFUNDED request; rejection records REJECTED without refund.
+A6. Missing credentials/wrong role or timeout: deny or retrieve authoritative state before retry.
 
-   10. 8\. Administrator may directly cancel an eligible paid VNPay order using current admin order status operation with required reason; code delegates to paid cancellation service. This is not a provider refund.
+# Special Requirements
 
-   11. 9\. Reload authoritative order/request state and audit information.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   12. ## **Alternative Flows**
+## Use-case quality and integrity constraints
 
-       1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Backend applies transactional state changes, inventory resolution, payment/points ledger and audit records; no fake status from client.
 
-       2. ### *Input validation and business-rule alternatives*
+- Direct VNPay admin cancellation in Java implementation takes precedence over older conflicting Spec Kit contract; reason required, points credit not gateway refund.
 
-          1. A1. Illegal status transition, stale order state or ineligible cancellation: 409; no unauthorized mutation.
+- Separate order, payment and cancellation states; no generic arbitrary transition.
 
-          2. A2. An open cancellation request blocks shipping advancement or completion; process request first.
+# Preconditions
 
-          3. #### State and authorization conditions
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-       3. A3. Invalid reason/status/media type or absent resource: reject according to API.
+## Conditions that must hold
 
-       4. A4. Duplicate compatible approval/rejection or completed transition: recorded result/no duplicate inventory or points mutation; conflicting review decision returns conflict.
+- Eligible ROLE\_ADMIN; valid existing order/request and a permitted transition or review decision.
 
-       5. ### *Additional outcomes and service failures*
+# Postconditions
 
-8. A5. Stock, payment, point ledger or transaction conflict: do not report status update as successful.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-9. A6. Missing credentials/wrong role or timeout: deny or retrieve authoritative state before retry.
+## Success and failure states
 
-10. # **Special Requirements**
+- Valid status or review operation commits once with appropriate inventory/payment/points and audit effects; invalid request leaves committed state unchanged.
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+# Extension Points
 
-    2. ## **Use-case quality and integrity constraints**
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-11. • Backend applies transactional state changes, inventory resolution, payment/points ledger and audit records; no fake status from client.
-
-12. • Direct VNPay admin cancellation in Java implementation takes precedence over older conflicting Spec Kit contract; reason required, points credit not gateway refund.
-
-13. • Separate order, payment and cancellation states; no generic arbitrary transition.
-
-14. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-15. • Eligible ROLE\_ADMIN; valid existing order/request and a permitted transition or review decision.
-
-16. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-17. • Valid status or review operation commits once with appropriate inventory/payment/points and audit effects; invalid request leaves committed state unchanged.
-
-18. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Related UC-039/040, UC-041/062/063, UC-027 COD settlement, UC-037 inventory. Standalone UC-043 not required.
 

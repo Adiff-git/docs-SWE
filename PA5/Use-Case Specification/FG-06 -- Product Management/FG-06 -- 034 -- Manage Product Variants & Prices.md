@@ -1,138 +1,120 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 034 \-- Manage Product Variants & Prices**
+# FG-06 \-- 034 \-- Manage Product Variants & Prices
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Distinguish variant reads/pricing from admin variant editing. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-034 — Manage Product Variants & Prices
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator manages variant options, SKU, selling prices and enable/disable state within a Product aggregate.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 034 \-- Manage Product Variants & Prices** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. Open product editor and list variants via GET /api/admin/catalog/products/{productId}/variants; obtain Product version and taxonomy version.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. Create new variant via POST on the variants collection with required SKU, options, price and revisions.
 
-   2. UC-034 — Manage Product Variants & Prices
+3\. Edit supported variant fields via PATCH /api/admin/catalog/products/{productId}/variants/{variantId}; submit current aggregate revision tokens.
 
-   3. ## **Brief Description**
+4\. Enable or disable existing variant via POST .../{variantId}/enable or /disable after confirmation.
 
-2. Administrator manages variant options, SKU, selling prices and enable/disable state within a Product aggregate.
+5\. Backend validates ownership, canonical identifiers, exact integer VND selling price, sibling uniqueness and aggregate publication rules; returns updated mutation and revisions.
 
-3. Functional group: FG-06 — Product Management
+6\. Reload authoritative variant data; edit technical specs via UC-036, stock via UC-037.
 
-4. Actor(s): Administrator
+## Alternative Flows
 
-5. Priority: Core
+### Input validation and business-rule alternatives
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+A1. Invalid SKU, options, money/field values, duplicate or conflicting sibling variant: reject.
 
-7. # **Flow of Events**
+#### State and authorization conditions
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A2. Product/variant missing, mismatched parent, archived restrictions or invalid published aggregate: reject.
 
-   2. ## **Basic Flow** 
+A3. Stale expectedVersion/expectedTaxonomyVersion: conflict; reload instead of overwriting.
 
-   3. 1\. Open product editor and list variants via GET /api/admin/catalog/products/{productId}/variants; obtain Product version and taxonomy version.
+### Additional outcomes and service failures
 
-   4. 2\. Create new variant via POST on the variants collection with required SKU, options, price and revisions.
+A4. Invalid auth/role or request failure: preserve prior state.
 
-   5. 3\. Edit supported variant fields via PATCH /api/admin/catalog/products/{productId}/variants/{variantId}; submit current aggregate revision tokens.
+A5. No permanent variant deletion is exposed as part of this workflow.
 
-   6. 4\. Enable or disable existing variant via POST .../{variantId}/enable or /disable after confirmation.
+# Special Requirements
 
-   7. 5\. Backend validates ownership, canonical identifiers, exact integer VND selling price, sibling uniqueness and aggregate publication rules; returns updated mutation and revisions.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   8. 6\. Reload authoritative variant data; edit technical specs via UC-036, stock via UC-037.
+## Use-case quality and integrity constraints
 
-   9. ## **Alternative Flows**
+- Prices use exact integer VND money semantics. Versioned Product aggregate guards concurrent child mutations.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Eligibility and visibility follow product publication and variant enablement; historical purchase price snapshots remain immutable.
 
-      2. ### *Input validation and business-rule alternatives*
+# Preconditions
 
-         1. A1. Invalid SKU, options, money/field values, duplicate or conflicting sibling variant: reject.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         2. #### State and authorization conditions
+## Conditions that must hold
 
-      3. A2. Product/variant missing, mismatched parent, archived restrictions or invalid published aggregate: reject.
+- Eligible ROLE\_ADMIN; existing editable Product and valid current revision tokens.
 
-      4. A3. Stale expectedVersion/expectedTaxonomyVersion: conflict; reload instead of overwriting.
+# Postconditions
 
-      5. ### *Additional outcomes and service failures*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-8. A4. Invalid auth/role or request failure: preserve prior state.
+## Success and failure states
 
-9. A5. No permanent variant deletion is exposed as part of this workflow.
+- Valid variant mutation commits atomically and returns authoritative version; invalid operation leaves prior state unchanged.
 
-10. # **Special Requirements**
+# Extension Points
 
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-    2. ## **Use-case quality and integrity constraints**
-
-11. • Prices use exact integer VND money semantics. Versioned Product aggregate guards concurrent child mutations.
-
-12. • Eligibility and visibility follow product publication and variant enablement; historical purchase price snapshots remain immutable.
-
-13. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-14. • Eligible ROLE\_ADMIN; existing editable Product and valid current revision tokens.
-
-15. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-16. • Valid variant mutation commits atomically and returns authoritative version; invalid operation leaves prior state unchanged.
-
-17. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Extends UC-031; UC-036 extends variant editing; related UC-037 and checkout pricing.
 

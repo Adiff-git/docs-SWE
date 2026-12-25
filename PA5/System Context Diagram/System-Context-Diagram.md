@@ -81,7 +81,7 @@ flowchart LR
 
 ### 3.1 Human Actors
 - **Guest:** Browses the storefront catalog, searches and filters products, compares up to 3 products within the same category, views public ratings/reviews and AI review summaries, and chats with the AI assistant for product advice (blocked from private cart, checkout, order, and admin operations).
-- **Customer:** Authenticates via email/password (with 6-digit OTP verification) or Google OAuth2; manages profile, shipping addresses, wishlist, shopping cart, wallet vouchers, loyalty points, COD/VNPay checkout, order history/cancellation, product reviews, personalized recommendations, and human-in-the-loop AI shopping actions.
+- **Customer:** Authenticates via email/password (with 6-digit OTP verification) or Google OAuth2; manages profile, shipping addresses, shopping cart, wallet vouchers, loyalty points, COD/VNPay checkout, order history/cancellation, product reviews, personalized recommendations, and human-in-the-loop AI shopping actions.
 - **Administrator:** Authenticates via shared login routing (`ROLE_ADMIN`) to manage products, variants, categories, brands, inventory stock journals, customer accounts/points cash-out, orders and paid-order cancellation requests, vouchers, store settings, and sales statistics/CSV exports.
 
 ### 3.2 External Systems (Verified in PA5 Codebase)

@@ -313,8 +313,19 @@ flowchart LR
     uc058 -.->|"«extend» on an owned-order status request (Customer)"| uc052
 ```
 
-Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Guests and signed-in Customers can review the current conversation, resume it after refreshing the same tab, or clear it to start a new chat (`UC-059`). This use case excludes browsing saved conversations across sessions.
+Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Guests and signed-in Customers can review the current conversation, resume it after refreshing the same tab, or clear it to start a new chat; this client-side (`localStorage`) history is part of `UC-052`. The former `UC-059` Manage AI Conversation History (server-side history across sessions) was removed in PA5.
 
 **Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx` and `assistantApi.js`. For `UC-059`, `ChatWidget.jsx` stores one conversation per guest or customer key in `sessionStorage`. The **Làm mới** button clears the current conversation.
 
+## Deferred Use Cases (Retained for Traceability)
+Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
+The following use cases were specified in PA3/PA4 and keep their specification files in `Use-Case Specification/` for traceability. They are not drawn in the diagrams above because they are not part of the delivered PA5 scope.
+
+| Use Case | Functional Group | PA5 Status |
+| --- | --- | --- |
+| `UC-038` Import Product Data | FG-06 | Deferred. No administrator file-import API exists; the developer demo bootstrap is not this use case. |
+| `UC-042` Request Return | FG-07 | Out of scope. Completed-order details list store locations for in-person return assistance. |
+| `UC-043` Request Refund | FG-07 | Out of scope as a standalone request. Refund-to-points for approved paid cancellations is covered by `UC-063` and `UC-044`. |
+
+`UC-022` Manage Wishlist (FG-03), `UC-050` Moderate Product Reviews (FG-08) and `UC-059` Manage AI Conversation History (FG-10) were removed in PA5 and have no specification file.

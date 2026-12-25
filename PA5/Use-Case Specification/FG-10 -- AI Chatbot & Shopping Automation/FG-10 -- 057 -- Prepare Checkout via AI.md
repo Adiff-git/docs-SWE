@@ -1,10 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-10 \-- 057 \-- Prepare Checkout via AI**
+# FG-10 \-- 057 \-- Prepare Checkout via AI
 
-# **Version 1.3**
+# Version 1.3
 
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -27,11 +27,13 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-  - [Related use cases and scope](#related-use-cases-and-scope)
-  - [Implementation and Live Verification](#implementation-and-live-verification)
-  - [Application Screens](#application-screens)
+    - [Related use cases and scope](#related-use-cases-and-scope)
+    - [Implementation and Live Verification](#implementation-and-live-verification)
+    - [Application Screens](#application-screens)
 
 # Use-Case Name
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
    UC-057 — Prepare Checkout via AI
 
@@ -46,6 +48,8 @@
    Priority: Core
 
 # Flow of Events
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Basic Flow
 
@@ -79,6 +83,8 @@
 
 # Special Requirements
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Use-case quality and integrity constraints
 
    • Never submit `POST /api/me/cart/checkout` automatically inside an AI turn; always require explicit Customer confirmation and hand off to `/checkout` (`UC-025` / `UC-026`) for final payment and order placement.
@@ -89,6 +95,8 @@
 
 # Preconditions
 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 ## Conditions that must hold
 
    • The Customer is authenticated (`ROLE_USER`).
@@ -96,6 +104,8 @@
    • The Customer has at least one eligible item in their cart (or specifies an in-stock product for express checkout).
 
 # Postconditions
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ## Success and failure states
 
@@ -108,6 +118,8 @@
    • No order is placed and no cart or payment mutation occurs without explicit confirmation.
 
 # Extension Points
+
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
 ### Related use cases and scope
 

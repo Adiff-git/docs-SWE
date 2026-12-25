@@ -1,136 +1,118 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 032 \-- Manage Product Categories**
+# FG-06 \-- 032 \-- Manage Product Categories
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify category administration status and primary actions. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-032 — Manage Product Categories
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator manages hierarchical categories through supported create, edit and delete operations; taxonomy revisions protect cross-product consistency.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 032 \-- Manage Product Categories** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. List categories through GET /api/admin/catalog/categories; open category detail and obtain category/taxonomy revision.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. Create via POST /api/admin/catalog/categories using valid normalized name and optional parent with required taxonomy precondition.
 
-   2. UC-032 — Manage Product Categories
+3\. Edit via PATCH /api/admin/catalog/categories/{id}; supply expectedVersion and expectedTaxonomyVersion and changed name/parent. Explicit null parent moves to root where permitted.
 
-   3. ## **Brief Description**
+4\. Delete via DELETE /api/admin/catalog/categories/{id} with current revision query parameters after confirmation.
 
-2. Administrator manages hierarchical categories through supported create, edit and delete operations; taxonomy revisions protect cross-product consistency.
+5\. Backend validates hierarchy, references, uniqueness and affected taxonomy/catalog integrity, then returns current state/revisions or no content for delete; reload UI.
 
-3. Functional group: FG-06 — Product Management
+## Alternative Flows
 
-4. Actor(s): Administrator
+### Input validation and business-rule alternatives
 
-5. Priority: Core
+A1. Duplicate normalized sibling name or malformed name: reject.
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+A2. Parent absent or proposed parent is self/descendant: reject invalid hierarchy.
 
-7. # **Flow of Events**
+#### State and authorization conditions
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A3. Category still referenced by a Product, child Category or Voucher: reject deletion (409); no silent reassignment.
 
-   2. ## **Basic Flow** 
+A4. Stale category/taxonomy version: conflict; reload.
 
-   3. 1\. List categories through GET /api/admin/catalog/categories; open category detail and obtain category/taxonomy revision.
+### Additional outcomes and service failures
 
-   4. 2\. Create via POST /api/admin/catalog/categories using valid normalized name and optional parent with required taxonomy precondition.
+A5. Unauthorized or unavailable category/backend: show actual error; preserve confirmed taxonomy.
 
-   5. 3\. Edit via PATCH /api/admin/catalog/categories/{id}; supply expectedVersion and expectedTaxonomyVersion and changed name/parent. Explicit null parent moves to root where permitted.
+# Special Requirements
 
-   6. 4\. Delete via DELETE /api/admin/catalog/categories/{id} with current revision query parameters after confirmation.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   7. 5\. Backend validates hierarchy, references, uniqueness and affected taxonomy/catalog integrity, then returns current state/revisions or no content for delete; reload UI.
+## Use-case quality and integrity constraints
 
-   8. ## **Alternative Flows**
+- Categories form valid acyclic hierarchy; changes cannot invalidate published aggregates or silently break references. Delete is not a generic deactivate toggle.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+- Current revision tokens and atomic taxonomy adjustments protect concurrent mutations.
 
-      2. ### *Input validation and business-rule alternatives*
+# Preconditions
 
-         1. A1. Duplicate normalized sibling name or malformed name: reject.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         2. A2. Parent absent or proposed parent is self/descendant: reject invalid hierarchy.
+## Conditions that must hold
 
-         3. #### State and authorization conditions
+- Eligible ROLE\_ADMIN; existing category/parent as required and current revision tokens.
 
-      3. A3. Category still referenced by a Product, child Category or Voucher: reject deletion (409); no silent reassignment.
+# Postconditions
 
-      4. A4. Stale category/taxonomy version: conflict; reload.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      5. ### *Additional outcomes and service failures*
+## Success and failure states
 
-8. A5. Unauthorized or unavailable category/backend: show actual error; preserve confirmed taxonomy.
+- Valid taxonomy operation persists and returns authoritative version; invalid/dependency conflict leaves existing state unchanged.
 
-9. # **Special Requirements**
+# Extension Points
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   2. ## **Use-case quality and integrity constraints**
-
-10. • Categories form valid acyclic hierarchy; changes cannot invalidate published aggregates or silently break references. Delete is not a generic deactivate toggle.
-
-11. • Current revision tokens and atomic taxonomy adjustments protect concurrent mutations.
-
-12. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-13. • Eligible ROLE\_ADMIN; existing category/parent as required and current revision tokens.
-
-14. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-15. • Valid taxonomy operation persists and returns authoritative version; invalid/dependency conflict leaves existing state unchanged.
-
-16. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Related UC-031, UC-034, UC-049 and catalog browse/filter workflows.
 

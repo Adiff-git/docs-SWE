@@ -1,11 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-04 \-- 023 \-- Manage Shopping Cart**
+# FG-04 \-- 023 \-- Manage Shopping Cart
 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -37,6 +36,8 @@
 
 # Use-Case Name
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
    UC-023 — Manage Shopping Cart 
 
 ## Brief Description
@@ -46,6 +47,8 @@
    Primary actor: Customer.
 
 # Flow of Events
+
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -131,6 +134,8 @@ At Basic Flow step 4, the customer chooses another variant of the same product. 
 
 # Special Requirements
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 - Stock check on the server: every add and every quantity change is checked against current stock on the server, not only in the browser.
 
 - Persistence: the cart belongs to the customer's account and is still there after logout and on another device or browser.
@@ -141,17 +146,23 @@ At Basic Flow step 4, the customer chooses another variant of the same product. 
 
 # Preconditions
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 - The customer is logged in with a customer account.
 
 - For *Add Product to Cart* only: the product is active and the chosen variant is in stock.
 
 # Postconditions
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
+
 - The cart saved to the customer's account matches the last confirmed items, quantities, and selection, and the header cart count matches it  
 - If the customer continued, the selected items and quantities are handed to Checkout. The cart is not emptied by this use case.  
 -  If a change was rejected or a system error occurred, the cart stays as last saved.
 
 # Extension Points
+
+Performed by: Nguyễn Công Kiên | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Công Kiên
 
 **Location**: Basic Flow, between steps 7 and 8, after the system confirms the selection and stock.
 

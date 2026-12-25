@@ -1,128 +1,110 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 038 \-- Import Product Data**
+# FG-06 \-- 038 \-- Import Product Data
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Distinguish developer bootstrap from admin import feature. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-038 — Import Product Data
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Historical optional scope: administrator-facing catalog file import with preview and commit was proposed in PA3/PA4. PA5 does not implement this as an administrator feature.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Optional / Deferred
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Deferred in PA5 Use-Case Model. No live administrator file import API found. Developer demo bootstrap exists but is not UC-038.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 038 \-- Import Product Data** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. No executable customer/admin Basic Flow exists in the final application for this use case.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. Historical proposed flow (not acceptance criteria): upload structured catalog data, validate records, preview changes, approve import and review result.
 
-   2. UC-038 — Import Product Data
+3\. Current catalog administration uses UC-031–037 for supported operations. Demo dataset initialization is performed separately by authorized developers using setup/bootstrap tooling.
 
-   3. ## **Brief Description**
+## Alternative Flows
 
-2. Historical optional scope: administrator-facing catalog file import with preview and commit was proposed in PA3/PA4. PA5 does not implement this as an administrator feature.
+### Input validation and business-rule alternatives
 
-3. Functional group: FG-06 — Product Management
+A1. User opens a mock/prototype import screen: do not assert a live import or persisted changes.
 
-4. Actor(s): Administrator
+#### State and authorization conditions
 
-5. Priority: Optional / Deferred
+A2. Invalid import files, duplicate imports and commit failures remain future design concerns; no supported endpoints are documented.
 
-6. PA5 implementation status: Deferred in PA5 Use-Case Model. No live administrator file import API found. Developer demo bootstrap exists but is not UC-038.
+### Additional outcomes and service failures
 
-7. # **Flow of Events**
+A3. Do not use successful demo bootstrap as evidence of admin import. The setup process has separate operational verification.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+# Special Requirements
 
-   2. ## **Basic Flow** 
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   3. 1\. No executable customer/admin Basic Flow exists in the final application for this use case.
+## Use-case quality and integrity constraints
 
-   4. 2\. Historical proposed flow (not acceptance criteria): upload structured catalog data, validate records, preview changes, approve import and review result.
+- No backend acceptance test should treat import UI as implemented. Preserve historical requirements and prototypes only for traceability.
 
-   5. 3\. Current catalog administration uses UC-031–037 for supported operations. Demo dataset initialization is performed separately by authorized developers using setup/bootstrap tooling.
+- Document optional/deferred status in final scope and test plan.
 
-   6. ## **Alternative Flows**
+# Preconditions
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      2. ### *Input validation and business-rule alternatives*
+## Conditions that must hold
 
-         1. A1. User opens a mock/prototype import screen: do not assert a live import or persisted changes.
+- Not applicable in current PA5 runtime; future implementation needs approved import API and policy.
 
-         2. #### State and authorization conditions
+# Postconditions
 
-      3. A2. Invalid import files, duplicate imports and commit failures remain future design concerns; no supported endpoints are documented.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      4. ### *Additional outcomes and service failures*
+## Success and failure states
 
-8. A3. Do not use successful demo bootstrap as evidence of admin import. The setup process has separate operational verification.
+- No user-facing import is claimed or executed; no fabricated success.
 
-9. # **Special Requirements**
+# Extension Points
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   2. ## **Use-case quality and integrity constraints**
-
-10. • No backend acceptance test should treat import UI as implemented. Preserve historical requirements and prototypes only for traceability.
-
-11. • Document optional/deferred status in final scope and test plan.
-
-12. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-13. • Not applicable in current PA5 runtime; future implementation needs approved import API and policy.
-
-14. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-15. • No user-facing import is claimed or executed; no fabricated success.
-
-16. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Deferred in PA5 FG-06 Model; UC-031–037 provide live admin catalog functions.
 

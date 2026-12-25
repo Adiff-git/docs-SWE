@@ -1,10 +1,10 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-03 \-- 020 \-- View Personalized Recommendations**
+# FG-03 \-- 020 \-- View Personalized Recommendations
 
-# **Version 1.0**
+# Version 1.0
 
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
@@ -31,6 +31,8 @@
 
 # Use-Case Name
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
    UC-020 — View Personalized Recommendations
 
 ## Brief Description
@@ -44,6 +46,8 @@
    Priority: Optional
 
 # Flow of Events
+
+Performed by: Nguyễn Công Kiên | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Basic Flow
 
@@ -77,6 +81,8 @@
 
 # Special Requirements
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Use-case quality and integrity constraints
 
    • Keep each recommendation result associated with the current user and session. Never show a previous Customer’s suggestions after an account change.
@@ -87,6 +93,8 @@
 
 # Preconditions
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Conditions that must hold
 
    • The Customer is signed in to the storefront.
@@ -95,6 +103,8 @@
 
 # Postconditions
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
+
 ## Success and failure states
 
    • Success. The Customer sees their personalized suggestions, public suggestions after a fallback, or an explicit empty state.
@@ -102,6 +112,8 @@
    • Failure. If neither request succeeds, the Customer can retry. Viewing suggestions leaves the cart unchanged.
 
 # Extension Points
+
+Performed by: Nguyễn Công Kiên | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Công Kiên
 
 ## Related use cases and scope
 

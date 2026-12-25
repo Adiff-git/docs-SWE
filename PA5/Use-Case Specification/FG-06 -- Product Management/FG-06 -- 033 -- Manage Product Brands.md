@@ -1,134 +1,116 @@
-# **Electronics Store E-commerce Website**
+# Electronics Store E-commerce Website
 
-# **FG-06 \-- 033 \-- Manage Product Brands**
+# FG-06 \-- 033 \-- Manage Product Brands
 
-# 
+# Version 1.3
 
-# **Version 1.3**
-
-# **Revision History**
+# Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Clarify brand administration status and primary actions. | Lê Đức Thịnh |
 | 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
-|  |  |  |  |
 
-# **Table of Contents**
+# Table of Contents
 
-1\.	Use-Case Name	[4](#heading=h.oq89tnc9obnb)
+- [Use-Case Name](#use-case-name)
+  - [Brief Description](#brief-description)
+- [Flow of Events](#flow-of-events)
+  - [Basic Flow](#basic-flow)
+  - [Alternative Flows](#alternative-flows)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+- [Special Requirements](#special-requirements)
+  - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
+- [Preconditions](#preconditions)
+  - [Conditions that must hold](#conditions-that-must-hold)
+- [Postconditions](#postconditions)
+  - [Success and failure states](#success-and-failure-states)
+- [Extension Points](#extension-points)
+  - [Related use cases and scope](#related-use-cases-and-scope)
 
-1.1	Brief Description	[4](#heading=h.sf9je7joujv4)
+# Use-Case Name
 
-2\.	Flow of Events	[4](#heading=h.te8t3th7oiwu)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-2.1	Basic Flow	[4](#heading=h.uzq3vos3xg8p)  
-2.2	Alternative Flows	[4](#heading=h.pjli10aqlkwc)  
-2.2.1	Input validation and business-rule alternatives	[4](#heading=h.90nf2tgl97zx)  
-2.2.2	Additional outcomes and service failures	[5](#heading=h.2jctwstndjhj)
+UC-033 — Manage Product Brands
 
-3\.	Special Requirements	[5](#heading=h.jpoufo3fl2pf)
+## Brief Description
 
-3.1	Use-case quality and integrity constraints	[5](#heading=h.l9khg2txct82)
+Administrator manages manufacturer/brand records by listing, creating, renaming or deleting unreferenced brands.
 
-4\.	Preconditions	[5](#heading=h.r0ozrurfkutp)
+Functional group: FG-06 — Product Management
 
-4.1	Conditions that must hold	[5](#heading=h.ifm3lbi0jlcx)
+Actor(s): Administrator
 
-5\.	Postconditions	[5](#heading=h.67wlx6nqgmfj)
+Priority: Core
 
-5.1	Success and failure states	[5](#heading=h.6ryofd6ik7w)
+PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
 
-6\.	Extension Points	[5](#extension-points)
+# Flow of Events
 
-6.1	Related use cases and scope	[5](#related-use-cases-and-scope)
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-# **FG-06 \-- 033 \-- Manage Product Brands** 
+## Basic Flow
 
-1. # **Use-Case Name** 
+1\. List brands using GET /api/admin/catalog/brands and open detail to read immutable code, name and current version.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+2\. Create via POST /api/admin/catalog/brands using valid immutable code and normalized brand name.
 
-   2. UC-033 — Manage Product Brands
+3\. Rename via PATCH /api/admin/catalog/brands/{id} with expectedVersion and new name.
 
-   3. ## **Brief Description**
+4\. After explicit confirmation delete via DELETE /api/admin/catalog/brands/{id} with expectedVersion in query.
 
-2. Administrator manages manufacturer/brand records by listing, creating, renaming or deleting unreferenced brands.
+5\. Backend validates uniqueness and dependencies and returns current brand/version or 204 for deletion; reload selectors and list.
 
-3. Functional group: FG-06 — Product Management
+## Alternative Flows
 
-4. Actor(s): Administrator
+### Input validation and business-rule alternatives
 
-5. Priority: Core
+A1. Blank/invalid name/code, duplicate normalized name or code: reject.
 
-6. PA5 implementation status: Backend admin APIs and frontend API clients implemented; end-to-end execution remains to be verified.
+#### State and authorization conditions
 
-7. # **Flow of Events**
+A2. Brand still referenced by any Product: 409 dependency conflict, not a silent deletion/deactivation.
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+A3. Stale version: reject conflict and refresh.
 
-   2. ## **Basic Flow** 
+### Additional outcomes and service failures
 
-   3. 1\. List brands using GET /api/admin/catalog/brands and open detail to read immutable code, name and current version.
+A4. Missing/foreign resource or unauthorized access: show error; preserve last confirmed list.
 
-   4. 2\. Create via POST /api/admin/catalog/brands using valid immutable code and normalized brand name.
+# Special Requirements
 
-   5. 3\. Rename via PATCH /api/admin/catalog/brands/{id} with expectedVersion and new name.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   6. 4\. After explicit confirmation delete via DELETE /api/admin/catalog/brands/{id} with expectedVersion in query.
+## Use-case quality and integrity constraints
 
-   7. 5\. Backend validates uniqueness and dependencies and returns current brand/version or 204 for deletion; reload selectors and list.
+- Brand code is immutable; no unsupported activation flag or automatic product reassignment.
 
-   8. ## **Alternative Flows**
+- Integrity protects Product references; concurrency uses current expectedVersion.
 
-      1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+# Preconditions
 
-      2. ### *Input validation and business-rule alternatives*
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-         1. A1. Blank/invalid name/code, duplicate normalized name or code: reject.
+## Conditions that must hold
 
-         2. #### State and authorization conditions
+- Eligible ROLE\_ADMIN; for mutation of existing brand, valid ID and current version.
 
-      3. A2. Brand still referenced by any Product: 409 dependency conflict, not a silent deletion/deactivation.
+# Postconditions
 
-      4. A3. Stale version: reject conflict and refresh.
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-      5. ### *Additional outcomes and service failures*
+## Success and failure states
 
-8. A4. Missing/foreign resource or unauthorized access: show error; preserve last confirmed list.
+- Brand create/rename/delete is persisted only if valid; failed operation does not erase dependent data.
 
-9. # **Special Requirements**
+# Extension Points
 
-   1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
+Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-   2. ## **Use-case quality and integrity constraints**
-
-10. • Brand code is immutable; no unsupported activation flag or automatic product reassignment.
-
-11. • Integrity protects Product references; concurrency uses current expectedVersion.
-
-12. # **Preconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Conditions that must hold**
-
-13. • Eligible ROLE\_ADMIN; for mutation of existing brand, valid ID and current version.
-
-14. # **Postconditions**
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Success and failure states**
-
-15. • Brand create/rename/delete is persisted only if valid; failed operation does not erase dependent data.
-
-16. # **Extension Points** {#extension-points}
-
-    1. Performed by: Trịnh Văn Thành (AI-assisted PA5 reconciliation) \| Reviewed by: Trịnh Văn Thành
-
-    2. ## **Related use cases and scope** {#related-use-cases-and-scope}
+## Related use cases and scope
 
 Related UC-031 and public catalog filters.
 
