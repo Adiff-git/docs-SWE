@@ -28,11 +28,11 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | **Deployment Diagram** | PA4 | Updated | [Deployment Diagram.md](DeploymentDiagram/Deployment%20Diagram.md) | [Deployment Diagram.pdf](DeploymentDiagram/Deployment%20Diagram.pdf) |
 | **PA5 Change Log (`Changes.md`)** | PA5 | Completed | [Changes.md](Changes/Changes.md) | [Changes.pdf](Changes/Changes.pdf) |
 | **Master Test Plan (RUP-Aligned)** | PA5 | Completed | [Test-Plan.md](Test%20Plan/Test-Plan.md) | [Test-Plan.pdf](Test%20Plan/Test-Plan.pdf) |
-| **Consolidated Test Cases & Execution (111 TCs)** | PA5 | Completed | [Test-Cases.md](Test%20Cases/Test-Cases.md) | [Test-Cases.pdf](Test%20Cases/Test-Cases.pdf) |
+| **Consolidated Test Cases & Execution (131 TCs)** | PA5 | Completed | [Test-Cases.md](Test%20Cases/Test-Cases.md) | [Test-Cases.pdf](Test%20Cases/Test-Cases.pdf) |
 | **Consolidated Test Summary & Bug Report (20 Bugs)** | PA5 | Completed | [Test-Report.md](Test%20Cases/Test-Report.md) | [Test-Report.pdf](Test%20Cases/Test-Report.pdf) |
 | **Team Reflective Report (All 5 Members)** | PA5 | Completed | [Reflective-Report.md](Reflective%20Report/Reflective-Report.md) | [Reflective-Report.pdf](Reflective%20Report/Reflective-Report.pdf) |
 | **Project AI Usage Report (PA1–PA5)** | PA5 | Completed | [AI-Usage-Report.md](Reports/AI-Usage-Report.md) | [AI-Usage-Report.pdf](Reports/AI-Usage-Report.pdf) |
-| **Weekly Reports (Sprint Planning, Scrum Meetings, Sprint Review)** | PA1–PA4 | Retained | [Weekly Reports/](Weekly%20Reports/) | Paired `.pdf` in folder |
+| **Weekly Reports (Sprint Planning, Scrum Meetings, Sprint Review)** | PA1–PA5 | Completed | [Weekly Reports/](Weekly%20Reports/) · [PA5 Weekly Report](Weekly%20Reports/PA5-Weekly-Report.md) | Paired `.pdf` in folder · [PA5 PDF](Weekly%20Reports/PA5-Weekly-Report.pdf) |
 | **Spec Kit Training Evidence** | PA2 | Retained | [Spec-Kit-Training-Evidence.md](Spec%20Kit%20Training/Spec-Kit-Training-Evidence.md) | [Spec-Kit-Training-Evidence.pdf](Spec%20Kit%20Training/Spec-Kit-Training-Evidence.pdf) |
 | **Video Demo Links (YouTube)** | PA3–4 | Retained | [Video-Demo.md](Demo/Video-Demo.md) | [Video-Demo.pdf](Demo/Video-Demo.pdf) |
 | **Spec Kit Artifacts, Jira Sprint 5 & Git Logs** | PA2–5 | Completed | [Spec-Kit-Inventory.md](Artifacts/Spec-Kit-Inventory.md) · [Spec-Kit/](Artifacts/Spec-Kit/) · [Git-Logs/](Artifacts/Git-Logs/) | [Spec-Kit-Inventory.pdf](Artifacts/Spec-Kit-Inventory.pdf) |
@@ -50,5 +50,5 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 - `Changes/` — Consolidated PA5 Change Log (`Changes.md` + `.pdf`) documenting all PA1–PA4 → PA5 updates.
 - `Test Plan/`, `Test Cases/` — Master Test Plan (`Test-Plan`), Consolidated Test Cases (`Test-Cases`), and Consolidated Test Summary & Bug Report (`Test-Report`) (`.md` + `.pdf`).
 - `Reflective Report/`, `Reports/` — Team Reflective Report (`Reflective-Report`) and Project-Wide AI Usage Report (`AI-Usage-Report`) (`.md` + `.pdf`).
-- `Weekly Reports/`, `Spec Kit Training/`, `Demo/` — Weekly reports from PA1–PA4, PA2 Spec Kit training evidence, and YouTube links of the PA3/PA4 narrated demos (`.md` + `.pdf`).
+- `Weekly Reports/`, `Spec Kit Training/`, `Demo/` — Weekly reports from PA1–PA5 (including Sprint 5 Planning, 2 Scrum Meetings, Sprint Review & Jira evidence), PA2 Spec Kit training evidence, and YouTube links of the PA3/PA4 narrated demos (`.md` + `.pdf`).
 - `Artifacts/` — Full Spec Kit artifacts (`Spec-Kit/` containing `specify/` & `specs/` from all 3 code repos), refreshed Git logs (`Git-Logs/` for all 4 repos), and Jira Sprint 5 screenshots (`Jira/`).

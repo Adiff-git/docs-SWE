@@ -42,7 +42,24 @@ Adopting **GitHub Spec Kit** (`.specify/memory/constitution.md`, `specify`, `cla
 
 ---
 
-## 3. SDLC Feedback
+## 3. AI Tools Usage
+
+Performed by: Lê Đức Thịnh, Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
+
+Throughout PA1–PA5, Group 03 used AI coding assistants (**OpenAI Codex**, **Claude Code / Anthropic Claude**, **Google Antigravity**, **ChatGPT**, **Google Gemini**, **Google Stitch**, and **Builder.io**) alongside **OpenAI `gpt-4.1-mini`** as the runtime LLM for `AI-SWE` (full per-member logs with prompts, timestamps, and evidence are documented in `Reports/AI-Usage-Report.md`).
+
+### What Was Effective
+- **Accelerating Boilerplate, Scaffolding & Data Pipelines:** AI tools dramatically sped up repetitive engineering tasks—normalizing ~10,000 crawled electronics products into ~1,500 clean seeded records (`Catalog-Data`), scaffolding Spring Boot controllers/DTOs/Flyway migrations, building Pydantic schemas and tool registries in `AI-SWE`, and generating React UI components and unit test suites.
+- **Cross-Repo Debugging & Root-Cause Triage:** Agentic IDE workflows helped trace bugs spanning multiple services (such as CORS headers, `timestamptz` microsecond truncation in `VnpayCheckoutFlowIT`, and SSE streaming text cleanup) and systematically verify fixes against CI logs.
+- **Structured Documentation & Diagram Sync:** AI helped audit source code against C4 diagrams and Use-Case Specifications, ensuring architectural docs reflected real endpoints and limits rather than outdated early-semester plans.
+
+### Limitations Encountered
+- **Hallucinated Assumptions & Stale Context:** Without strict grounding in the latest repository code and PA4/PA5 specs, AI assistants sometimes assumed outdated endpoints, hardcoded placeholder UI strings (`BUG-007`/`BUG-025-001`), or introduced subtle bugs (e.g., reading `err.body` instead of `err.data` in `useCheckout.js`).
+- **Environment & Runtime Guardrails:** AI tools could not automatically detect host-specific blockers (such as Codex's Docker socket sandbox limitation for Testcontainers) or runtime LLM failure modes (`MAX_CALLS_PER_REPLY` causing HTTP `503`, accessories matching `"for Laptop"` queries, or exhausted vouchers being recommended). Every AI-assisted change still required human architectural judgment, manual live testing, and CI verification.
+
+---
+
+## 4. SDLC Feedback
 
 Performed by: Nguyễn Hoàng Gia, Trịnh Văn Thành, Nguyễn Công Kiên, Phan Thị Thanh Huyền, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
@@ -55,7 +72,7 @@ Overall, the PA1–PA5 progression gave our team realistic exposure to an end-to
 
 ---
 
-## 4. Individual Contributions
+## 5. Individual Contributions
 
 Performed by: Nguyễn Hoàng Gia, Trịnh Văn Thành, Nguyễn Công Kiên, Phan Thị Thanh Huyền, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Nguyễn Hoàng Gia
 

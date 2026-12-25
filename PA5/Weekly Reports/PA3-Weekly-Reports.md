@@ -4,6 +4,8 @@ Performed by: Thịnh
 
 ## **Weekly Report**
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
+
 Conduct and document the following meetings: Sprint Planning, Scrum meetings, and Sprint Review. Follow the instructions in the "WeeklyReports" (provided separately) document.
 
 Include Jira task screenshots showing task assignments and progress for this sprint.
@@ -15,6 +17,8 @@ Reporting period: 1-14 November 2026 (PA3 checkpoint); Sprint 3 in Jira continue
 Evidence status (updated 14 November 2026): Sprint tasks and PA3 deliverables were cross-checked against the current Jira board. Meeting attendance, exact times, decisions, screenshot capture details, and reviewer sign-off still require confirmation from original team records. Jira Done means task status, not independent acceptance or verified test completion.
 
 ## **1\. SPRINT PLANNING**
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 *Date & Time (reported): 1 November 2026, 21:00–22:00 (UTC+7) \| Location: Online Discord (team server) \| Attendance reported: all five members; original attendance record to be confirmed.*
 
@@ -40,6 +44,8 @@ Evidence status (updated 14 November 2026): Sprint tasks and PA3 deliverables we
 
 ## **2\. SCRUM MEETING 1 — PROGRESS AND BLOCKERS**
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
+
 *Date & Time (reported): 6 November 2026, 22:00–23:00 (UTC+7) \| Location: Online Discord \| Present (reported): all five members \| Absent (reported): none; confirm against actual attendance.*
 
 **Agenda & Objective:** Review assigned work, identify Backend–AI–Frontend contract dependencies, and check the PA3 documentation deadline.
@@ -61,6 +67,8 @@ Evidence status (updated 14 November 2026): Sprint tasks and PA3 deliverables we
 - The team also discussed the remaining PA3 documentation workload, particularly use-case specifications and UI prototypes. Members were encouraged to prioritize these deliverables to ensure sufficient time for review before submission.
 
 ## **3\. PA3 Documentation Progress Check — PA3 CHECKPOINT**
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 *Documentation checkpoint date: 12 November 2026 \| Location: Online Discord \| Present (reported): all five members \| Absent (reported): none; confirm against actual attendance.*
 
@@ -86,6 +94,8 @@ Evidence status (updated 14 November 2026): Sprint tasks and PA3 deliverables we
 
 ## **4\. SPRINT REVIEW — PA3 CHECKPOINT**
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
+
 *Date & Time (reported): 14 November 2026, 09:00–11:00 (UTC+7) \| Location: Online Discord \| Attendance reported: five members; independently signed attendance/minutes not available in this document.*
 
 **Review objective: Examine the available implementation demonstration, documentation, and Jira progress against PA3 criteria. This review distinguishes recorded task progress from independently verified functional acceptance.**  
@@ -100,15 +110,18 @@ Evidence status (updated 14 November 2026): Sprint tasks and PA3 deliverables we
 
 ## 5\. JIRA TASK ASSIGNMENT AND PROGRESS EVIDENCE
 
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
+
 **Jira project**: https\://giagia8765.atlassian.net/jira/software/projects/SWE  
 PA3 issues assigned to Lê Đức Thịnh (Jira snapshot, 14 November 2026): SWE-169 Vision — Done; SWE-172 AI specifications — Done; SWE-176 Weekly Report — Done; SWE-186 AI usage — Done; SWE-188 Vision Changes.md — Done; SWE-193 diagram review — To Do. Jira status does not substitute for submission evidence or reviewer sign-off.  
 Sprint 3 AI tasks assigned to Lê Đức Thịnh (Jira snapshot, 14 November 2026): SWE-165 Agent tools — In Progress; SWE-166 Chat API — In Progress; SWE-167 product-consultation scenario validation — In Progress. These remain separate from PA3 checkpoint acceptance.  
 **Screenshot evidence — Figure 1: Jira task assignment/progress image (14/11/2026).**  
 **![][image1]**
 
-## 
 
 ## 6\. SPRINT RISKS AND FOLLOW-UP
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 R1. PA3 use-case specifications and prototype screenshots may be incomplete; owner(s): relevant documentation writers; mitigation: coverage matrix for every UC ID and owner review.  
 R2. Frontend–Backend–AI API contract may not yet be confirmed; mitigation: compare typed product responses/errors and run smoke tests with actual catalog records.  
@@ -116,6 +129,8 @@ R3. PA3 checkpoint precedes Jira Sprint 3 end; mitigation: state checkpoint acce
 R4. Missing meeting minutes, AI-usage details, and screenshot proof could invalidate the report; mitigation: collect actual evidence and obtain reviewer sign-off before exporting Markdown and PDF.
 
 ## 7\. REVIEW AND SUBMISSION CHECKLIST
+
+Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 \[✅\] Actual Sprint Planning date/time, location, attendees, decisions, and action owners verified.  
 \[✅\] Actual Scrum meeting minutes and Sprint Review outcomes verified.  

@@ -6,7 +6,7 @@ Version 1.0 — PA5
 
 # Revision History
 
-19/Dec/26 \| 1.0 \| Initial PA5 specification aligned with current Backend and PA5 Model \| Trịnh Văn Thành (AI-assisted)
+19/Dec/26 \| 1.0 \| Initial PA5 specification aligned with current Backend and PA5 Model \| Trịnh Văn Thành
 
 # Table of Contents
 

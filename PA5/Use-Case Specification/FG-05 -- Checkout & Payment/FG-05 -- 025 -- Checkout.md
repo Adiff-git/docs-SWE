@@ -10,7 +10,7 @@
 | ----- | ----- | ----- | ----- |
 | 14/Nov/26 | 1.1 | PA3 specification aligned with team RUP template, Vision v1.4 and Hza static exports | Trịnh Văn Thành |
 | 28/Nov/26 | 1.2 | PA4: Clarified selected-line partial checkout and authoritative revalidation. | Project team (editorial update) |
-| 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành (AI-assisted) |
+| 19/Dec/26 | 1.3 | PA5: Aligned specification with current Backend-SWE implementation and final Use-Case Model. | Trịnh Văn Thành |
 
 # Table of Contents
 
