@@ -25,6 +25,7 @@ Version 1.0 — PA5
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
   - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Application Screens](#application-screens)
 
 # Use-Case Name
 
@@ -132,5 +133,42 @@ Source code:
 
 [order/service/impl/OrderCancellationServiceImpl.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderCancellationServiceImpl.java)
 
-PA5 Use-Case Model
+### Application Screens
 
+   *Captured from the running Chạm Tech application (`http://localhost:5173`; Frontend-SWE main `ce8c9f9`, Backend-SWE main `c2473bc`, local demo data) on 25/Dec/26. Screens illustrate the UI; the specification text takes precedence.*
+
+   • **Live test verification (25/Dec/26)**: As `demo_admin`, approved request #1 for paid VNPay order `DEMO-V55-VNPAY-APPROVE` (order #178539) and rejected request #2 for `DEMO-V55-VNPAY-REJECT` (order #178540). As `demo_cancellation`, `GET /api/me/orders/178539` returned `status: CANCELLED`, request `REFUNDED`, `creditedVnd: 2045000`, and the points balance rose from 0 to 2,045,000. Order #178540 stayed `CONFIRMED` with request `REJECTED`; the customer then submitted a new request (#3, `REQUESTED`) while the order remained `CONFIRMED`. A duplicate `POST /api/me/orders/178540/cancel` returned `202` with the same request #3 (A3).
+
+*Figure 1. Customer "Yêu cầu hủy đơn" dialog for paid VNPay order DEMO-V55-VNPAY-REJECT: the order pauses while awaiting review, the reason is required ("bắt buộc"), and the 2.045.000-point credit is shown only as the expected outcome if approved.*
+
+![Figure 1. Customer "Yêu cầu hủy đơn" dialog for paid VNPay order DEMO-V55-VNPAY-REJECT: the order pauses while awaiting review, the reason is required ("bắt buộc"), and the 2.045.000-point credit is shown only as the expected outcome if approved.](../images/uc-063-request-dialog.png)
+
+*Figure 2. After the 202 response the order stays confirmed and shows "Đang chờ duyệt yêu cầu hủy" with the submission date and reason; no refund is claimed.*
+
+![Figure 2. After the 202 response the order stays confirmed and shows "Đang chờ duyệt yêu cầu hủy" with the submission date and reason; no refund is claimed.](../images/uc-063-request-pending.png)
+
+*Figure 3. Administrator "Yêu cầu hủy đơn đã thanh toán (VNPAY)" list (UC-044) with status filters and two REQUESTED ("Chờ duyệt") requests.*
+
+![Figure 3. Administrator "Yêu cầu hủy đơn đã thanh toán (VNPAY)" list (UC-044) with status filters and two REQUESTED ("Chờ duyệt") requests.](../images/uc-063-admin-requests.png)
+
+*Figure 4. Approve dialog for request #1 explaining that approval cancels the order, releases reserved stock and credits the full paid amount to the customer's points wallet without calling the VNPay gateway.*
+
+![Figure 4. Approve dialog for request #1 explaining that approval cancels the order, releases reserved stock and credits the full paid amount to the customer's points wallet without calling the VNPay gateway.](../images/uc-063-admin-approve-dialog.png)
+
+*Figure 5. Request #1 recorded as "Đã duyệt & hoàn điểm" with "Đã hoàn ví điểm: 2.045.000đ", decision time and administrator id (audit).*
+
+![Figure 5. Request #1 recorded as "Đã duyệt & hoàn điểm" with "Đã hoàn ví điểm: 2.045.000đ", decision time and administrator id (audit).](../images/uc-063-admin-approved.png)
+
+*Figure 6. Customer view of the approved order: "Đã hoàn vào ví điểm (VNPAY) 2.045.000đ" and the "Đã hoàn điểm" card crediting 2.045.000 points.*
+
+![Figure 6. Customer view of the approved order: "Đã hoàn vào ví điểm (VNPAY) 2.045.000đ" and the "Đã hoàn điểm" card crediting 2.045.000 points.](../images/uc-063-customer-refunded.png)
+
+*Figure 7. Reject dialog for request #2 with an optional rejection reason sent back to the customer.*
+
+![Figure 7. Reject dialog for request #2 with an optional rejection reason sent back to the customer.](../images/uc-063-admin-reject-dialog.png)
+
+*Figure 8. Customer view after rejection: "Yêu cầu hủy bị từ chối" with the administrator's reason; the order stays confirmed and "Yêu cầu hủy đơn" is available again.*
+
+![Figure 8. Customer view after rejection: "Yêu cầu hủy bị từ chối" with the administrator's reason; the order stays confirmed and "Yêu cầu hủy đơn" is available again.](../images/uc-063-customer-rejected.png)
+
+PA5 Use-Case Model
