@@ -25,6 +25,7 @@ Version 1.0 — PA5
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
   - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Application Screens](#application-screens)
 
 # Use-Case Name
 
@@ -126,5 +127,22 @@ Source code:
 
 [points/service/PointWalletService.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/points/service/PointWalletService.java)
 
-PA5 Use-Case Model
+### Application Screens
 
+   *Captured from the running Chạm Tech application (`http://localhost:5173`; Frontend-SWE main `ce8c9f9`, Backend-SWE main `c2473bc`, local demo data) on 25/Dec/26. Screens illustrate the UI; the specification text takes precedence.*
+
+   • **Live test verification (25/Dec/26)**: As `demo_checkout` (balance 250,000 points), entered 200,000 points on `/checkout` and placed a COD order (`ORD-178542`). `GET /api/me/orders/178542` returned `payment.pointsUsedVnd: 200000`, `amountVnd: 1165000`, and `GET /api/me/points` dropped from 250,000 to 50,000. Entering 300,000 points was blocked in the UI with the maximum-allowed message (A1).
+
+*Figure 1. Checkout payment section showing the points balance ("có 250.000 điểm"), 200,000 points entered, and the order summary reducing the cash payable by "Điểm tích lũy −200.000đ" to 1.165.000đ after voucher and shipping.*
+
+![Figure 1. Checkout payment section showing the points balance ("có 250.000 điểm"), 200,000 points entered, and the order summary reducing the cash payable by "Điểm tích lũy −200.000đ" to 1.165.000đ after voucher and shipping.](../images/uc-061-checkout-points.png)
+
+*Figure 2. Alternative flow A1: entering 300,000 points (more than the balance) shows "Chỉ có thể dùng tối đa 250.000 điểm." and the summary no longer applies the points.*
+
+![Figure 2. Alternative flow A1: entering 300,000 points (more than the balance) shows "Chỉ có thể dùng tối đa 250.000 điểm." and the summary no longer applies the points.](../images/uc-061-points-over-balance.png)
+
+*Figure 3. Order receipt for COD order ORD-178542 showing the authoritative "Điểm đã dùng 200.000đ" and "Chưa thanh toán (COD) 1.165.000đ" returned by the Backend.*
+
+![Figure 3. Order receipt for COD order ORD-178542 showing the authoritative "Điểm đã dùng 200.000đ" and "Chưa thanh toán (COD) 1.165.000đ" returned by the Backend.](../images/uc-061-order-points-receipt.png)
+
+PA5 Use-Case Model

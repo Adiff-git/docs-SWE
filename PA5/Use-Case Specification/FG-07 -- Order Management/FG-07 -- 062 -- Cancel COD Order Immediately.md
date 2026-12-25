@@ -25,6 +25,7 @@ Version 1.0 — PA5
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
   - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Application Screens](#application-screens)
 
 # Use-Case Name
 
@@ -124,5 +125,26 @@ Source code:
 
 [order/service/impl/OrderServiceImpl.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderServiceImpl.java)
 
-PA5 Use-Case Model
+### Application Screens
 
+   *Captured from the running Chạm Tech application (`http://localhost:5173`; Frontend-SWE main `ce8c9f9`, Backend-SWE main `c2473bc`, local demo data) on 25/Dec/26. Screens illustrate the UI; the specification text takes precedence.*
+
+   • **Live test verification (25/Dec/26)**: As `demo_checkout`, cancelled PENDING COD order `ORD-178542` (200,000 points used) with reason "Không còn nhu cầu". `GET /api/me/orders/178542` returned `status: CANCELLED` with `cancelledAt` and the reason; the points balance returned from 50,000 to 250,000. Replaying `POST /api/me/orders/178542/cancel` returned `204` and the balance stayed at 250,000 (no second credit).
+
+*Figure 1. Owned PENDING COD order ORD-178542 detail with points used and the "Hủy đơn hàng" action available.*
+
+![Figure 1. Owned PENDING COD order ORD-178542 detail with points used and the "Hủy đơn hàng" action available.](../images/uc-062-cod-order-detail.png)
+
+*Figure 2. Cancel dialog stating the order is cancelled immediately on confirmation, previewing the refund of 200.000 points, with an optional reason ("Không còn nhu cầu") and "Giữ đơn hàng" / "Xác nhận hủy" actions.*
+
+![Figure 2. Cancel dialog stating the order is cancelled immediately on confirmation, previewing the refund of 200.000 points, with an optional reason ("Không còn nhu cầu") and "Giữ đơn hàng" / "Xác nhận hủy" actions.](../images/uc-062-cancel-dialog.png)
+
+*Figure 3. Order detail reloaded after the 204 response, showing the confirmed "Đã hủy" state and the recorded cancellation reason.*
+
+![Figure 3. Order detail reloaded after the 204 response, showing the confirmed "Đã hủy" state and the recorded cancellation reason.](../images/uc-062-order-cancelled.png)
+
+*Figure 4. Cancelled order summary with the "Đã hoàn điểm" card: "Đã cộng 200.000 điểm vào Ví điểm".*
+
+![Figure 4. Cancelled order summary with the "Đã hoàn điểm" card: "Đã cộng 200.000 điểm vào Ví điểm".](../images/uc-062-points-refunded.png)
+
+PA5 Use-Case Model

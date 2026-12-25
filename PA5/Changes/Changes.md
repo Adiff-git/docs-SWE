@@ -85,9 +85,9 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 
 - **New PA5 Deliverables Added:**
   - `Test Plan/Test-Plan.md` (+ `.pdf`) — Master Test Plan aligned with `rup_tstpln.dot` and `PA5-2026.pdf`.
-  - `Test Cases/Test-Cases.md` (+ `.pdf`) — Consolidated 111 executed test cases across 5 core UC groups (`UC-G1`–`UC-G5`, 69 TCs) + 2 extended groups (`FG-08`, `FG-09`, 42 TCs), aligned with `test-cases template-v1.1.xlsx`.
+  - `Test Cases/Test-Cases.md` (+ `.pdf`) — Consolidated 131 executed test cases across 5 core UC groups (`UC-G1`–`UC-G5`, 89 TCs, with `UC-002`, `UC-014`, `UC-023`, `UC-025` and `UC-052` each having at least 10 TCs) + 2 extended groups (`FG-08`, `FG-09`, 42 TCs), aligned with `test-cases template-v1.1.xlsx`.
   - `Test Cases/Test-Report.md` (+ `.pdf`) — Consolidated Test Summary & 20 Bug Reports (19 Closed, 1 Open Medium UX `BUG-025-002`), aligned with `test-report template-v1.1.xlsx`.
-  - `Reflective Report/Reflective-Report.md` (+ `.pdf`) — Team Reflective Report covering Team Experience, Spec Kit Experience, SDLC Feedback, and Individual Contributions of all 5 members.
+  - `Reflective Report/Reflective-Report.md` (+ `.pdf`) — Team Reflective Report covering Team Experience, Spec Kit Experience, AI Tools Usage, SDLC Feedback, and Individual Contributions of all 5 members.
   - `Reports/AI-Usage-Report.md` (+ `.pdf`) — Project-wide consolidated AI Usage Report (PA1–PA5) covering all 5 members with all 7 mandatory fields.
   - `Artifacts/` — Full Spec Kit artifacts (`.specify/` + `specs/` from all 3 code repos), updated Sprint 5 Jira screenshots (`jira-01..04-*.png`), and refreshed Git logs for all 4 repositories.
 - **Earlier Deliverables Collected into `PA5/` for the Final Package:**
