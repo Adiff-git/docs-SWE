@@ -169,7 +169,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 ### 6.1 Test Deliverables
 All PA5 test documentation is consolidated into three synchronized Markdown + PDF deliverables under `docs-SWE/PA5/`:
 1. **`Test Plan/Test-Plan.md` (+ `.pdf`)** — Master Test Plan (aligned with `rup_tstpln.dot` and `PA5-2026.pdf`).
-2. **`Test Cases/Test-Cases.md` (+ `.pdf`)** — Consolidated Features list, Spec Kit Review & Refinement Notes, and all 111 executed Test Cases (aligned with `test-cases template-v1.1.xlsx` and `PA5-2026.pdf`).
+2. **`Test Cases/Test-Cases.md` (+ `.pdf`)** — Consolidated Features list, Spec Kit Review & Refinement Notes, and all 131 executed Test Cases (aligned with `test-cases template-v1.1.xlsx` and `PA5-2026.pdf`).
 3. **`Test Cases/Test-Report.md` (+ `.pdf`)** — Consolidated Test Summary Report (by Functional Group and Use Case) and complete Bug Report (aligned with `test-report template-v1.1.xlsx` and `PA5-2026.pdf`).
 
 ### 6.2 Test Execution and Defect Lifecycle

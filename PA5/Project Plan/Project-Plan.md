@@ -50,7 +50,7 @@ Chạm Tech is a single-vendor electronics e-commerce web application designed f
 1. Deliver a fully integrated storefront and `ROLE_ADMIN` back office covering all **10 functional groups (`FG-01`–`FG-10`)** using **GitHub Spec Kit** specification-driven development.
 2. Provide secure checkout supporting **COD**, **VNPay Sandbox** hosted payments, wallet vouchers, and an internal **points wallet** for refunds and part-payments.
 3. Deliver three grounded **AI capabilities** (Conversational Shopping Assistant with SSE & Shopping Action Cards, Hybrid TF-IDF Product Recommendations, and cached AI Review Summary) strictly isolated from direct database mutations.
-4. Execute ≥50 human-verified functional test cases (111 executed in PA5), resolve all Critical/High defects, and present a 15-minute live product demo.
+4. Execute ≥50 human-verified functional test cases (131 executed in PA5), resolve all Critical/High defects, and present a 15-minute live product demo.
 
 ### 2.2 Assumptions and Constraints
 
@@ -73,7 +73,7 @@ Chạm Tech is a single-vendor electronics e-commerce web application designed f
 | **Sprint 2 (PA2)** | Initial Project Plan, Initial Vision Document, Spec Kit Initialization (`constitution.md` across 3 code repos), Catalog dataset normalization (~1,500 products), AI Usage & Weekly Reports. | Late Oct 2026 | **Completed** |
 | **Sprint 3 (PA3)** | Revised Project Plan & Vision, Use-Case Model & Specifications (`FG-01`–`FG-10`), UI Prototypes, core Backend/Frontend/AI implementation (Auth, Catalog, Search, Behavior, Hybrid Recommendations), Demo #1. | Mid Nov 2026 | **Completed** |
 | **Sprint 4 (PA4)** | C4 Architecture Diagrams (System Context, Container, Component, Deployment), 2+ Functional Groups live demo (Cart, Checkout, Orders, Admin Inventory, Admin Portal), Changes log, AI Usage & Weekly Reports. | Late Nov 2026 | **Completed** |
-| **Sprint 5 (PA5)** | Master Test Plan (RUP), Consolidated Test Cases (111 TCs) & Test Report (20 Bugs), Final Product Demo (15 min), Reflective Report, Project-Wide AI Usage Report (PA1–PA5), Updated Final Docs (PA1–PA5), Clean Source Code + Spec Kit Artifacts + Git Logs (`PA5-Group03.zip`). | Dec 10 – Dec 31, 2026 | **Completed** |
+| **Sprint 5 (PA5)** | Master Test Plan (RUP), Consolidated Test Cases (131 TCs) & Test Report (20 Bugs), Final Product Demo (15 min), Reflective Report, Project-Wide AI Usage Report (PA1–PA5), Updated Final Docs (PA1–PA5), Clean Source Code + Spec Kit Artifacts + Git Logs (`PA5-Group03.zip`). | Dec 10 – Dec 31, 2026 | **Completed** |
 
 ---
 
@@ -129,7 +129,7 @@ With 5 members contributing ~10–14 hours/week across 11 weeks (October – Dec
 | **Sprint 2 (PA2)** | Oct 16 – Oct 31, 2026 | Draft Vision & Project Plan, initialize Spec Kit (`constitution.md`), normalize ~1,500 products, scaffold Backend/Frontend/AI foundations. | `Catalog-Data` ready; Auth/User/Wishlist backend & Frontend routing/API layer initialized. |
 | **Sprint 3 (PA3)** | Nov 1 – Nov 14, 2026 | Finalize Use-Case Model & Specs, implement Email/Google Auth, Search/Filter, Cart, Behavior Tracking, Hybrid AI Recommendations, and AI Agent foundation. | Demo #1 delivered; 752 Backend + 255 AI tests passing. |
 | **Sprint 4 (PA4)** | Nov 15 – Nov 28, 2026 | Produce C4 Architecture Diagrams; implement Checkout, Orders, Inventory (`UC-037`), Vouchers, Reviews, Admin Portal UI, and AI catalog/review tools. | Demo #2 delivered; 1,860+ Backend tests verified via Docker Testcontainers. |
-| **Sprint 5 (PA5)** | Dec 10 – Dec 31, 2026 | Complete VNPay Sandbox + Points Wallet, full Admin live APIs, AI Bundle Planner / Express Checkout / Review Summary; execute 111 functional test cases, fix 19/20 bugs, finalize PA1–PA5 docs & live demo. | **Jira Sprint 5: 112 work items (94 Done, 2 Review, 7 In Progress, 9 To Do as of Dec 25)**; 111/111 TCs Pass; 0 Open Critical/High bugs. |
+| **Sprint 5 (PA5)** | Dec 10 – Dec 31, 2026 | Complete VNPay Sandbox + Points Wallet, full Admin live APIs, AI Bundle Planner / Express Checkout / Review Summary; execute 131 functional test cases, fix 19/20 bugs, finalize PA1–PA5 docs & live demo. | **Jira Sprint 5: 112 work items (94 Done, 2 Review, 7 In Progress, 9 To Do as of Dec 25)**; 131/131 TCs Pass; 0 Open Critical/High bugs. |
 
 #### 4.2.2 Build and Release Plan
 
@@ -138,7 +138,7 @@ With 5 members contributing ~10–14 hours/week across 11 weeks (October – Dec
 | **Build 1 (Foundation)** | Sprint 2 | Docker Compose DB/S3/Mailpit, seeded catalog, initial Auth & Frontend shell. | Local startup & health checks pass. |
 | **Build 2 (Core Storefront)** | Sprint 3 | Auth/OTP/Google OAuth, Search/Filter/Browse, Cart, Behavior Tracking, Hybrid Recommendations. | Unit/IT CI green + Demo #1. |
 | **Build 3 (Commerce & Admin)** | Sprint 4 | Checkout, Orders, Inventory, Vouchers, Reviews, Live Admin Portal, AI Agent v1. | Full `./mvnw verify`, `vitest`, `pytest` + Demo #2. |
-| **Build 4 (Final Release Candidate)** | Sprint 5 | VNPay Sandbox + Points Wallet, AI Shopping Actions & Express Checkout, AI Review Summary, Sales CSV Export, all Round 1–2 bug fixes (`Frontend` `9bb5c79`, `Backend` `6072c1e`, `AI` `07064c8`). | **111/111 manual & API TCs Pass**, 0 Open Critical/High defects, Final Live Demo. |
+| **Build 4 (Final Release Candidate)** | Sprint 5 | VNPay Sandbox + Points Wallet, AI Shopping Actions & Express Checkout, AI Review Summary, Sales CSV Export, all Round 1–2 bug fixes (`Frontend` `9bb5c79`, `Backend` `6072c1e`, `AI` `07064c8`). | **131/131 manual & API TCs Pass**, 0 Open Critical/High defects, Final Live Demo. |
 
 #### 4.2.3 Sprint Roadmap & Jira Alignment
 
@@ -147,7 +147,7 @@ flowchart LR
     S1["Sprint 1 (PA1)<br/>Oct 1–15<br/>Proposal & Setup"] --> S2["Sprint 2 (PA2)<br/>Oct 16–31<br/>Vision, Plan, Spec Kit"]
     S2 --> S3["Sprint 3 (PA3)<br/>Nov 1–14<br/>UCs & Build 2"]
     S3 --> S4["Sprint 4 (PA4)<br/>Nov 15–28<br/>C4 & Build 3"]
-    S4 --> S5["Sprint 5 (PA5)<br/>Dec 10–31<br/>VNPay, AI, 111 TCs & Demo"]
+    S4 --> S5["Sprint 5 (PA5)<br/>Dec 10–31<br/>VNPay, AI, 131 TCs & Demo"]
 ```
 
 All sprint tasks are tracked in **Jira (`https://giagia8765.atlassian.net`, Project `SWE`, 323 total project work items)** with one assignee per task, creation/completion dates, and Sprint 5 evidence archived in `PA5/Artifacts/Jira/jira-01..04-*.png`.
@@ -158,7 +158,7 @@ All sprint tasks are tracked in **Jira (`https://giagia8765.atlassian.net`, Proj
 Requirements evolved from the PA1 Proposal through the PA2/PA3 Vision Document and PA3–PA5 Use-Case Model/Specifications, with every scope change tracked in `Changes.md` (PA3, PA4) and Spec Kit `specs/` folders. Unimplemented low-priority items (`UC-050`, `UC-059`, restock alerts, in-store pickup) were formally removed from PA5 specs to preserve 100% traceability with the live system.
 
 #### 4.3.2 Reporting and Measurement
-Progress was monitored via Jira Sprint boards, weekly Scrum/Sprint Review reports (`PA1`–`PA4`), GitHub Actions CI pass rates, and PA5 test execution metrics (`111` TCs, `20` logged bugs, `19` closed).
+Progress was monitored via Jira Sprint boards, weekly Scrum/Sprint Review reports (`PA1`–`PA5`), GitHub Actions CI pass rates, and PA5 test execution metrics (`131` TCs, `20` logged bugs, `19` closed).
 
 #### 4.3.3 Risk Management
 
