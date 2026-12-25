@@ -7,6 +7,8 @@
 
 ## 1\. Scope and diagram key
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 Baseline: [Backend-SWE main, 6072c1e (Frontend-SWE 7314188, AI-SWE 07064c8 for integration evidence).](https://github.com/Adiff-git/Backend-SWE/commit/6072c1ee9ba11e532a75fa2b9d4fea43c18311c6) The Backend API is one Java 25 / Spring Boot 4.1.2 application. These focused C4 Level 3 views preserve the PA4 checkout and public catalog views, and add representative payment, administrative and order-management responsibilities from the PA5 functional groups. A final view documents the implemented recommendation/chat integration boundary.
 
 - Blue boxes are components or explicitly named groupings of cooperating classes within the Backend API container. Grouping repositories in a diagram does not introduce a new shared repository or microservice.  
@@ -15,6 +17,8 @@ Baseline: [Backend-SWE main, 6072c1e (Frontend-SWE 7314188, AI-SWE 07064c8 for i
 - All SQL components use the same PostgreSQL database, and the browser and AI never access its repositories directly. Other domains and DTO/utilities are omitted where not needed for the selected use case.
 
 ## 2\. View 1 — Customer checkout, COD and VNPay payment session (FG-05)
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TD
@@ -115,6 +119,8 @@ Checkout is not a separate microservice. The user-row and other domain locks, DB
 
 ## 3\. View 2 — Payment callback, status and durable reconciliation (FG-05)
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 ```mermaid
 flowchart TD
     WEB["Web Application<br/>[Container]"]
@@ -184,6 +190,8 @@ flowchart TD
 
 ## 4\. View 3 — Product catalog and search (retained PA4 view)
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 ```mermaid
 flowchart TD
     WEB["Web Application<br/>[Container]"]
@@ -240,6 +248,8 @@ flowchart TD
 | Image distribution | `SharedProductImageStorage` delegates to shared `ImageUrlResolver` and `ObjectStorageService` for prepared time-limited S3 GET URLs. Signing does not download the objects; browser storage transfer is in Level 2\. |
 
 ## 5\. View 4 — Product administration, media, inventory and sales (FG-06)
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TD
@@ -326,6 +336,8 @@ Product aggregate mutations use version/taxonomy revision checks and transaction
 
 ## 6\. View 5 — Order management and paid cancellation (FG-07)
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 ```mermaid
 flowchart TD
     CUSTOMER["Web Application — Customer UI<br/>[Container]"]
@@ -407,6 +419,8 @@ Customer and admin UI nodes in this focused view are roles of the same Level 2 W
 
 ## 7\. View 6 — Backend recommendation and shopping-assistant gateway
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 ```mermaid
 flowchart TD
     WEB["Web Application<br/>[Container]"]
@@ -451,6 +465,8 @@ flowchart TD
 `RecommendationService` retains responsibility for recommendation orchestration, bounded candidate data, current product hydration and fallback. `ChatController` accepts guest or authenticated requests, validates bounded history via `ChatContract` and delegates to `ChatService`; the client keeps history and session ID. The backend forwards to the AI endpoint and hydrates up to three currently published product cards. No chatbot conversation persistence is asserted. AI catalog reads and LLM interactions are represented in Level 2, not hidden inside the Backend API.
 
 ## 8\. Main changes from PA4 and source traceability
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 The previous checkout view represented every checkout as an immediate order with a single successful receipt. PA5 distinguishes COD and VNPay admission/settlement, durable registry and jobs, store shipping fee, points and cancellation rules. It retains the public catalog view while adding current admin product/stock/sales, order and AI gateway components.
 

@@ -7,9 +7,13 @@
 
 ## 1\. Scope and implementation baseline
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 The diagram describes the deployment-independent logical architecture. It reflects Backend-SWE main at [6072c1e, with Frontend-SWE 7314188 and AI-SWE 07064c8](https://github.com/Adiff-git/Backend-SWE/commit/6072c1ee9ba11e532a75fa2b9d4fea43c18311c6) for integration evidence. It does not certify a running production environment or end-to-end completion of every UI workflow.
 
 ## 2\. Container diagram
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart LR
@@ -61,6 +65,8 @@ Solid arrows describe implemented logical interfaces; dashed arrows describe con
 
 ## 3\. Container responsibilities
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 | Container | Technology | Responsibilities |
 | :---- | :---- | :---- |
 | Web Application | React 19, React Router 7, Vite 8, TanStack React Query 5, JavaScript | Browser SPA for guest, customer and admin workflows. Configured through `VITE_API_URL`; live API mode disables the mock plugin. Calls Backend for business data and never PostgreSQL directly; its only direct AI call is the product review-summary GET (VITE\_AI\_URL, http\://127.0.0.1:8001 locally). UI coverage remains feature-dependent. |
@@ -90,6 +96,8 @@ COD creates an order immediately at checkout. VNPay admission creates a payment 
 
 ## 5\. PA4 → PA5 consistency changes
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 - Add VNPay external system, browser payment navigation, signed IPN and reconciliation path.  
 - Replace “chat adapter pending” with the implemented Backend gateway and Frontend API client; do not claim a live integration without runtime evidence.  
 - Include persistent checkout registry, payment sessions, evidence/jobs, cancellation requests and points ledger; distinguish logical components from independently executable containers.  
@@ -98,6 +106,8 @@ COD creates an order immediately at checkout. VNPay admission creates a payment 
 - Level 1 System Context is maintained separately; its PA4 external-system list should subsequently add VNPay for complete cross-view consistency.
 
 ## 6\. Source evidence
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 - [PA4 original container diagram](https://github.com/Adiff-git/docs-SWE/blob/8cd58ea8bbde9de4a1d0c3c6c5b794a6d05569dd/PA4/Container%20Diagram/Container-Diagram.md).  
 - [Backend application configuration](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application.properties), [local profile](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application-local.properties), [production profile](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application-prod.properties).  

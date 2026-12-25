@@ -4,6 +4,8 @@ These views expand the React/Vite frontend container. They cover selected areas:
 
 ## 1. Storefront catalog and product details
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Phan Thị Thanh Huyền | Edited by: Nguyễn Công Kiên
+
 ```mermaid
 flowchart TB
     visitor(["Guest or Customer<br/>[Person]"])
@@ -52,6 +54,8 @@ The listing and detail hooks manage loading and errors and retrieve data through
 
 ## 2. Email login and shipping addresses
 
+Performed by: Nguyễn Công Kiên | Reviewed by: Phan Thị Thanh Huyền | Edited by: Nguyễn Công Kiên
+
 ```mermaid
 flowchart TB
     customer(["Customer<br/>[Person]"])
@@ -95,6 +99,8 @@ flowchart TB
 The auth provider manages sign-in and session state for the route guards. The shared client attaches the access token to protected requests and can refresh the session after a 401. The address hook uses TanStack Query to load the address book and refreshes it after changes.
 
 ## 3. Admin workspace
+
+Performed by: Nguyễn Công Kiên | Reviewed by: Phan Thị Thanh Huyền | Edited by: Nguyễn Công Kiên
 
 ```mermaid
 flowchart TB

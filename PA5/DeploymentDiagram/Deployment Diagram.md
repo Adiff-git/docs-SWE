@@ -7,6 +7,8 @@
 
 ## 1\. Scope and diagram key
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 The as-configured development deployment is derived from Backend-SWE 6072c1e, Frontend-SWE 7314188, and AI-SWE 07064c8. It describes source-controlled runtime configuration, not a live infrastructure inventory.
 
 - Blue nodes are deployed application container instances; teal cylinders are logical data store instances or named volumes (as labeled).  
@@ -15,6 +17,8 @@ The as-configured development deployment is derived from Backend-SWE 6072c1e, Fr
 - Solid arrows describe configured local connections; dashed arrows describe conditional integrations or required additional network configuration. Production view is explicitly a proposal, not an observed deployment.
 
 ## 2\. Local development deployment — as configured
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 ```mermaid
 flowchart TB
@@ -190,6 +194,8 @@ The local application profile declares `VNPAY_ENABLED=false` by default, configu
 
 ## 3\. Proposed AWS production topology — not verified deployment
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 PA4 proposed an EC2, Nginx, Docker and AWS S3 topology. Retained below only as a possible production design, updated with the current logical relationships. Source establishes a compatible production application profile, not live cloud infrastructure, a deployed domain, TLS certificate, production Compose stack, CI/CD roll-out, working Google/SMTP/LLM/VNPay or any specific EC2 instance type. A production-compatible VNPay configuration and endpoint reachability require release verification, since the reviewed explicit VNPay environment bindings are in the local profile.
 
 ```mermaid
@@ -245,6 +251,8 @@ All proposed application traffic uses defined private service endpoints and a pu
 
 ## 4\. PA4 → PA5 changes
 
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
+
 - Update Backend-to-AI paths to include chat, host-gateway mapping and the shared Compose network; explicitly show AI Compose LLM settings.  
 - Include VNPay browser navigation, signed IPN, signed reconciliation query and the local-vs-public reachability constraint.  
 - Keep durable payment work inside the Backend process and PostgreSQL, not a new worker service.  
@@ -252,6 +260,8 @@ All proposed application traffic uses defined private service endpoints and a pu
 - No claims about live production or CI/CD that the source does not establish.
 
 ## 5\. Source evidence
+
+Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 - [PA4 original Deployment Diagram](https://github.com/Adiff-git/docs-SWE/blob/8cd58ea8bbde9de4a1d0c3c6c5b794a6d05569dd/PA4/DeploymentDiagram/Deployment%20Diagram.md).  
 - [Backend compose.dev.yaml](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/compose.dev.yaml), [compose.bootstrap.yaml](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/compose.bootstrap.yaml), [Dockerfile.demo](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/Dockerfile.demo), [README](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/README.md).  
