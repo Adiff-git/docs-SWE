@@ -8,26 +8,31 @@
 
 ---
 
-## 1. PA5 Deliverables Quick Access
+## 1. PA1–PA5 Final Deliverables Quick Access
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
-| Deliverable | Status | Markdown (`.md`) | PDF (`.pdf`) |
-| :--- | :---: | :--- | :--- |
-| **A. Master Test Plan** *(RUP-aligned)* | Completed | [Test-Plan.md](Test%20Plan/Test-Plan.md) | [Test-Plan.pdf](Test%20Plan/Test-Plan.pdf) |
-| **A. Consolidated Test Cases & Execution** *(111 TCs across 7 FGs)* | Completed | [Test-Cases.md](Test%20Cases/Test-Cases.md) | [Test-Cases.pdf](Test%20Cases/Test-Cases.pdf) |
-| **A. Consolidated Test Summary & Bug Report** *(20 Bugs)* | Completed | [Test-Report.md](Test%20Cases/Test-Report.md) | [Test-Report.pdf](Test%20Cases/Test-Report.pdf) |
-| **B. Live Demo Script** | Completed | [Thinh-Live-Demo-Script.md](Demo/Thinh-Live-Demo-Script.md) | [Thinh-Live-Demo-Script.pdf](Demo/Thinh-Live-Demo-Script.pdf) |
-| **C. Team Reflective Report** *(all 5 members)* | Completed | [Reflective-Report.md](Reflective%20Report/Reflective-Report.md) | [Reflective-Report.pdf](Reflective%20Report/Reflective-Report.pdf) |
-| **D. Project AI Usage Report (PA1–PA5)** | Completed | [AI-Usage-Report.md](Reports/AI-Usage-Report.md) | [AI-Usage-Report.pdf](Reports/AI-Usage-Report.pdf) |
-| **D. Spec Kit Artifacts Inventory & Jira Evidence** | Completed | [Spec-Kit-Inventory.md](Artifacts/Spec-Kit-Inventory.md) | [Spec-Kit-Inventory.pdf](Artifacts/Spec-Kit-Inventory.pdf) |
-| **D. Updated Project Proposal (Final v2.0)** | Completed | [Project-Proposal.md](Project%20Proposal/Project-Proposal.md) | [Project-Proposal.pdf](Project%20Proposal/Project-Proposal.pdf) |
-| **D. Updated Project Plan (Final v3.0)** | Completed | [Project-Plan.md](Project%20Plan/Project-Plan.md) | [Project-Plan.pdf](Project%20Plan/Project-Plan.pdf) |
-| **D. Updated Vision Document (Final v2.0)** | Completed | [Vision.md](Vision/Vision.md) | [Vision.pdf](Vision/Vision.pdf) |
-| **D. Updated Use-Case Model (Final)** | Completed | [Use-Case Model.md](Use-Case%20Model/Use-Case%20Model.md) | [Use-Case Model.pdf](Use-Case%20Model/Use-Case%20Model.pdf) |
-| **D. Updated Use-Case Specifications (FG-01–FG-10)** | Completed | [Use-Case Specification/](Use-Case%20Specification/) | Paired `.pdf` in each FG folder |
-| **D. Updated C4 Architecture Diagrams** | Completed | [System Context](System%20Context%20Diagram/System-Context-Diagram.md) · [Container](Container%20Diagram/Container-Diagram.md) · [Backend Component](Component%20Diagram/Backend-Component-Diagram.md) · [Frontend Component](Component%20Diagram/Frontend-Component-Diagram.md) · [AI Component](Component%20Diagram/AI-Component-Diagram.md) · [Deployment](DeploymentDiagram/Deployment%20Diagram.md) | [System Context](System%20Context%20Diagram/System-Context-Diagram.pdf) · [Container](Container%20Diagram/Container-Diagram.pdf) · [Backend Component](Component%20Diagram/Backend-Component-Diagram.pdf) · [Frontend Component](Component%20Diagram/Frontend-Component-Diagram.pdf) · [AI Component](Component%20Diagram/AI-Component-Diagram.pdf) · [Deployment](DeploymentDiagram/Deployment%20Diagram.pdf) |
-| **D. Exported Git Logs (All 4 Repositories)** | Completed | [Artifacts/Git-Logs/](Artifacts/Git-Logs/) | Plain-text `.txt` logs |
+| Deliverable | PA Origin | Status | Markdown (`.md`) | PDF (`.pdf`) |
+| :--- | :---: | :---: | :--- | :--- |
+| **Project Proposal (Final v2.0)** | PA1 | Updated | [Project-Proposal.md](Project%20Proposal/Project-Proposal.md) | [Project-Proposal.pdf](Project%20Proposal/Project-Proposal.pdf) |
+| **Existing App Survey** | PA1 | Retained | [Existing-App-Survey.md](Existing%20App%20Survey/Existing-App-Survey.md) | [Existing-App-Survey.pdf](Existing%20App%20Survey/Existing-App-Survey.pdf) |
+| **Team Contract** | PA1 | Retained | [Team-Contract.md](Team%20Contract/Team-Contract.md) | [Team-Contract.pdf](Team%20Contract/Team-Contract.pdf) |
+| **Tools & Process Setup** | PA1 | Retained | [Tools-and-Process-set-up.md](Tools%20and%20Process%20Setup/Tools-and-Process-set-up.md) | [Tools-and-Process-set-up.pdf](Tools%20and%20Process%20Setup/Tools-and-Process-set-up.pdf) |
+| **Software Development Plan / Project Plan (Final v3.0)** | PA2–3 | Updated | [Project-Plan.md](Project%20Plan/Project-Plan.md) | [Project-Plan.pdf](Project%20Plan/Project-Plan.pdf) |
+| **Vision Document (Final v2.0)** | PA2–3 | Updated | [Vision.md](Vision/Vision.md) | [Vision.pdf](Vision/Vision.pdf) |
+| **Use-Case Model (Final)** | PA3–4 | Updated | [Use-Case Model.md](Use-Case%20Model/Use-Case%20Model.md) | [Use-Case Model.pdf](Use-Case%20Model/Use-Case%20Model.pdf) |
+| **Use-Case Specifications (`FG-01`–`FG-10`, 58 UCs)** | PA3–4 | Updated | [Use-Case Specification/](Use-Case%20Specification/) | Paired `.pdf` in each FG folder |
+| **C4 System Context Diagram (Level 1)** | PA4 | Updated | [System-Context-Diagram.md](System%20Context%20Diagram/System-Context-Diagram.md) | [System-Context-Diagram.pdf](System%20Context%20Diagram/System-Context-Diagram.pdf) |
+| **C4 Container Diagram (Level 2)** | PA4 | Updated | [Container-Diagram.md](Container%20Diagram/Container-Diagram.md) | [Container-Diagram.pdf](Container%20Diagram/Container-Diagram.pdf) |
+| **C4 Component Diagrams (Level 3 — BE / FE / AI)** | PA4 | Updated | [Backend](Component%20Diagram/Backend-Component-Diagram.md) · [Frontend](Component%20Diagram/Frontend-Component-Diagram.md) · [AI](Component%20Diagram/AI-Component-Diagram.md) | [Backend](Component%20Diagram/Backend-Component-Diagram.pdf) · [Frontend](Component%20Diagram/Frontend-Component-Diagram.pdf) · [AI](Component%20Diagram/AI-Component-Diagram.pdf) |
+| **Deployment Diagram** | PA4 | Updated | [Deployment Diagram.md](DeploymentDiagram/Deployment%20Diagram.md) | [Deployment Diagram.pdf](DeploymentDiagram/Deployment%20Diagram.pdf) |
+| **PA5 Change Log (`Changes.md`)** | PA5 | Completed | [Changes.md](Changes/Changes.md) | [Changes.pdf](Changes/Changes.pdf) |
+| **Master Test Plan (RUP-Aligned)** | PA5 | Completed | [Test-Plan.md](Test%20Plan/Test-Plan.md) | [Test-Plan.pdf](Test%20Plan/Test-Plan.pdf) |
+| **Consolidated Test Cases & Execution (111 TCs)** | PA5 | Completed | [Test-Cases.md](Test%20Cases/Test-Cases.md) | [Test-Cases.pdf](Test%20Cases/Test-Cases.pdf) |
+| **Consolidated Test Summary & Bug Report (20 Bugs)** | PA5 | Completed | [Test-Report.md](Test%20Cases/Test-Report.md) | [Test-Report.pdf](Test%20Cases/Test-Report.pdf) |
+| **Team Reflective Report (All 5 Members)** | PA5 | Completed | [Reflective-Report.md](Reflective%20Report/Reflective-Report.md) | [Reflective-Report.pdf](Reflective%20Report/Reflective-Report.pdf) |
+| **Project AI Usage Report (PA1–PA5)** | PA5 | Completed | [AI-Usage-Report.md](Reports/AI-Usage-Report.md) | [AI-Usage-Report.pdf](Reports/AI-Usage-Report.pdf) |
+| **Spec Kit Artifacts, Jira Sprint 5 & Git Logs** | PA2–5 | Completed | [Spec-Kit-Inventory.md](Artifacts/Spec-Kit-Inventory.md) · [Spec-Kit/](Artifacts/Spec-Kit/) · [Git-Logs/](Artifacts/Git-Logs/) | [Spec-Kit-Inventory.pdf](Artifacts/Spec-Kit-Inventory.pdf) |
 
 ---
 
@@ -35,12 +40,11 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
-- `Test Plan/` — Master Test Plan (`Test-Plan.md` + `.pdf`) aligned with `rup_tstpln.dot` and `PA5-2026.pdf`.
-- `Test Cases/` — Consolidated Test Cases & Execution Log (`Test-Cases.md` + `.pdf`) and Consolidated Test Summary & Bug Report (`Test-Report.md` + `.pdf`).
-- `Reflective Report/` — Team Reflective Report (`Reflective-Report.md` + `.pdf`) covering Team Experience, Spec Kit Experience, SDLC Feedback, and Individual Contributions of all 5 members.
-- `Reports/` — Consolidated Project AI Usage Report (`AI-Usage-Report.md` + `.pdf`, PA1–PA5).
-- `Project Proposal/`, `Project Plan/`, `Vision/` — Final synchronized PA1–PA3 management and vision documents (`Project-Proposal`, `Project-Plan`, `Vision` `.md` + `.pdf`) updated to match the delivered PA5 product.
-- `Use-Case Model/` & `Use-Case Specification/` — Finalized Use-Case Model and Use-Case Specifications (`.md` + `.pdf`) with live UI screenshots.
-- `System Context Diagram/`, `Container Diagram/`, `Component Diagram/`, `DeploymentDiagram/` — Finalized C4 architecture diagrams (System Context, Container, Backend/Frontend/AI Component, Deployment) verified against `main`.
-- `Artifacts/` — Spec Kit inventory and constitutions (`Spec-Kit/`), exported Git logs (`Git-Logs/`), and Jira Sprint screenshots (`Jira/`).
-- `Demo/` — Live product demo script (`Thinh-Live-Demo-Script.md` + `.pdf`).
+- `Project Proposal/`, `Existing App Survey/`, `Team Contract/`, `Tools and Process Setup/` — Finalized PA1 baseline and synchronized Project Proposal (`.md` + `.pdf`).
+- `Project Plan/`, `Vision/` — Finalized PA2/PA3 management plan and vision documents (`.md` + `.pdf`).
+- `Use-Case Model/`, `Use-Case Specification/` — Finalized Use-Case Model and 58 Use-Case Specifications (`.md` + `.pdf`) with live screenshots.
+- `System Context Diagram/`, `Container Diagram/`, `Component Diagram/`, `DeploymentDiagram/` — Finalized C4 architecture diagrams verified against `main` (`.md` + `.pdf`).
+- `Changes/` — Consolidated PA5 Change Log (`Changes.md` + `.pdf`) documenting all PA1–PA4 → PA5 updates.
+- `Test Plan/`, `Test Cases/` — Master Test Plan (`Test-Plan`), Consolidated Test Cases (`Test-Cases`), and Consolidated Test Summary & Bug Report (`Test-Report`) (`.md` + `.pdf`).
+- `Reflective Report/`, `Reports/` — Team Reflective Report (`Reflective-Report`) and Project-Wide AI Usage Report (`AI-Usage-Report`) (`.md` + `.pdf`).
+- `Artifacts/` — Full Spec Kit artifacts (`Spec-Kit/` containing `specify/` & `specs/` from all 3 code repos), refreshed Git logs (`Git-Logs/` for all 4 repos), and Jira Sprint 5 screenshots (`Jira/`).

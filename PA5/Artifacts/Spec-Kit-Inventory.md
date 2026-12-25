@@ -2,7 +2,7 @@
 
 **Prepared by:** Lê Đức Thịnh (AI & Integration Lead)  
 **Reviewed by:** Nguyễn Hoàng Gia, Trịnh Văn Thành  
-**Last Updated:** December 24, 2026  
+**Last Updated:** December 25, 2026  
 **Scope:** Consolidated Spec Kit artifacts across the 3 code repositories (`AI-SWE`, `Backend-SWE`, `Frontend-SWE`), Git logs across all 4 repositories, and index of existing `Changes.md`, Weekly Reports, and Jira artifacts.
 
 ---
@@ -17,16 +17,16 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia, Trịnh Vă
 | **`Backend-SWE`** | `PA5/Artifacts/Spec-Kit/Backend-SWE/constitution.md` | `.specify/` | `specs/` (feature specs, plans, tasks) | `backend/src/test/` (JUnit / Spring Boot integration tests) |
 | **`Frontend-SWE`** | `PA5/Artifacts/Spec-Kit/Frontend-SWE/constitution.md` | `.specify/` | `specs/` (UI feature specs, plans, tasks) | `tests/` (Vitest component & unit tests, incl. `ChatWidget.test.jsx` 11/11) |
 
-## 2. Exported Git Logs (All 4 Repositories — Refreshed Dec 24, 2026)
+## 2. Exported Git Logs (All 4 Repositories — Refreshed Dec 25, 2026)
 
-Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia, Trịnh Văn Thành | Edited by: Lê Đức Thịnh
+Performed by: Lê Đức Thịnh, Nguyễn Hoàng Gia | Reviewed by: Nguyễn Hoàng Gia, Trịnh Văn Thành | Edited by: Nguyễn Hoàng Gia
 
 Exported under `PA5/Artifacts/Git-Logs/` (latest 100 commits with `--stat`, date, author, and subject):
 
 - `PA5/Artifacts/Git-Logs/AI-SWE-git-log.txt` (HEAD `main` @ `07064c8`)
 - `PA5/Artifacts/Git-Logs/Backend-SWE-git-log.txt` (HEAD `main` @ `6072c1e`)
-- `PA5/Artifacts/Git-Logs/Frontend-SWE-git-log.txt` (HEAD `main` @ `7314188`)
-- `PA5/Artifacts/Git-Logs/docs-SWE-git-log.txt` (HEAD `docs/pa5-thinh-deliverables`)
+- `PA5/Artifacts/Git-Logs/Frontend-SWE-git-log.txt` (HEAD `main` @ `9bb5c79`)
+- `PA5/Artifacts/Git-Logs/docs-SWE-git-log.txt` (HEAD `main` @ `c6a2794`+)
 
 ## 3. Existing Changes, Weekly Reports & Jira Artifacts Index
 
