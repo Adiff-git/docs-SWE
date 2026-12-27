@@ -1,22 +1,27 @@
-# D — Deployment Diagram
+# Deployment Diagram (PA5 Final)
 
-**Project:** Chạm Tech — Electronics E-commerce Platform  
-**Milestone:** PA5 (revised from PA4)  
-**Revision: 1.4 — 24 December 2026**  
-**Prepared for:** Trịnh Văn Thành \| **Review: Completed**
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
+**Architecture Model:** UML Deployment Diagram (development runtime)  
+**Codebase Baseline:** `Backend-SWE` `main` (`c2473bc`), `Frontend-SWE` `main` (`85f9aae`), `AI-SWE` `main` (`703cb9f`)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Trịnh Văn Thành | **Reviewed by:** Nguyễn Hoàng Gia | **Edited by:** Trịnh Văn Thành
 
-## 1\. Scope and diagram key
+---
+
+## 1. Scope and diagram key
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
-The as-configured development deployment is derived from Backend-SWE 6072c1e, Frontend-SWE 7314188, and AI-SWE 07064c8. It describes source-controlled runtime configuration, not a live infrastructure inventory.
+The as-configured development deployment is derived from the final `main` branches: Backend-SWE `c2473bc`, Frontend-SWE `85f9aae` and AI-SWE `703cb9f`. It describes source-controlled runtime configuration, not a live infrastructure inventory.
 
 - Blue nodes are deployed application container instances; teal cylinders are logical data store instances or named volumes (as labeled).  
 - Gray nodes are supporting infrastructure or external systems.  
 - Boundaries show deployment nodes/networks or runtime groups. A Docker container, logical C4 container and internal Backend component are not interchangeable.  
 - Solid arrows describe configured local connections; dashed arrows describe conditional integrations or required additional network configuration. Production view is explicitly a proposal, not an observed deployment.
 
-## 2\. Local development deployment — as configured
+## 2. Local development deployment — as configured
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -192,7 +197,7 @@ The local application profile declares `VNPAY_ENABLED=false` by default, configu
 | AI | Separate process/container health endpoint `/api/v1/health`; process health does not establish catalog/LLM connectivity. |
 | Bootstrap | `compose.bootstrap.yaml` supplemental on-demand service; the documented `scripts/start-dev.sh`/platform startup workflow verifies approved artifacts and initializes/imports demo data. Plain Compose startup is not equivalent to the full demo bootstrap. |
 
-## 3\. Proposed AWS production topology — not verified deployment
+## 3. Proposed AWS production topology — not verified deployment
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -249,7 +254,7 @@ flowchart TB
 
 All proposed application traffic uses defined private service endpoints and a public HTTPS gateway. The production profile specifies database environment variables, S3 region/bucket and SMTP authentication/STARTTLS. No local gateway, LocalStack, Mailpit or demo bootstrap is required by this proposed production view. Actual AWS deployment, IAM role, security groups, secrets, database backup, TLS, CORS, callback registration and deployment manifest must be implemented and reviewed separately.
 
-## 4\. PA4 → PA5 changes
+## 4. PA4 → PA5 changes
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -259,14 +264,14 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 - Retain exact development port mappings, shared storage namespace, named volumes and on-demand bootstrap, and distinguish them from proposed AWS infrastructure.  
 - No claims about live production or CI/CD that the source does not establish.
 
-## 5\. Source evidence
+## 5. Source evidence
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 - [PA4 original Deployment Diagram](https://github.com/Adiff-git/docs-SWE/blob/8cd58ea8bbde9de4a1d0c3c6c5b794a6d05569dd/PA4/DeploymentDiagram/Deployment%20Diagram.md).  
-- [Backend compose.dev.yaml](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/compose.dev.yaml), [compose.bootstrap.yaml](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/compose.bootstrap.yaml), [Dockerfile.demo](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/Dockerfile.demo), [README](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/README.md).  
-- [Backend .env.example](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/.env.example), [application.properties](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application.properties), [local profile](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application-local.properties), [production profile](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application-prod.properties), [PaymentJobWorker](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentJobWorker.java).  
-- [AI Compose](https://github.com/Adiff-git/AI-SWE/blob/bd9069a0cf3baab7a7d49646923001eddb580724/compose.yaml), [AI environment example](https://github.com/Adiff-git/AI-SWE/blob/bd9069a0cf3baab7a7d49646923001eddb580724/.env.example), [AI README](https://github.com/Adiff-git/AI-SWE/blob/bd9069a0cf3baab7a7d49646923001eddb580724/README.md).  
-- [Frontend package manifest](https://github.com/Adiff-git/Frontend-SWE/blob/0546cb38c255d7cdc8e2773ea6a6eb7ad791ff6d/package.json), [Vite configuration](https://github.com/Adiff-git/Frontend-SWE/blob/0546cb38c255d7cdc8e2773ea6a6eb7ad791ff6d/vite.config.js).
+- [Backend compose.dev.yaml](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/compose.dev.yaml), [compose.bootstrap.yaml](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/compose.bootstrap.yaml), [Dockerfile.demo](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/Dockerfile.demo), [README](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/README.md).  
+- [Backend .env.example](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/.env.example), [application.properties](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/resources/application.properties), [local profile](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/resources/application-local.properties), [production profile](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/resources/application-prod.properties), [PaymentJobWorker](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentJobWorker.java).  
+- [AI Compose](https://github.com/Adiff-git/AI-SWE/blob/703cb9fc2232348baa283ff1f1de2b9098809069/compose.yaml), [AI environment example](https://github.com/Adiff-git/AI-SWE/blob/703cb9fc2232348baa283ff1f1de2b9098809069/.env.example), [AI README](https://github.com/Adiff-git/AI-SWE/blob/703cb9fc2232348baa283ff1f1de2b9098809069/README.md).  
+- [Frontend package manifest](https://github.com/Adiff-git/Frontend-SWE/blob/85f9aaefcee820c2f15c5e08fa32edb8cec6d137/package.json), [Vite configuration](https://github.com/Adiff-git/Frontend-SWE/blob/85f9aaefcee820c2f15c5e08fa32edb8cec6d137/vite.config.js).
 
 **Verification status:** Source and configuration review completed against the baseline commits.

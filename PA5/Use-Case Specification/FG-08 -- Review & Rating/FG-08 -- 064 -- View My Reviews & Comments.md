@@ -2,13 +2,14 @@
 
 # FG-08 \-- 064 \-- View My Reviews & Comments
 
-# Version 1.0
+# Version 1.1
 
 # Revision History
 
 | Date | Version | Description | Author |
 | ----- | ----- | ----- | ----- |
 | 21/Dec/26 | 1.0 | PA5: Documented authenticated Customer personal review history screen (`MyReviewsScreen`) and `GET /api/me/reviews` endpoint added in PA5 Use-Case Model. | Nguyễn Hoàng Gia |
+| 27/Dec/26 | 1.1 | PA5 final: Added the review photo lightbox delivered in Frontend-SWE `85f9aae`. | Trịnh Văn Thành |
 
 # Table of Contents
 
@@ -26,9 +27,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -56,7 +57,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    2\. The System authenticates the session and requests the Customer's submitted reviews via `GET /api/me/reviews` (with pagination parameters).
 
-   3\. The System displays each review entry with the purchased product name, link to the product detail page, link to the originating order, star rating, comment text, attached review photos (if any) and timestamps.
+   3\. The System displays each review entry with the purchased product name, link to the product detail page, link to the originating order, star rating, comment text, attached review photos (if any) and timestamps. Selecting a photo opens it in a full-screen lightbox.
 
    4\. Where multiple pages exist, the Customer navigates between pages to inspect older reviews.
 
@@ -116,21 +117,21 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extended by `UC-046 Manage Product Reviews & Ratings` when the Customer edits or deletes a review from My Reviews.
 
    • Related use cases: `UC-015 View Product Details`; `UC-039 View Order History & Details`; `UC-045 View Product Reviews & Ratings`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `ReviewController` (`GET /api/me/reviews`).
 
-   • **Frontend**: `MyReviewsScreen.jsx`, `useMyReviews.js`, `reviewsApi.js`.
+   • **Frontend**: `MyReviewsScreen.jsx`, `useMyReviews.js`, `reviewsApi.js`, `components/ImageLightbox.jsx`.
 
    • **Live test verification (21/Dec/26)**: Verified `200 OK` on `GET /api/me/reviews?page=0&size=3` as `demo_reviews`, returning owned review entries with `id`, `productId`, `purchasedProductName`, rating and comment, and verified `tests/components/CustomerReviews.test.jsx` passes.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

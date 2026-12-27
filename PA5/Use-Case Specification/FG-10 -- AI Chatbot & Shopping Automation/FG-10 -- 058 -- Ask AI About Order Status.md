@@ -28,9 +28,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -120,13 +120,13 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-052 Chat with AI Assistant` on an authenticated owned-order status request.
 
    • Related use cases: `UC-039 View Order History & Details`; `UC-040 Track Order Status`; `UC-041 Cancel Order`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **AI Service**: `agent/tools/shopping_actions.py` (`get_my_orders`), `tests/test_my_orders.py`.
 
@@ -136,7 +136,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    • **Live test verification (21/Dec/26)**: Verified live `200 OK` on `POST /api/chat` with `"Kiểm tra đơn hàng của tôi"` (`demo_browse`, `verified=true`) and `"Kiểm tra đơn hàng gần nhất của tôi"` (`demo_cart`), and verified Guest requests receive a safe unauthenticated response without leaking order data.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

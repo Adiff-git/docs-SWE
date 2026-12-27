@@ -1,6 +1,13 @@
 # A - Team Contract
 
-Performed by: Nguyễn Hoàng Gia, Lê Đức Thịnh | Reviewed by: Trịnh Văn Thành, Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA1-2026)  
+**Document Version:** 1.0 (PA1 baseline, retained in PA5)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Nguyễn Hoàng Gia, Lê Đức Thịnh | **Reviewed by:** Trịnh Văn Thành, Nguyễn Công Kiên | **Edited by:** Phan Thị Thanh Huyền
+
+---
 
 ## 1. Team Roles and Responsibilities
 

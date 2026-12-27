@@ -1,10 +1,14 @@
-# **Weekly Scrum Meeting Minutes — Sprint 1**
+# PA1 Weekly Report — Sprint 1
 
-Performed by: Phan Thị Thanh Huyền, Trịnh Văn Thành, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA1-2026)  
+**Sprint Period:** October 2026 (meetings on 07 and 10 October 2026)  
+**Performed by:** Phan Thị Thanh Huyền, Trịnh Văn Thành, Lê Đức Thịnh | **Reviewed by:** Nguyễn Hoàng Gia | **Edited by:** Phan Thị Thanh Huyền
 
 ---
 
-## **Meeting 1: Sprint 1 Planning & Task Breakdown**
+## Meeting 1: Sprint 1 Planning & Task Breakdown
 
 Performed by: Phan Thị Thanh Huyền, Lê Đức Thịnh | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
@@ -20,16 +24,16 @@ Performed by: Phan Thị Thanh Huyền, Lê Đức Thịnh | Reviewed by: Nguy�
 
 **Team members absent:** Thịnh
 
-### **1\. Agenda & Objective**
+### 1. Agenda & Objective
 
 * Finalize sub-team divisions (Frontend, Backend, AI) and core responsibilities based on the Team Contract.  
 * Brainstorm and establish the software project concept, target audience, and primary AI features.  
 * Formulate the task breakdown for Project Assignment 1 (PA1) and assign initial Jira tickets with strict ownership.  
 * Establish communication and repository workflows across teams.
 
-### **2\. Discussion & Key Decisions**
+### 2. Discussion & Key Decisions
 
-#### **2.1 Sub-team Structuring & Technical Leadership**
+#### 2.1 Sub-team Structuring & Technical Leadership
 
 Although all 5 members are required to contribute as full-stack engineers throughout the lifecycle, the team agreed on the primary focus areas and technical leads:
 
@@ -49,7 +53,7 @@ Kiên (Lead), Huyền, & Thịnh: UI/UX design, component library setup, client-
 
 Thịnh (Lead) & Gia: Research AI models/APIs, evaluate outputs, handle fallback cases, and lead technical documentation for AI components.
 
-#### **2.2 App Idea Discussion & Scope Definition**
+#### 2.2 App Idea Discussion & Scope Definition
 
 **Domain:** Consumer Electronics E-Commerce Web Application.
 
@@ -79,7 +83,7 @@ Thịnh (Lead) & Gia: Research AI models/APIs, evaluate outputs, handle fallback
 
 **Pivot Post-Feedback:** Following review and guidance from the instructor, the team decided to pivot the scope toward an **Automated Messaging & Task Automation Agent**
 
-#### **2.3 Task Breakdown & Assignments for PA1**
+#### 2.3 Task Breakdown & Assignments for PA1
 
 All tasks were logged on Jira with explicit deadlines, creation dates, and assigned responsibilities:
 
@@ -106,7 +110,7 @@ All tasks were logged on Jira with explicit deadlines, creation dates, and assig
 
 ---
 
-## **Meeting 2: PA1 Progress Review, Feedback Analysis & Scope Refinement**
+## Meeting 2: PA1 Progress Review, Feedback Analysis & Scope Refinement
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
 
@@ -123,16 +127,16 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 
 **Team members absent:** None
 
-### **1\. Agenda & Objective**
+### 1. Agenda & Objective
 
 * Review the completion status of tasks assigned during Meeting 1\.  
 * Analyze instructor feedback and refine the project's concept and scope.  
 * Clarify the objectives, capabilities, and limitations of the AI Shopping Assistant.  
 * Assign new tasks and establish priorities for completing Project Assignment 1 (PA1).
 
-### **2\. Discussion & Key Decisions**
+### 2. Discussion & Key Decisions
 
-#### **2.1 Progress Review — Meeting 1 Tasks**
+#### 2.1 Progress Review — Meeting 1 Tasks
 
 All tasks assigned during Meeting 1 (SWE-01 to SWE-05) were still in progress.
 
@@ -140,7 +144,7 @@ The team reviewed the existing deliverables, including the Team Contract, GitHub
 
 The team agreed to focus on reviewing, refining, and consolidating the PA1 documentation based on instructor feedback before final submission.
 
-#### **2.2 Instructor Feedback & Project Scope Refinement**
+#### 2.2 Instructor Feedback & Project Scope Refinement
 
 The team collectively reviewed and analyzed the feedback received from the instructor regarding the proposed Consumer Electronics E-Commerce Web Application.
 
@@ -153,7 +157,7 @@ Key discussion points included:
 
 **Decision:** The team agreed to refine the existing project proposal and present a more clearly defined and realistic scope for the AI Shopping Assistant.
 
-#### **2.3 New Task Breakdown & Assignments**
+#### 2.3 New Task Breakdown & Assignments
 
 The following responsibilities were assigned to team members for the next development phase:
 

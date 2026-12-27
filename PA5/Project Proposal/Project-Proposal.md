@@ -3,8 +3,8 @@
 **Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
 **Team:** Group 03 (Lẩu Gà Lá É)  
 **Course:** CS300 / CSC13002 — Introduction to Software Engineering (2026–2027, HK1)  
-**Document Version:** 2.0 (PA5 Final Synchronized Version)  
-**Last Updated:** December 25, 2026  
+**Document Version:** 2.1 (PA5 Final Synchronized Version)  
+**Last Updated:** December 27, 2026  
 **Performed by:** Lê Đức Thịnh, Phan Thị Thanh Huyền, Nguyễn Công Kiên, Nguyễn Hoàng Gia | **Reviewed by:** Nguyễn Hoàng Gia, Trịnh Văn Thành | **Edited by:** Nguyễn Hoàng Gia
 
 ---
@@ -17,6 +17,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | :--- | :---: | :--- | :--- |
 | 15 Oct 2026 | 1.0 | Initial PA1 Project Proposal covering 10 functional groups and initial AI advisor concept. | Lê Đức Thịnh, Phan Thị Thanh Huyền, Nguyễn Công Kiên |
 | 25 Dec 2026 | 2.0 | Final PA5 synchronization: aligned all 10 functional groups and AI features with the implemented product (added VNPay Sandbox + Points Wallet, Google OAuth2/PKCE, Email OTP, Sales Statistics CSV, Bundle Planner, 1-Click Express Checkout, Hybrid TF-IDF Recommendations, and AI Review Summary; moved deferred items to Out of Scope). | Nguyễn Hoàng Gia |
+| 27 Dec 2026 | 2.1 | Final consistency pass: in-chat AI order placement, 14 AI tools (`get_checkout_options`), updated `ShoppingAgent` limits. | Trịnh Văn Thành |
 
 ---
 
@@ -101,6 +102,6 @@ Performed by: Lê Đức Thịnh, Nguyễn Hoàng Gia | Reviewed by: Trịnh Vă
 
 Chạm Tech integrates **three practical AI-powered capabilities** hosted in a dedicated Python/FastAPI service (`AI-SWE`) that grounds every response in live `Backend-SWE` data without direct database access:
 
-1. **Conversational AI Shopping Assistant & Shopping Automation (`FG-10`):** An embedded, expandable storefront chat widget powered by an OpenAI-compatible LLM (`gpt-4.1-mini`) with Server-Sent Events (SSE) streaming and 13 strict Pydantic tools. Non-technical shoppers can describe needs in natural Vietnamese or English (e.g., *"laptop for coding under 15 million VND"* or *"build a mouse, keyboard, and headset setup within 3 million VND"* via `plan_setup_bundle`), compare models, inspect their live cart and orders, find the best non-exhausted voucher, and trigger human-in-the-loop **Shopping Action Cards** (`ADD_TO_CART`, `APPLY_VOUCHER`, `PLACE_ORDER`, and scoped **1-Click Express Checkout**). Off-topic and out-of-catalog prompts are politely refused to prevent hallucinations, and no cart or order mutation occurs without explicit customer confirmation.
+1. **Conversational AI Shopping Assistant & Shopping Automation (`FG-10`):** An embedded, expandable storefront chat widget powered by an OpenAI-compatible LLM (`gpt-4.1-mini`) with Server-Sent Events (SSE) streaming and 14 strict Pydantic tools. Non-technical shoppers can describe needs in natural Vietnamese or English (e.g., *"laptop for coding under 15 million VND"* or *"build a mouse, keyboard, and headset setup within 3 million VND"* via `plan_setup_bundle`), compare models, inspect their live cart and orders, find the best non-exhausted voucher, and trigger human-in-the-loop **Shopping Action Cards** (`ADD_TO_CART`, `APPLY_VOUCHER`, `PLACE_ORDER`, and scoped **1-Click Express Checkout**). Off-topic and out-of-catalog prompts are politely refused to prevent hallucinations, and no cart or order mutation occurs without explicit customer confirmation. A confirmed `PLACE_ORDER` card places the order from the chat itself (COD receipt or VNPay redirect).
 2. **Hybrid Personalized & Similar Product Recommendations (`UC-019`):** A stateless TF-IDF/cosine content similarity and behavior-weighted hybrid ranking engine (`scikit-learn` / `NumPy`) called securely by `Backend-SWE` over an HMAC-authenticated internal endpoint (`/internal/recommendations/*`). It powers homepage personalized recommendations for signed-in customers, cold-start fallback recommendations for guests, and similar-product shelves on product detail pages.
 3. **AI Customer Review Summary (`GET /api/v1/products/{id}/review-summary`):** An on-demand, 30-minute cached review digest card displayed above product reviews that distills hundreds of customer comments into a concise summary with structured **pros** and **cons** while isolating untrusted review text against prompt injection.

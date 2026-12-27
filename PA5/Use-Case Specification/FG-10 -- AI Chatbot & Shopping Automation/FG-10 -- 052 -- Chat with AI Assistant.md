@@ -2,7 +2,7 @@
 
 # FG-10 \-- 052 \-- Chat with AI Assistant
 
-# Version 1.3
+# Version 1.4
 
 # Revision History
 
@@ -11,6 +11,7 @@
 | 13/Nov/26 | 1.0 | PA3 use-case specification transferred into team RUP template | Lê Đức Thịnh |
 | 28/Nov/26 | 1.2 | Align chat flow with implemented API and catalog tools. | Lê Đức Thịnh |
 | 21/Dec/26 | 1.3 | PA5: Aligned with live Backend proxy (`POST /api/chat`), AI-SWE orchestrator, `ChatWidget` UI, hydrated product cards, pending-action cards and live verification notes. | Nguyễn Hoàng Gia |
+| 27/Dec/26 | 1.4 | PA5 final: Added off-topic refusal (AI-SWE `07064c8`), quick-reply fallback, per-user chat history in `localStorage`, and the COD auto-placement exception from `UC-057`. | Trịnh Văn Thành |
 
 # Table of Contents
 
@@ -28,9 +29,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -56,7 +57,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    1\. The Guest or Customer opens the AI Chat Widget from any storefront page.
 
-   2\. The System displays the chat panel, greeting prompt and message input box.
+   2\. The System displays the chat panel, greeting prompt, starter prompts and message input box. A previous conversation of the same user (or of the Guest) is restored from browser `localStorage` (`chamtech:assistant:<userId|guest>`).
 
    3\. The actor enters a natural-language question (or selects a quick-reply chip) and sends the message.
 
@@ -68,7 +69,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    7\. The Frontend strips internal grounding notice prefixes (rendering the visual `Đã xác minh catalog` / `Tư vấn chung` badge instead), displays the assistant's reply, hydrated product cards (clickable to `UC-015`), structured quick-reply chips (`quickReplies`) and any confirmation-gated `PendingAction` cards (`UC-056`, `UC-057`).
 
-   8\. The actor continues the multi-turn conversation (client supplies recent `history` on subsequent turns) or closes the widget.
+   8\. The actor continues the multi-turn conversation (client supplies recent `history` on subsequent turns) or closes the widget. Messages, history and `sessionId` are saved to `localStorage` after each turn.
 
 ## Alternative Flows
 
@@ -80,11 +81,15 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    A3. At step 5, the actor asks an out-of-catalog or general electronics question. The assistant answers with a grounded disclaimer without fabricating unavailable Chạm Tech catalog items or prices.
 
+   A4. At step 5, the actor asks a question unrelated to electronics shopping (e.g., programming lessons, math, essay writing, news). The assistant politely declines in 1–2 sentences, does not answer the off-topic content, and suggests returning to product selection with quick-reply chips.
+
 ### Additional outcomes and service failures
 
-   A4. At step 5, AI-SWE or the upstream LLM provider times out or is unavailable. Backend returns `503 Service Unavailable` (`"Shopping assistance unavailable"`) with a `requestId`, and the Frontend displays a retryable error message without crashing the storefront.
+   A5. At step 5, AI-SWE or the upstream LLM provider times out or is unavailable. Backend returns `503 Service Unavailable` (`"Shopping assistance unavailable"`) with a `requestId`, and the Frontend displays a retryable error message without crashing the storefront.
 
-   A5. At step 5, partial Backend tool lookups fail during reasoning. AI-SWE degrades gracefully using only verified tool outputs and prepends a grounding notice rather than guessing missing catalog fields.
+   A6. At step 5, partial Backend tool lookups fail during reasoning. AI-SWE degrades gracefully using only verified tool outputs and prepends a grounding notice rather than guessing missing catalog fields.
+
+   A7. At step 6, the answer asks the actor a question but contains no quick-reply line and is not catalog-verified. AI-SWE returns default quick replies (*"Laptop học tập / lập trình"*, *"Tai nghe chống ồn"*, *"Phụ kiện & sạc nhanh"*).
 
 # Special Requirements
 
@@ -94,7 +99,9 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    • Ground all product names, prices, stock and order facts in live Backend tool results; never hallucinate catalog data.
 
-   • Never execute state-changing mutations (cart edits, voucher application, order placement) silently inside a chat turn — always emit `PendingAction` with `requiresConfirmation: true`.
+   • Never execute state-changing mutations (cart edits, voucher application, order placement) silently inside a chat turn — always emit `PendingAction` with `requiresConfirmation: true`. The only exception is COD auto-placement in `UC-057`, allowed only when the Customer's own latest message asks to order now and Frontend re-checks that the payment method is COD.
+
+   • Stay within electronics shopping topics at Chạm Tech; refuse off-topic requests briefly.
 
    • Forward the authenticated Customer's JWT only on authenticated requests; never allow cross-user data access.
 
@@ -118,7 +125,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    Success:
 
-   • A grounded assistant response (and optional hydrated product cards / pending actions) is displayed in the chat widget; no store state is mutated during the chat turn itself.
+   • A grounded assistant response (and optional hydrated product cards / pending actions) is displayed in the chat widget and the conversation is saved to `localStorage`; no store state is mutated during the chat turn itself unless the Customer confirms a pending action (`UC-056`, `UC-057`).
 
    Failure:
 
@@ -128,23 +135,23 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extended by `UC-053 Search Products Using Natural Language`, `UC-054 Get AI Product Recommendations`, `UC-055 Compare Products Using AI`, `UC-056 Manage Shopping Cart via AI` (Customer), `UC-057 Prepare Checkout via AI` (Customer) and `UC-058 Ask AI About Order Status` (Customer).
 
    • Related use cases: `UC-015 View Product Details`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `ChatController` (`POST /api/chat`), `ChatService`, `ChatContract`, `ChatAiClient` (including `quickReplies` forwarding), `RecommendationHydrator`.
 
    • **AI Service**: `agent/router.py` (`POST /api/v1/chat`, `POST /api/v1/chat/stream`), `agent/orchestrator.py` (graceful final synthesis when tool-call budget is reached).
 
-   • **Frontend**: `ChatWidget.jsx`, `assistantApi.js` (including `stripInternalGroundingNotice` and structured `quickReplies` consumption).
+   • **Frontend**: `ChatWidget.jsx` (`localStorage` conversation persistence), `assistantApi.js` (including `stripInternalGroundingNotice` and structured `quickReplies` consumption).
 
    • **Live test verification (23/Dec/26)**: Verified `200 OK` on `POST /api/chat` across 10/10 regression prompts (`0/10` HTTP 503s), structured `quickReplies` returned on all responses, blank/oversized inputs rejected with `422`, and passing `Frontend-SWE` tests (`105/105` unit + `158/158` Vitest) and `AI-SWE` pytest (`499/500`).
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

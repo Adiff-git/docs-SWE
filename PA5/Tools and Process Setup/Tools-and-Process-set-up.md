@@ -1,8 +1,15 @@
-# **E \- Development Tools and Process Setup**
+# E - Development Tools and Process Setup
 
-Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA1-2026)  
+**Document Version:** 1.0 (PA1 baseline, retained in PA5)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Phan Thị Thanh Huyền | **Reviewed by:** Nguyễn Công Kiên | **Edited by:** Phan Thị Thanh Huyền
 
-## **E.1 Development Process (Scrum)**
+---
+
+## E.1 Development Process (Scrum)
 
 Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
@@ -26,7 +33,7 @@ Meeting notes follow the format in the "WeeklyReports" document and are stored i
 
  
 
-## **E.2 Tools Overview**
+## E.2 Tools Overview
 
 Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
@@ -44,7 +51,7 @@ Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edi
 
  
 
-## **E.3 Task Management with Jira**
+## E.3 Task Management with Jira
 
 Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
@@ -66,7 +73,7 @@ We created one project, with a Scrum board. All team members have been invited.
 
  
 
-## **E.4 Git Repositories**
+## E.4 Git Repositories
 
 Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
@@ -83,7 +90,7 @@ Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edi
 * **Commit messages:** short and descriptive, in the form type: summary.  
 * **Security:** API keys, secrets, and credentials are never committed. Secrets stay in .env files listed in .gitignore; only .env.example is tracked.
 
-## **E.5 Spec Kit**
+## E.5 Spec Kit
 
 Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 
@@ -91,7 +98,7 @@ We will adopt specification-driven development using **Spec Kit** to manage the 
 
  
 
-## **E.6 AI Coding Accounts**
+## E.6 AI Coding Accounts
 
 Performed by: Phan Thị Thanh Huyền | Reviewed by: Nguyễn Công Kiên | Edited by: Phan Thị Thanh Huyền
 

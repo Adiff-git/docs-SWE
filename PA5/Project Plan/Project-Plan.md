@@ -3,8 +3,8 @@
 **Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
 **Team:** Group 03 (Lẩu Gà Lá É)  
 **Course:** CS300 / CSC13002 — Introduction to Software Engineering (2026–2027, HK1)  
-**Document Version:** 3.0 (PA5 Final Synchronized Version)  
-**Last Updated:** December 25, 2026  
+**Document Version:** 3.1 (PA5 Final Synchronized Version)  
+**Last Updated:** December 27, 2026  
 **Performed by:** Nguyễn Công Kiên, Nguyễn Hoàng Gia | **Reviewed by:** Trịnh Văn Thành, Phan Thị Thanh Huyền | **Edited by:** Nguyễn Hoàng Gia
 
 ---
@@ -20,6 +20,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | 31 Oct 2026 | 2.0 | Finalized PA2 submission details and corrected typos. | Nguyễn Công Kiên |
 | 14 Nov 2026 | 2.1 | PA3 revision: aligned PA milestones, Sprint 3 plan, and 4-repository structure. | Nguyễn Hoàng Gia, Nguyễn Công Kiên |
 | 25 Dec 2026 | 3.0 | PA5 Final synchronization: updated Sprint 4–5 execution, Jira Sprint 5 status (112 work items), resolved Pending Decision D1 (local Docker Compose stack), updated Build/Release log, Risk outcomes, and verified 5-member roles. | Nguyễn Hoàng Gia |
+| 27 Dec 2026 | 3.1 | Final consistency pass: in-chat AI order placement, 14 AI tools (`get_checkout_options`), updated `ShoppingAgent` limits. | Trịnh Văn Thành |
 
 ---
 
@@ -106,7 +107,7 @@ flowchart TB
 | **Trịnh Văn Thành** | `24125044` | Backend Team Lead | Backend architecture & `constitution.md`, Auth/JWT/OAuth2/OTP, Cart, Checkout, Orders, Inventory foundations, Vouchers, Reviews, VNPay Sandbox + Points Wallet, `UC-025` Checkout testing, C4 Container/Backend/Deployment diagrams. |
 | **Nguyễn Công Kiên** | `24125101` | Frontend Team Lead | Frontend routing & API client foundation, Search/Filter/Sort/Comparison UI, Cart & Checkout UI integration, storefront refactoring, `FG-03` testing, Frontend Component Diagram, PA2/PA3 Project Plan. |
 | **Phan Thị Thanh Huyền** | `24125031` | Frontend Developer & UI/UX Designer | Figma design system, Auth/OTP/Google OAuth/Profile/Address UI, complete Live Admin Portal (`AdminWorkspace`), retrospective Spec Kit (`004`–`005`), Use-Case Model diagrams, `FG-01` testing. |
-| **Lê Đức Thịnh** | `24125045` | AI Team Lead & Frontend Developer | `AI-SWE` ShoppingAgent, SSE streaming, 13 tools (`plan_setup_bundle`, shopping actions), AI Review Summary, `Frontend-SWE` ChatWidget & Express Checkout UI, `FG-10`/`UC-019` testing, Vision Document & Spec Kit Inventory. |
+| **Lê Đức Thịnh** | `24125045` | AI Team Lead & Frontend Developer | `AI-SWE` ShoppingAgent, SSE streaming, 14 tools (`plan_setup_bundle`, shopping actions, chat ordering), AI Review Summary, `Frontend-SWE` ChatWidget & Express Checkout UI, `FG-10`/`UC-019` testing, Vision Document & Spec Kit Inventory. |
 
 ---
 

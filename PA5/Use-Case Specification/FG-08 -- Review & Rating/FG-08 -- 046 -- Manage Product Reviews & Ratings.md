@@ -28,9 +28,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -134,7 +134,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-039 View Order History & Details` when an eligible purchaser selects Review on a completed order item.
 
@@ -142,7 +142,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    • Related use cases: `UC-045 View Product Reviews & Ratings`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `OrderItemReviewController` (`POST /api/me/orders/{orderId}/items/{orderItemId}/reviews`), `ReviewController` (`PATCH /api/me/reviews/{reviewId}`, `DELETE /api/me/reviews/{reviewId}`), `ImageUploadController`.
 
@@ -150,7 +150,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    • **Live test verification (21/Dec/26)**: Verified `404 Order not found` guard when submitting a review for a non-existent order/item as `demo_reviews`, and verified all 10 automated component tests in `tests/components/CustomerReviews.test.jsx` pass.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

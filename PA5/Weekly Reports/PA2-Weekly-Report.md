@@ -1,12 +1,14 @@
-# **Scrum Meeting — Sprint 2** 
+# PA2 Weekly Report (Scrum Meetings) — Sprint 2
 
-**Performed by:** Nguyễn Công Kiên
-
-**Reviewed by:** Phan Thị Thanh Huyền
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA2-2026)  
+**Sprint Period:** October 20 – October 31, 2026  
+**Performed by:** Nguyễn Công Kiên | **Reviewed by:** Phan Thị Thanh Huyền | **Edited by:** Nguyễn Công Kiên
 
 ---
 
-## **Meeting 1**
+## Meeting 1
 
 Performed by: Nguyễn Công Kiên
 
@@ -23,13 +25,13 @@ Performed by: Nguyễn Công Kiên
 
 **Team members absent:** None
 
-### **1\. Agenda & Objective**
+### 1. Agenda & Objective
 
 * Review the completion status of assigned tasks.  
 * Discuss server choice and the use of session tokens.  
 * Gather UI feedback.
 
-### **2\. Status Report**
+### 2. Status Report
 
 * #### **Nguyễn Hoàng Gia**
 
@@ -84,12 +86,12 @@ Performed by: Nguyễn Công Kiên
     * UI design for catalogue, checkout and cart screens  
     * Set up shell for both customer and admin side
 
-### **Summary**
+### Summary
 
 After the status report, it was recognized that a bottleneck exists in the UI design, so responsibilities were shifted to focus on finalizing the design. Technical choices such as server options and session tokens were also discussed, and various possibilities are being explored.  
 ---
 
-## **Meeting 2**
+## Meeting 2
 
 Performed by: Nguyễn Công Kiên
 
@@ -106,7 +108,7 @@ Performed by: Nguyễn Công Kiên
 
 **Team members absent:** None
 
-### **1\. Agenda & Objective**
+### 1. Agenda & Objective
 
 * Review the completion status of assigned tasks.
 
@@ -159,6 +161,6 @@ Performed by: Nguyễn Công Kiên
     * Review reports (Planning, Weekly, Review)  
     * UI design for administrator screens
 
-### **Summary**
+### Summary
 
 After the status report, the group revisited tasks that were left unfinished. Because tasks were redistributed to focus more on UI design, actual implementation lagged behind the corresponding backend API work. It was decided that the next sprint will focus more on addressing this gap and working on the administrative side of the application.

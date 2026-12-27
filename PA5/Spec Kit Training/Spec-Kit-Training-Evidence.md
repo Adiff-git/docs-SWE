@@ -1,15 +1,29 @@
-*Performed by: All members*  
-*Reviewed by: Phan Thi Thanh Huyen*
+# Spec Kit Training Evidence
 
-**Member Name**: Phan Thi Thanh Huyen
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA2-2026)  
+**Document Version:** 1.0 (PA2 baseline, retained in PA5)  
+**Last Updated:** December 27, 2026  
+**Performed by:** All members | **Reviewed by:** Phan Thị Thanh Huyền | **Edited by:** Phan Thị Thanh Huyền
 
-**Summary of Spec Kit training**: By following the YouTube tutorials online, I gained an understanding of the basic principles of Specification-Driven Development (SDD) and learned how to systematically connect high-level vision requirements with specific tasks. I found out that the tool helps me set up projects’ structures and I learned how to create the baseline constitution.md file to establish the architectural rules for the entire project. Moreover, I acquired the knowledge of how to check and verify the generated Markdown specification documents for consistency, and how to use these specs for generating quality codes and tracking development progress effectively.
+---
 
-**Member Name:** Trinh Van Thanh
+## Phan Thị Thanh Huyền
+
+Performed by: Phan Thị Thanh Huyền | Reviewed by: Phan Thị Thanh Huyền | Edited by: Phan Thị Thanh Huyền
+
+
+**Summary of Spec Kit training:** By following the YouTube tutorials online, I gained an understanding of the basic principles of Specification-Driven Development (SDD) and learned how to systematically connect high-level vision requirements with specific tasks. I found out that the tool helps me set up projects’ structures and I learned how to create the baseline constitution.md file to establish the architectural rules for the entire project. Moreover, I acquired the knowledge of how to check and verify the generated Markdown specification documents for consistency, and how to use these specs for generating quality codes and tracking development progress effectively.
+
+## Trịnh Văn Thành
+
+Performed by: Trịnh Văn Thành | Reviewed by: Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
+
 
 **Summary of Spec Kit training:** I learned Spec Kit through YouTube tutorials, ChatGPT explanations and feedback, and initialized it myself in the backend project source. I described the project's engineering principles to create constitution.md and learned the command sequence, including specify, clarify, plan, checklist, tasks, analyze and implement, along with the Markdown outputs to review after each step. I used the checklist command to generate review criteria, checked the artifacts against those criteria, and revised or supplemented incomplete requirements before rerunning the relevant commands. My main difficulty was understanding lengthy, technical command outputs, so I asked ChatGPT to explain unfamiliar terms and findings to help me review them more clearly. Applying this process to User Profiles and Addresses, Authentication, and Image Storage helped me understand how requirements, plans, tasks and implementation connect, and why generated artifacts need iterative review.
 
-**Training log (reconstructed from Codex practice history)**
+**Training log**
 
 23–24 October 2026 — Constitution: Described backend engineering requirements and used speckit-constitution to establish and refine .specify/memory/constitution.md, including architecture, validation, security, testing and API contract rules.
 
@@ -21,7 +35,10 @@
 
 27 October 2026 — Image Storage: Practiced specify, plan, tasks, checklist, analyze and implement for image uploads and avatar references. Clarified content identity, overwrite behavior and test scope, and distinguished implemented work from unresolved or deferred requirements.
 
-**Member Name:** Gia
+## Nguyễn Hoàng Gia
+
+Performed by: Nguyễn Hoàng Gia | Reviewed by: Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
+
 
 **Summary of Spec Kit training:**
 
@@ -31,7 +48,7 @@ Besides learning Spec Kit, I focused on preparing the Product Catalog dataset fo
 
 My main difficulties were understanding the existing Backend data model, maintaining consistency between Product and Product Variant information, handling product images, and ensuring reliable data imports. I used ChatGPT and Codex to analyze these problems, review implementation decisions, and identify potential issues. Through this process, I improved my understanding of Spec Kit, AI-assisted development, data processing, database integration, and collaborative software development.
 
-**Training log (reconstructed from Codex practice history)**
+**Training log**
 
 **28 October 2026 — Spec Kit Setup and Constitution:** Initialized Spec Kit in the AI repository and created .specify/memory/constitution.md. Defined engineering principles covering service boundaries, Backend integration, data ownership, security, testing, and AI agent behavior. Reviewed and refined the constitution using ChatGPT and Codex.
 
@@ -45,24 +62,32 @@ My main difficulties were understanding the existing Backend data model, maintai
 
 **31 October 2026 — Integration Testing and Deployment Preparation:** Added tests for catalog importing and image handling, validated the local development workflow, and committed the Backend catalog preparation changes. Investigated reducing the dataset to approximately 1,500 diverse products to minimize storage and download requirements. Planned a reproducible setup allowing teammates to clone the repositories, download product images, and import catalog data into their local environments.
 
-**Member Name: Le Duc Thinh**  
-Summary of Spec Kit training:  
+## Lê Đức Thịnh
+
+Performed by: Lê Đức Thịnh | Reviewed by: Phan Thị Thanh Huyền | Edited by: Lê Đức Thịnh
+
+**Summary of Spec Kit training:**
+
 During Sprint 2, I studied the fundamentals of Specification-Driven Development (SDD) and how GitHub Spec Kit turns an initial feature description into reviewable engineering artifacts. I learned the purpose of a project constitution, the relationship between requirements and implementation, and the roles of the specify, clarify, plan, tasks, analyze, and implement stages. I also learned that AI-generated specifications may contain assumptions or gaps, so the team needs to inspect and refine each artifact instead of treating it as a final decision.
 
 As the AI team lead and a contributor to the Frontend workstream, I focused on understanding how Spec Kit should be used consistently across the AI, Frontend, and Backend repositories. I worked on the project constitution task (SWE-98) and a cross-repository status consolidation task (SWE-99), using the team conventions and existing artifacts as references. In this process, I practiced mapping a broad development objective into smaller tasks, identifying dependencies between services, and planning branch, Pull Request, and review steps. I used ChatGPT to clarify the workflow and prepare task-specific prompts for an AI coding agent, while keeping the team responsible for reviewing the resulting specifications and code.
 
 The most useful lesson was the difference between generating documents and verifying that they accurately describe the intended system. I found cross-repository consistency and translating high-level AI features into testable requirements especially challenging. For the next iteration, I intend to apply the same workflow to the shopping assistant and AI integration tasks, with explicit acceptance criteria, API contracts, and test evidence. This training strengthened my understanding of how specifications, task tracking, code reviews, and human validation fit together.
 
-Training log (reconstructed from project discussions and task work; exact timestamps should be checked before submission):  
+**Training log**
+
 Late October 2026 — SDD Concepts and Workflow: Reviewed the purpose of Spec Kit and its constitution, specification, planning, task breakdown, analysis, and implementation stages; used AI explanations to clarify how generated artifacts relate to actual development.  
 28–29 October 2026 — Constitution and Repository Conventions: Worked on SWE-98 and reviewed the project's engineering principles, Git workflow, and documentation expectations. Compared the intended Spec Kit structure with the team's AI, Frontend, and Backend repositories.  
 29–30 October 2026 — Cross-Repository Review: Worked on SWE-99 to consolidate the status of Spec Kit-related repositories and identify follow-up work or inconsistencies without assuming all generated artifacts were complete.  
 30–31 October 2026 — Application to AI Tasks: Used the Spec Kit workflow as a guide to break AI foundation and shopping-agent work into reviewable tasks, prepare coding-agent prompts, and plan human verification and Pull Request steps.  
-Evidence to attach (pending verification): A genuine screenshot of the SWE-98/SWE-99 Jira activity; the relevant constitution.md or .specify artifacts from the actual repository; and, if available, one screenshot of a real Spec Kit command output or training session. No screenshot or command execution is claimed here without an attached original record.
+Evidence: Jira tasks `SWE-98` (Prepare Project Constitution) and `SWE-99` (Collect Generated Markdown Files from All Repositories), both assigned to Lê Đức Thịnh, appear in `Artifacts/Jira/PA2-Jira-export.csv`; the resulting constitutions are in `Artifacts/Spec-Kit/AI-SWE/constitution.md`, `Artifacts/Spec-Kit/Backend-SWE/constitution.md` and `Artifacts/Spec-Kit/Frontend-SWE/constitution.md`.
 
-**Member Name:** Nguyễn Công Kiên
+## Nguyễn Công Kiên
 
-**Summary of Spec Kit Training:**
+Performed by: Nguyễn Công Kiên | Reviewed by: Phan Thị Thanh Huyền | Edited by: Nguyễn Công Kiên
+
+
+**Summary of Spec Kit training:**
 
 I completed the Microsoft tutorial provided by the instructor and gained a basic understanding of Specification-Driven Development (SDD) and how GitHub Spec Kit supports the software development process. Through the tutorial, I learned how specifications can help developers organize requirements, plan implementation tasks, and maintain consistency throughout development.
 

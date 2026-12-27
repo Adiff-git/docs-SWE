@@ -27,9 +27,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -117,13 +117,13 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-052 Chat with AI Assistant` on a natural-language product search request.
 
    • Related use cases: `UC-013 Search Products`; `UC-015 View Product Details`; `UC-054 Get AI Product Recommendations`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **AI Service**: `agent/tools/products.py` (`search_products`, `get_product_details`, `list_categories`).
 
@@ -133,7 +133,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    • **Live test verification (23/Dec/26)**: Verified `200 OK` on `POST /api/chat` with category-first & brand-first search: *"Tìm tai nghe Sony"* returned `catalogVerified=true` with 3 real Sony headphones (`Sony WI-XB400`, `Sony WF-1000XM3`, `Sony MDR`), *"Tìm sản phẩm Samsung"* returned 3 hydrated Samsung cards, and *"Tìm laptop dưới 20 triệu"* returned 3 real laptops (`Acer X360 Chromebook`, `Acer Nitro 5`, `HP 15.6" FHD`) with 0 unrelated accessories.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

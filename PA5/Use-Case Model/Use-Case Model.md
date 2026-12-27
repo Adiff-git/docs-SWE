@@ -1,5 +1,12 @@
-# Chạm Tech Use Case Model
-Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền, Nguyễn Công Kiên
+# Use-Case Model — Chạm Tech (Final Version)
+
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Nguyễn Công Kiên, Phan Thị Thanh Huyền | **Reviewed by:** Nguyễn Hoàng Gia | **Edited by:** Phan Thị Thanh Huyền, Nguyễn Công Kiên
+
+---
 
 ## Actors and notation
 Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
@@ -55,7 +62,7 @@ flowchart LR
 
 Verification is required to complete the documented email registration flow. Signed-in Customers can also initiate email verification from account security in the inspected frontend. That path needs to be reconciled with the registration-specific UC-004 and the profile specification. The reset entry point is signed out. The UC-005 specification also lists Customer, whose role in that recovery flow needs confirmation.
 
-**Frontend evidence.** Registration, confirmation, password login, logout, password change, and Google sign-in have API-wired paths. Recovery pages are placeholders. Administrator login routing remains unverified.
+**Frontend evidence.** Registration, confirmation, password login, logout, password change, and Google sign-in have API-wired paths. Password recovery uses the `/forgot-password` and `/reset-password` pages (`UC-005`). Administrator login routing is covered by `TC-AUTH-04`.
 
 ## FG-02 — Profile Management
 Performed by: Phan Thị Thanh Huyền, Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền
@@ -313,9 +320,9 @@ flowchart LR
     uc058 -.->|"«extend» on an owned-order status request (Customer)"| uc052
 ```
 
-Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), prepare checkout/express checkout (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation. Guests and signed-in Customers can review the current conversation, resume it after refreshing the same tab, or clear it to start a new chat; this client-side (`localStorage`) history is part of `UC-052`. The former `UC-059` Manage AI Conversation History (server-side history across sessions) was removed in PA5.
+Both Guests and signed-in Customers (`Catalog Visitor`) can chat with the AI assistant (`UC-052`) for natural-language catalog search (`UC-053`), AI recommendations and budget setup bundles (`UC-054`), product comparison (`UC-055`), and review inspection, including up to 2 attached images per turn. Authenticated Customers can additionally inspect their cart, evaluate/apply vouchers, propose cart updates (`UC-056`), order products or prepare checkout/express checkout from the chat (`UC-057`), and check owned-order status (`UC-058`). All state-changing shopping actions use confirmation-gated `PendingAction` proposals (`requires_confirmation: true`) so cart changes, voucher application, and order placement always require explicit Customer confirmation (the only exception is a COD order the Customer explicitly asked to place immediately, which Frontend re-checks before placing it). Guests and signed-in Customers can review the current conversation, resume it after refreshing the same tab, or clear it to start a new chat; this client-side (`localStorage`) history is part of `UC-052`. The former `UC-059` Manage AI Conversation History (server-side history across sessions) was removed in PA5.
 
-**Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx` and `assistantApi.js`. For `UC-059`, `ChatWidget.jsx` stores one conversation per guest or customer key in `sessionStorage`. The **Làm mới** button clears the current conversation.
+**Implementation evidence (Frontend, Backend & AI Service).** `AI-SWE` exposes live endpoints `POST /api/v1/chat` and `POST /api/v1/chat/stream` (SSE streaming, returning `quick_replies`, `product_ids`, `recommended_product_ids`, and `pending_actions`), backed by read-only catalog tools (`search_products`, `get_product_details`, `list_categories`, `get_product_reviews`, `plan_setup_bundle`) and authenticated shopping/order tools (`get_my_cart`, `get_my_orders`, `find_best_voucher`, `preview_prices_with_vouchers`, `get_checkout_options`, `propose_add_to_cart`, `propose_apply_voucher`, `propose_place_order`, `propose_express_checkout`), plus a cached AI product review summary endpoint (`review_summary.py`). `Frontend-SWE` wires the live chat UI and confirmation flow via `ChatWidget.jsx`, `assistantApi.js` and `assistantOrder.js` (in-chat order placement through `POST /api/me/cart/checkout`). For `UC-052`, `ChatWidget.jsx` stores one conversation per guest or customer key in `localStorage`. The **Cuộc trò chuyện mới** button clears the current conversation.
 
 ## Deferred Use Cases (Retained for Traceability)
 Performed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Reviewed by: Nguyễn Hoàng Gia | Edited by: Phan Thị Thanh Huyền

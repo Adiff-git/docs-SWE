@@ -15,7 +15,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | Date | Version | Description | Author |
 | :--- | :---: | :--- | :--- |
 | 2026-12-16 | 1.0 | Initial PA5 Test Plan covering objectives, scope, 5 core Use-Case groups, environment, schedule, and entry/exit criteria. | Nguyễn Hoàng Gia |
-| 2026-12-25 | 2.0 | Realigned structure to RUP Master Test Plan (`rup_tstpln.dot`) and `PA5-2026.pdf`; synchronized final test coverage across all 5 core Use-Case groups (`UC-G1`–`UC-G5`, 69 TCs) plus extended live audit (`FG-08`/`FG-09`, 42 TCs); standardized consolidated `Test-Cases.md` and `Test-Report.md` deliverables. | Nguyễn Hoàng Gia |
+| 2026-12-25 | 2.0 | Realigned structure to RUP Master Test Plan (`rup_tstpln.dot`) and `PA5-2026.pdf`; synchronized final test coverage across all 5 core Use-Case groups (`UC-G1`–`UC-G5`, 89 TCs) plus extended live audit (`FG-08`/`FG-09`, 42 TCs); standardized consolidated `Test-Cases.md` and `Test-Report.md` deliverables. | Nguyễn Hoàng Gia |
 
 ---
 

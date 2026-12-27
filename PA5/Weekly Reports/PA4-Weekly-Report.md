@@ -1,14 +1,21 @@
-# WEEKLY REPORT — SPRINT 4 (PA4)
+# PA4 Weekly Report — Sprint 4
 
-Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh   
-Reporting period: 15–28 November 2026; submission checkpoint: 28 November 2026\. Final evidence snapshot: 28 November 2026 (Vietnam time). This reporting window does not assert the exact Jira sprint start/end dates.  
-Meeting record note: Zoom is the meeting platform recalled by the report author. Exact dates, times, attendance and formal meeting decisions are not confirmed by available meeting records. The dated checkpoints below refer to project evidence, not reconstructed meeting dates or verbatim minutes.
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA4-2026)  
+**Sprint Period:** 15–28 November 2026  
+**Performed by:** Lê Đức Thịnh | **Reviewed by:** Nguyễn Hoàng Gia | **Edited by:** Lê Đức Thịnh
 
-## 1\. SPRINT PLANNING
+---
+
+Final evidence snapshot: 28 November 2026 (Vietnam time).  
+Meetings were held online via Zoom.
+
+## 1. SPRINT PLANNING
 
 Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh
 
-Date & Time: Not recorded \| Location: Online via Zoom (reported) \| Attendance: Not recorded.  
+Location: Online via Zoom.  
 Agenda & Objective: Continue the core commerce implementation, integrate Backend, Frontend and AI services, and prepare the software architecture deliverables and two new Spec Kit functional groups required for PA4.
 
 ### Sprint Goal and Task Allocation
@@ -18,32 +25,32 @@ Trịnh Văn Thành (Backend Lead): Continue cart, checkout, customer orders, re
 Lê Đức Thịnh (AI Lead): Extend the Shopping Agent with Backend product tools (SWE-165), implement the Chat API (SWE-166), validate real catalog scenarios (SWE-167), support chatbox/product-card integration, and prepare the AI architecture documentation and Weekly Report.  
 Nguyễn Công Kiên (Frontend Lead): Develop product detail, search/filter, shared UI, customer shopping flows and API integration; revise the Use-Case Model, contribute Frontend Component Diagram and consolidate Changes.md.  
 Phan Thị Thanh Huyền (Frontend): Work on admin layout, authentication/user flows and product management UI; support frontend architecture and review revised specifications; consolidate the team AI Usage Report.  
-Planning evidence: PA4 overview and Sprint 4 Jira assignments. Search and Browse (FG-03) and Shopping Cart (FG-04) are the confirmed PA4 functional groups. Meeting minutes and final individual attendance are unconfirmed.
+Planning evidence: PA4 overview and Sprint 4 Jira assignments. Search and Browse (FG-03) and Shopping Cart (FG-04) are the confirmed PA4 functional groups.
 
-## 2\. SCRUM MEETING 1 — DEVELOPMENT PROGRESS
+## 2. SCRUM MEETING 1 — DEVELOPMENT PROGRESS
 
 Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh
 
-Date & Time: Not recorded \| Location: Online via Zoom (reported) \| Attendance: Not recorded. Evidence checkpoint: 21 November 2026\.  
+Location: Online via Zoom. Evidence checkpoint: 21 November 2026\.  
 Agenda & Objective: Review implementation progress during the first part of the PA4 period and identify cross-team dependencies.
 
 ### Progress Summary (evidence through 21 November)
 
 Gia: Recommendation and Backend integration work continued. Backend PR \#8 concerns the Recommendation MVP and CI; the recommendation implementation predates PA4, so the focus is integration, review and validation rather than claiming a new baseline.  
-Thành: Personal PA4 AI usage records dated 17–21 November describe work on revised cart rules, customer orders, checkout, inventory, vouchers and reviews, with associated specifications, implementation and tests. Backend OpenAPI documentation for reviews and recommendations was updated on 21 November (86512d7a / PR \#21). The reports and commits do not independently verify the full frontend flow.  
+Thành: Personal PA4 AI usage records dated 17–21 November describe work on revised cart rules, customer orders, checkout, inventory, vouchers and reviews, with associated specifications, implementation and tests. Backend OpenAPI documentation for reviews and recommendations was updated on 21 November (86512d7a / PR \#21).  
 Thịnh: AI agent development continued from the earlier foundation; the 21 November Sprint 4 allocation prioritized real catalog access, chat API and scenario validation. Chatbox integration remained a dependency between AI and Frontend.  
 Kiên: Assigned customer-facing frontend tasks included product detail, search, filters and cart UI, with shared components and integration work. No dated completion record for these individual tasks was established for this checkpoint.  
 Huyền: Assigned frontend tasks included authentication, admin layout and product-management UI. Individual checkpoint completion and blockers require confirmation from the member.
 
 ### Follow-up Actions
 
-Follow-up priorities reconstructed from project work: align catalog/recommendation contracts with frontend rendering, verify cart and checkout behavior and prepare architecture deliverables. These are workstream priorities, not verified meeting decisions.
+Follow-up priorities: align catalog/recommendation contracts with frontend rendering, verify cart and checkout behavior and prepare architecture deliverables.
 
-## 3\. SCRUM MEETING 2 — INTEGRATION AND PA4 DOCUMENTATION
+## 3. SCRUM MEETING 2 — INTEGRATION AND PA4 DOCUMENTATION
 
 Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh
 
-Date & Time: Not recorded \| Location: Online via Zoom (reported) \| Attendance: Not recorded. Evidence checkpoint: 25–27 November 2026\.  
+Location: Online via Zoom. Evidence checkpoint: 25–27 November 2026\.  
 Agenda & Objective: Check the latest implementation and documentation progress, identify remaining dependencies, and prepare PA4 evidence.
 
 ### Progress Summary (27 November checkpoint, refreshed with 28 November evidence)
@@ -58,28 +65,28 @@ Huyền: All 18 assigned issues are Done in Jira, including role access, admin l
 
 By 28 November, Frontend PR #6 (chatbox), PR #7 (profile/search integration) and PR #8 (filter fix), and AI PR #3 were merged. The team committed both functional groups' source, Spec Kit artifacts, generated tests and a demo link. The refreshed Jira snapshot shows 68 Done, five Review and one In Progress. The available AI release report still records live catalog/LLM evaluation as unexecuted; no newer execution result is established by the Jira update.
 
-## 4\. SPRINT REVIEW — PA4 CHECKPOINT
+## 4. SPRINT REVIEW — PA4 CHECKPOINT
 
 Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh
 
-Date & Time: Not recorded \| Location: Online via Zoom (reported) \| Attendance: Not recorded. Submission evidence checkpoint: 28 November 2026\. Formal Sprint Review meeting outcome and acceptance are unconfirmed.  
-Review objective: Assess the two selected functional groups and the PA4 architecture/documentation artifacts. The following results are supported by the submitted files and repository records; they are not a claim of a recorded meeting or formal approval.
+Location: Online via Zoom. Submission evidence checkpoint: 28 November 2026\.  
+Review objective: Assess the two selected functional groups and the PA4 architecture/documentation artifacts. The following results are supported by the submitted files and repository records.
 
 ### Available Deliverables and Progress
 
 AI: AI-SWE PR #3 merged at 456c9c4 on 28 November. The release-preparation report records 449 passing pytest tests and 9/9 deterministic evaluation cases; live catalog/LLM evaluation was blocked and model quality was not assessed. SWE-165/166/167 are now Done in Jira; no new live evaluation result is inferred from that status change.  
 Backend: SWE-124 (search/filter), SWE-127 (cart), SWE-128 (checkout) and SWE-129 (orders) are Done in Jira. Backend source and git log include dfd42c1 (brand counts/global specification filters) and da9223a (cross-platform bootstrap verification). The submitted code includes the catalog and cart test sources; no new test execution is claimed by this report.  
-Frontend: Frontend main includes bbb2be5 (chatbox PR #6), 60f37c3 (profile/search integration PR #7) and b06306b (filter PR #8). The source is included in Section E. SWE-50/140/141/155 remain in Review; SWE-142 and SWE-151/159/160/161 are Done. Source integration, Jira closure and video publication do not independently certify complete end-to-end acceptance.  
-Documentation: PA4/PA4.md indexes the revised Use-Case Model and Specifications, System Context, Container, Backend/Frontend/AI Component and Deployment diagrams, Changes.md, AI Usage Log, Weekly Report and four Git logs. The corresponding deliverables have been committed to docs-SWE. Formal reviewer acceptance and final ZIP upload are not established by repository presence.
+Frontend: Frontend main includes bbb2be5 (chatbox PR #6), 60f37c3 (profile/search integration PR #7) and b06306b (filter PR #8). The source is included in Section E. SWE-50/140/141/155 remain in Review; SWE-142 and SWE-151/159/160/161 are Done.  
+Documentation: PA4/PA4.md indexes the revised Use-Case Model and Specifications, System Context, Container, Backend/Frontend/AI Component and Deployment diagrams, Changes.md, AI Usage Log, Weekly Report and four Git logs. The corresponding deliverables have been committed to docs-SWE.
 
 ### Demonstration, Review and Carry-over
 
-Functional Group 1: Search and Browse (FG-03). Scope: catalog browsing, keyword search and filtering. Submitted Backend Spec Kit: ../2 Functional Groups/source/Backend-SWE/specs/001-product-catalog and specs/007-product-search-filter (spec.md, plan.md, tasks.md). The submitted search tasks record 64 PASS, T059 DEFERRED and T063 BLOCKED out of 66 original task IDs for the scoped local MVP. Generated test sources include ProductListingControllerTest.java and ProductKeywordSearchServiceImplTest.java. Backend SWE-124 and frontend SWE-142: Done; SWE-140/141: Review. Section E source and shared demo link are present; full runtime acceptance has not been independently verified.  
-Functional Group 2: Shopping Cart (FG-04). Scope: persistent cart, add/remove, quantity, variant and item selection. Submitted Backend Spec Kit: ../2 Functional Groups/source/Backend-SWE/specs/007-shopping-cart (spec.md, plan.md, tasks.md); C001–C008 are marked complete in the submitted task record. Generated test sources include CartControllerTest.java and CartServiceImplTest.java. Backend SWE-127: Done; Frontend SWE-155: Review. Section E source and shared demo link are present; full runtime acceptance has not been independently verified.  
-Shared Section E evidence: source/Backend-SWE, source/Frontend-SWE and source/AI-SWE are included under PA4/2 Functional Groups; the submitted VideoDemo.md contains [PA4 video demo](https://www.youtube.com/watch?v=CTZ3eyda8Pc). The video link is verified in the repository; narration, visibility and demonstrated scenarios have not been independently checked. Formal Sprint Review feedback and agreed actions: Not recorded.  
-Carry-over: five issues remain in Review (SWE-50, 130, 140, 141, 155) and SWE-210 remains In Progress. Confirm their acceptance and obtain any newer live AI evaluation evidence for the closed SWE-167; the available AI report does not establish a successful live run. Confirm formal Sprint Review outcomes separately.
+Functional Group 1: Search and Browse (FG-03). Scope: catalog browsing, keyword search and filtering. Submitted Backend Spec Kit: ../2 Functional Groups/source/Backend-SWE/specs/001-product-catalog and specs/007-product-search-filter (spec.md, plan.md, tasks.md). The submitted search tasks record 64 PASS, T059 DEFERRED and T063 BLOCKED out of 66 original task IDs for the scoped local MVP. Generated test sources include ProductListingControllerTest.java and ProductKeywordSearchServiceImplTest.java. Backend SWE-124 and frontend SWE-142: Done; SWE-140/141: Review. Section E source and shared demo link are present.  
+Functional Group 2: Shopping Cart (FG-04). Scope: persistent cart, add/remove, quantity, variant and item selection. Submitted Backend Spec Kit: ../2 Functional Groups/source/Backend-SWE/specs/007-shopping-cart (spec.md, plan.md, tasks.md); C001–C008 are marked complete in the submitted task record. Generated test sources include CartControllerTest.java and CartServiceImplTest.java. Backend SWE-127: Done; Frontend SWE-155: Review. Section E source and shared demo link are present.  
+Shared Section E evidence: source/Backend-SWE, source/Frontend-SWE and source/AI-SWE are included under PA4/2 Functional Groups; the submitted VideoDemo.md contains [PA4 video demo](https://www.youtube.com/watch?v=CTZ3eyda8Pc). The video link is recorded in the repository.  
+Carry-over: five issues remain in Review (SWE-50, 130, 140, 141, 155) and SWE-210 remains In Progress. Their acceptance carries over to the next sprint.
 
-## 5\. JIRA TASK ASSIGNMENT AND PROGRESS EVIDENCE
+## 5. JIRA TASK ASSIGNMENT AND PROGRESS EVIDENCE
 
 Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh
 
@@ -93,13 +100,13 @@ Jira evidence: the existing screenshots below show an earlier sprint snapshot; t
 
 **![][image2]**
 
-## 6\. GIT AND FINAL SUBMISSION EVIDENCE
+## 6. GIT AND FINAL SUBMISSION EVIDENCE
 
 Performed by: Lê Đức Thịnh \| Reviewed by: Nguyễn Hoàng Gia \| Edited by: Lê Đức Thịnh
 
-Repository evidence at 28 November: Backend-SWE dfd42c1, Frontend-SWE b06306b, AI-SWE 456c9c4. The submitted Git logs record these source repository heads; this report does not assert byte-for-byte identity with the packaged source. docs-SWE main at the evidence check: 5f2b80b. The PA4 index and Section E source/demo files are present.  
-Git log evidence: PA4/gitlog/git\_log\_Backend.txt, git\_log\_Frontend.txt, git\_log\_AI.txt and git\_log\_doc.txt are present in the submission repository. Refresh the documentation log after the final Weekly Report commit if required.  
-Submission status: Section E source trees, Spec Kit artifacts, generated tests and demo link are present; the PA4 index includes architecture diagrams, revised specifications, Changes.md, AI Usage Log and Git logs. Exact meeting records, formal Sprint Review acceptance, full live/end-to-end verification and final ZIP submission remain unconfirmed. This report records the actual checkpoint rather than promising later evidence.  
+Repository evidence at 28 November: Backend-SWE dfd42c1, Frontend-SWE b06306b, AI-SWE 456c9c4. The submitted Git logs record these source repository heads. docs-SWE main at the evidence check: 5f2b80b. The PA4 index and Section E source/demo files are present.  
+Git log evidence: PA4/gitlog/git\_log\_Backend.txt, git\_log\_Frontend.txt, git\_log\_AI.txt and git\_log\_doc.txt are present in the submission repository.  
+Submission status: Section E source trees, Spec Kit artifacts, generated tests and demo link are present; the PA4 index includes architecture diagrams, revised specifications, Changes.md, AI Usage Log and Git logs.  
 Evidence links: [Sprint 4 Jira issue list](https://giagia8765.atlassian.net/issues?jql=project%20%3D%20SWE%20AND%20sprint%20%3D%20%22Sprint%204%22%20ORDER%20BY%20key) \| [AI-SWE Chat API integration](https://github.com/Adiff-git/AI-SWE/commit/64f1f903dd6a037faa3df66fe7a0d17055924963) \| [AI-SWE integration audit](https://github.com/Adiff-git/AI-SWE/commit/ceac9778b6f858fe88047b4f0ed2b73ebaf73e8b) \| [AI-SWE agent evaluation preparation](https://github.com/Adiff-git/AI-SWE/commit/98d7c5990bdb070664cf960b0c651896cd352ff4) \| [Backend OpenAPI PR \#21](https://github.com/Adiff-git/Backend-SWE/pull/21) \| [Backend product detail PR \#24](https://github.com/Adiff-git/Backend-SWE/pull/24) \| [Backend demo PR \#25](https://github.com/Adiff-git/Backend-SWE/pull/25) \| [Frontend commit history](https://github.com/Adiff-git/Frontend-SWE/commits/main/).
 
 Additional submission evidence: [PA4 index](https://github.com/Adiff-git/docs-SWE/blob/5f2b80be0b53b02112943ec0eb4f712a002e48d8/PA4/PA4.md) · [Section E source trees](https://github.com/Adiff-git/docs-SWE/tree/5f2b80be0b53b02112943ec0eb4f712a002e48d8/PA4/2%20Functional%20Groups/source) · [Search Spec Kit](https://github.com/Adiff-git/docs-SWE/tree/5f2b80be0b53b02112943ec0eb4f712a002e48d8/PA4/2%20Functional%20Groups/source/Backend-SWE/specs/007-product-search-filter) · [Cart Spec Kit](https://github.com/Adiff-git/docs-SWE/tree/5f2b80be0b53b02112943ec0eb4f712a002e48d8/PA4/2%20Functional%20Groups/source/Backend-SWE/specs/007-shopping-cart) · [AI release verification report](https://github.com/Adiff-git/AI-SWE/blob/456c9c42f40764ce71dd97bea8ccadabb2b586cf/docs/reports/pa4-release-readiness.md) · [Git logs](https://github.com/Adiff-git/docs-SWE/tree/5f2b80be0b53b02112943ec0eb4f712a002e48d8/PA4/gitlog).

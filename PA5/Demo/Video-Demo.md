@@ -1,7 +1,12 @@
 # Video Demos — Chạm Tech
 
-**Team:** Group 03 — Lẩu Gà Lá É  
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
+**Last Updated:** December 27, 2026  
 **Performed by:** Nguyễn Hoàng Gia | **Reviewed by:** Trịnh Văn Thành | **Edited by:** Nguyễn Hoàng Gia
+
+---
 
 ## 1. Narrated Video Demos
 

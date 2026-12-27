@@ -2,7 +2,7 @@
 
 # FG-08 \-- 045 \-- View Product Reviews & Ratings
 
-# Version 1.3
+# Version 1.4
 
 # Revision History
 
@@ -11,6 +11,7 @@
 | 14/Nov/26 | 1.1 | PA3 specification aligned with team RUP template, Vision v1.4 and Hza static exports | Nguyễn Hoàng Gia |
 | 28/Nov/26 | 1.2 | PA4: Clarified public-review visibility, pagination and empty/error states. | Project team (editorial update) |
 | 21/Dec/26 | 1.3 | PA5: Aligned with live ProductReviewController, star-rating filtering, pagination and ProductReviews UI verified on running stack. | Nguyễn Hoàng Gia |
+| 27/Dec/26 | 1.4 | PA5 final: Added review filters (star rating, with photos, with comment), sort options and the photo lightbox delivered in Frontend-SWE `85f9aae`. | Trịnh Văn Thành |
 
 # Table of Contents
 
@@ -28,9 +29,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -58,11 +59,11 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    2\. The System retrieves the product rating summary (`GET /api/products/{productId}/rating-summary`) and the first page of public reviews (`GET /api/products/{productId}/reviews`).
 
-   3\. The System displays the average rating, total review count, 1-to-5-star distribution bars and review cards showing author display name, optional avatar, star rating, comment text, optional review photos and creation timestamp.
+   3\. The System displays the average rating, total review count, 1-to-5-star distribution bars and review cards showing author display name, optional avatar, star rating, comment text, optional review photos and creation timestamp. Selecting a review photo opens it in a full-screen lightbox that can step through the review's other photos.
 
    4\. The actor scrolls to the review section and reads the published entries.
 
-   5\. Optionally, the actor filters reviews by star rating (`rating=1..5`) or requests subsequent pages; the System fetches and renders the matching subset while keeping the full rating summary visible.
+   5\. Optionally, the actor filters reviews with the filter chips (All, a star rating `rating=1..5`, with photos `hasImages=true`, with comment `hasComment=true`), changes the sort order (Newest `createdAt,desc` by default, Oldest, Highest rating, Lowest rating) or requests subsequent pages; the System fetches and renders the matching subset while keeping the full rating summary visible.
 
    6\. The actor returns to product information or continues browsing. An authenticated Customer who has completed an order containing this product may submit a review through UC-046.
 
@@ -72,7 +73,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    A1. At steps 2–3, the product has no reviews yet. The System displays an explicit no-reviews state ("Chưa có đánh giá") and empty star bars without implying a zero-star customer rating.
 
-   A2. At step 5, filtering by a specific star rating returns zero entries. The System displays an empty filtered-results message while preserving the full rating summary and allowing the actor to clear the filter.
+   A2. At step 5, the selected filters return zero entries. The System displays an empty filtered-results message while preserving the full rating summary and allowing the actor to clear the filter.
 
    A3. At step 5, the requested page exceeds the available page count. The System returns an empty page or clamps navigation to valid pages without crashing.
 
@@ -126,21 +127,21 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-015 View Product Details` when the review section is viewed on the product detail page.
 
    • Related use cases: `UC-046 Manage Product Reviews & Ratings`; `UC-064 View My Reviews & Comments`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `ProductReviewController` (`GET /api/products/{productId}/rating-summary`, `GET /api/products/{productId}/reviews`).
 
-   • **Frontend**: `ProductReviews.jsx`, `productDetailApi.js`.
+   • **Frontend**: `ProductReviews.jsx` (filter chips, sort select), `productDetailApi.js`, `components/ImageLightbox.jsx`.
 
    • **Live test verification (21/Dec/26)**: Verified `200 OK` on both endpoints against live seeded catalog (e.g., `averageRating: 4.63`, `reviewCount: 915`, 1–5 star distribution and 5-star filtered listing), as well as empty-review display on unrated products in the browser UI.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

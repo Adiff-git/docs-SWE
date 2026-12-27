@@ -1,4 +1,14 @@
-# Chạm Tech — C4 Level 3 Frontend Component Diagrams
+# C4 Level 3 — Frontend Component Diagrams (PA5 Final)
+
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
+**Architecture Model:** C4 Model, Level 3 (Component Diagram — `Frontend-SWE` Container)  
+**Codebase Baseline:** `Backend-SWE` `main` (`c2473bc`), `Frontend-SWE` `main` (`85f9aae`), `AI-SWE` `main` (`703cb9f`)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Nguyễn Công Kiên | **Reviewed by:** Phan Thị Thanh Huyền | **Edited by:** Nguyễn Công Kiên
+
+---
 
 These views expand the React/Vite frontend container. They cover selected areas: catalog and product details, email login and shipping addresses, and admin. Cart, checkout, payment return, orders, comparison, signup, password reset, Google sign-in and the other account pages are not shown.
 
@@ -13,12 +23,13 @@ flowchart TB
         app["App.jsx<br/>Public route table"]
         layout["CustomerLayout<br/>Storefront shell and route outlet"]
         header["Header<br/>Shared storefront navigation"]
-        listing["ProductListingPage → CategoryPage<br/>Catalog filters, sort, and pagination"]
+        listing["ProductListingPage → CategoryPage<br/>Catalog filters, sort, and pagination<br/>(filterParams.js keeps filters in the URL)"]
         grid["CategoryProductGrid → ProductCard<br/>Reusable catalog cards"]
         detail["ProductPage → ProductDetailPage<br/>Product details for the route id"]
         hero["ProductHero<br/>Main product information"]
         specs["ProductSpecifications<br/>Technical specifications"]
-        sections["Breadcrumb · ProductDescription · ShareProduct<br/>SimilarProducts · ProductReviews"]
+        sections["Breadcrumb · ProductDescription · ShareProduct<br/>SimilarProducts"]
+        reviews["ProductReviews<br/>Star/photo/comment filters, sort,<br/>ImageLightbox, AI review summary"]
         categoryHook["useCategoryProducts<br/>useCategory.js"]
         filterHooks["useCategories · useCatalogFilters<br/>Filter options"]
         detailHook["useProductDetail<br/>useProductDetail.js"]
@@ -37,6 +48,8 @@ flowchart TB
         detail -->|Renders| hero
         hero -->|Renders| specs
         detail -->|Renders| sections
+        detail -->|Renders| reviews
+        reviews -->|Loads filtered review pages via| detailApi
         detail -->|Passes route id| detailHook
         categoryHook -->|Loads results| categoryApi
         categoryApi -->|Calls| productsApi
@@ -46,11 +59,13 @@ flowchart TB
         detailApi -->|Public GET| client
     end
     backend["Backend API [Container]<br/>Serves category, product and review data"]
+    ai["AI Service [Container]<br/>Cached review summary"]
     visitor -->|Opens storefront routes| app
     client -->|"HTTP/JSON catalog, filter and product requests"| backend
+    reviews -->|"GET /api/v1/products/{id}/review-summary (VITE_AI_URL)"| ai
 ```
 
-The listing and detail hooks manage loading and errors and retrieve data through the shared HTTP client. Catalog requests send pagination, price bounds, and supported price sorts. Filter options are loaded from the API.
+The listing and detail hooks manage loading and errors and retrieve data through the shared HTTP client. Catalog requests send pagination, price bounds, and supported price sorts. Filter options are loaded from the API, and the selected filters are written to the URL query so they survive a refresh. `ProductReviews` loads review pages with star, photo and comment filters and sort order, opens review photos in `ImageLightbox`, and requests the cached review summary directly from the AI Service.
 
 ## 2. Email login and shipping addresses
 

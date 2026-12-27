@@ -1,22 +1,27 @@
-# C4 Level 3 — Backend Component Diagrams
+# C4 Level 3 — Backend Component Diagrams (PA5 Final)
 
-**Project:** Chạm Tech — Electronics E-commerce Platform  
-**Milestone:** PA5 (revised from PA4)  
-**Revision: 1.4 — 24 December 2026**  
-**Prepared for:** Trịnh Văn Thành \| **Review: Completed**
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
+**Architecture Model:** C4 Model, Level 3 (Component Diagram — `Backend-SWE` Container)  
+**Codebase Baseline:** `Backend-SWE` `main` (`c2473bc`), `Frontend-SWE` `main` (`85f9aae`), `AI-SWE` `main` (`703cb9f`)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Trịnh Văn Thành | **Reviewed by:** Nguyễn Hoàng Gia | **Edited by:** Trịnh Văn Thành
 
-## 1\. Scope and diagram key
+---
+
+## 1. Scope and diagram key
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
-Baseline: [Backend-SWE main, 6072c1e (Frontend-SWE 7314188, AI-SWE 07064c8 for integration evidence).](https://github.com/Adiff-git/Backend-SWE/commit/6072c1ee9ba11e532a75fa2b9d4fea43c18311c6) The Backend API is one Java 25 / Spring Boot 4.1.2 application. These focused C4 Level 3 views preserve the PA4 checkout and public catalog views, and add representative payment, administrative and order-management responsibilities from the PA5 functional groups. A final view documents the implemented recommendation/chat integration boundary.
+Baseline: final [Backend-SWE `main` `c2473bc`](https://github.com/Adiff-git/Backend-SWE/commit/c2473bc6dcf7afa4382045685b1ca5b19a799cc9) (Frontend-SWE `85f9aae`, AI-SWE `703cb9f` for integration evidence). The Backend API is one Java 25 / Spring Boot 4.1.2 application. These focused C4 Level 3 views preserve the PA4 checkout and public catalog views, and add representative payment, administrative and order-management responsibilities from the PA5 functional groups. A final view documents the implemented recommendation/chat integration boundary.
 
 - Blue boxes are components or explicitly named groupings of cooperating classes within the Backend API container. Grouping repositories in a diagram does not introduce a new shared repository or microservice.  
 - Dark blue boxes are other application containers; teal cylinders are logical data stores; gray boxes are external systems.  
 - Directed arrows represent in-process Java dependencies or framework-mediated requests unless labeled HTTP(S), JDBC or other protocols. These are architectural views, not sequence diagrams.  
 - All SQL components use the same PostgreSQL database, and the browser and AI never access its repositories directly. Other domains and DTO/utilities are omitted where not needed for the selected use case.
 
-## 2\. View 1 — Customer checkout, COD and VNPay payment session (FG-05)
+## 2. View 1 — Customer checkout, COD and VNPay payment session (FG-05)
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -117,7 +122,7 @@ flowchart TD
 
 Checkout is not a separate microservice. The user-row and other domain locks, DB transaction, successful receipt and session records are part of the same Backend application. The initial VNPay session and its later settlement are separate transactions; the online transaction does not hold a database transaction open while a customer pays.
 
-## 3\. View 2 — Payment callback, status and durable reconciliation (FG-05)
+## 3. View 2 — Payment callback, status and durable reconciliation (FG-05)
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -188,7 +193,7 @@ flowchart TD
 | Reconciliation | `PaymentReconciliationServiceImpl` applies stored evidence, queries provider via `VnpayClient`, resolves sessions and schedules retries/final checks/follow-up. Durable state permits recovery after process restart. |
 | Persistence | `PaymentSessionRepository` and `PaymentJobRepository` use JdbcClient; PostgreSQL migrations include checkout request registry, payment sessions, cancellation requests and order payments. |
 
-## 4\. View 3 — Product catalog and search (retained PA4 view)
+## 4. View 3 — Product catalog and search (retained PA4 view)
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -247,7 +252,7 @@ flowchart TD
 | Inventory | `InventoryServiceImpl`, `InventoryBalanceRepository`; read current available stock, not mutation during public listing. |
 | Image distribution | `SharedProductImageStorage` delegates to shared `ImageUrlResolver` and `ObjectStorageService` for prepared time-limited S3 GET URLs. Signing does not download the objects; browser storage transfer is in Level 2\. |
 
-## 5\. View 4 — Product administration, media, inventory and sales (FG-06)
+## 5. View 4 — Product administration, media, inventory and sales (FG-06)
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -334,7 +339,7 @@ Grouped arrows represent one or more class relationships, not a claim that every
 
 Product aggregate mutations use version/taxonomy revision checks and transaction coordination; inventory mutations use the inventory domain's transaction and journal. Authorization is handled by security and relevant services, not entrusted to the admin UI.
 
-## 6\. View 5 — Order management and paid cancellation (FG-07)
+## 6. View 5 — Order management and paid cancellation (FG-07)
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -417,7 +422,7 @@ Customer and admin UI nodes in this focused view are roles of the same Level 2 W
 - UC-042 independent customer returns are out of the final scope; UC-043 independent refund flow is superseded by the implemented points credit/cancellation and payment recovery rules.  
 - No carrier-tracking, return-management or external refund microservice is asserted.
 
-## 7\. View 6 — Backend recommendation and shopping-assistant gateway
+## 7. View 6 — Backend recommendation and shopping-assistant gateway
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -464,7 +469,7 @@ flowchart TD
 
 `RecommendationService` retains responsibility for recommendation orchestration, bounded candidate data, current product hydration and fallback. `ChatController` accepts guest or authenticated requests, validates bounded history via `ChatContract` and delegates to `ChatService`; the client keeps history and session ID. The backend forwards to the AI endpoint and hydrates up to three currently published product cards. No chatbot conversation persistence is asserted. AI catalog reads and LLM interactions are represented in Level 2, not hidden inside the Backend API.
 
-## 8\. Main changes from PA4 and source traceability
+## 8. Main changes from PA4 and source traceability
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -475,14 +480,14 @@ The following source paths are pinned to the baseline; class groups can be inspe
 | Evidence | Implementation |
 | :---- | :---- |
 | PA4 original | [Backend Component Diagram](https://github.com/Adiff-git/docs-SWE/blob/8cd58ea8bbde9de4a1d0c3c6c5b794a6d05569dd/PA4/Component%20Diagram/Backend-Component-Diagram.md) |
-| Authentication | [AuthSecurityConfiguration](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/auth/config/AuthSecurityConfiguration.java) |
-| Checkout | [CheckoutController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/controller/CheckoutController.java), [CheckoutServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/service/impl/CheckoutServiceImpl.java) |
-| VNPay session and callback | [CheckoutPaymentServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/service/impl/CheckoutPaymentServiceImpl.java), [VnpayIpnController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/controller/VnpayIpnController.java), [VnpayEvidenceServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/service/impl/VnpayEvidenceServiceImpl.java) |
-| Durable jobs / points | [PaymentJobWorker](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentJobWorker.java), [PaymentReconciliationServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentReconciliationServiceImpl.java), [PointWalletServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/points/service/impl/PointWalletServiceImpl.java) |
-| Public catalog | [ProductCatalogController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/catalog/controller/ProductCatalogController.java), [ProductCatalogServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/catalog/service/ProductCatalogServiceImpl.java) |
-| Catalog administration | [AdminProductServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/catalog/service/AdminProductServiceImpl.java), [AdminVariantController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/catalog/controller/admin/AdminVariantController.java), [AdminGalleryServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/catalog/service/AdminGalleryServiceImpl.java) |
-| Stock and sales | [AdminInventoryMutationService](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/inventory/service/AdminInventoryMutationService.java), [AdminInventoryReadService](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/inventory/service/AdminInventoryReadService.java), [AdminSalesController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/admin/AdminSalesController.java) |
-| Order lifecycle | [OrderController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/OrderController.java), [OrderCancellationServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderCancellationServiceImpl.java), [AdminOrderService](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/AdminOrderService.java) |
-| AI gateway | [RecommendationService](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/recommendation/RecommendationService.java), [ChatController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/chat/ChatController.java), [ChatService](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/chat/ChatService.java) |
+| Authentication | [AuthSecurityConfiguration](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/auth/config/AuthSecurityConfiguration.java) |
+| Checkout | [CheckoutController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/controller/CheckoutController.java), [CheckoutServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/service/impl/CheckoutServiceImpl.java) |
+| VNPay session and callback | [CheckoutPaymentServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/service/impl/CheckoutPaymentServiceImpl.java), [VnpayIpnController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/controller/VnpayIpnController.java), [VnpayEvidenceServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/service/impl/VnpayEvidenceServiceImpl.java) |
+| Durable jobs / points | [PaymentJobWorker](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentJobWorker.java), [PaymentReconciliationServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentReconciliationServiceImpl.java), [PointWalletServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/points/service/impl/PointWalletServiceImpl.java) |
+| Public catalog | [ProductCatalogController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/catalog/controller/ProductCatalogController.java), [ProductCatalogServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/catalog/service/ProductCatalogServiceImpl.java) |
+| Catalog administration | [AdminProductServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/catalog/service/AdminProductServiceImpl.java), [AdminVariantController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/catalog/controller/admin/AdminVariantController.java), [AdminGalleryServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/catalog/service/AdminGalleryServiceImpl.java) |
+| Stock and sales | [AdminInventoryMutationService](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/inventory/service/AdminInventoryMutationService.java), [AdminInventoryReadService](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/inventory/service/AdminInventoryReadService.java), [AdminSalesController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/order/controller/admin/AdminSalesController.java) |
+| Order lifecycle | [OrderController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/order/controller/OrderController.java), [OrderCancellationServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/order/service/impl/OrderCancellationServiceImpl.java), [AdminOrderService](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/order/service/impl/AdminOrderService.java) |
+| AI gateway | [RecommendationService](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/recommendation/RecommendationService.java), [ChatController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/chat/ChatController.java), [ChatService](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/chat/ChatService.java) |
 
 **Verification status:** Focused code review completed against the baseline commits. This is not an exhaustive class diagram.
