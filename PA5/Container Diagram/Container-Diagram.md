@@ -1,17 +1,22 @@
-# C4 Level 2 — Container Diagram
+# C4 Level 2 — Container Diagram (PA5 Final)
 
-**Project:** Chạm Tech — Electronics E-commerce Platform  
-**Milestone:** PA5 (revised from PA4)  
-**Revision: 1.4 — 24 December 2026**  
-**Prepared for:** Trịnh Văn Thành \| **Review: Completed**
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
+**Architecture Model:** C4 Model, Level 2 (Container Diagram)  
+**Codebase Baseline:** `Backend-SWE` `main` (`c2473bc`), `Frontend-SWE` `main` (`85f9aae`), `AI-SWE` `main` (`703cb9f`)  
+**Last Updated:** December 27, 2026  
+**Performed by:** Trịnh Văn Thành | **Reviewed by:** Nguyễn Hoàng Gia | **Edited by:** Trịnh Văn Thành
 
-## 1\. Scope and implementation baseline
+---
+
+## 1. Scope and implementation baseline
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
-The diagram describes the deployment-independent logical architecture. It reflects Backend-SWE main at [6072c1e, with Frontend-SWE 7314188 and AI-SWE 07064c8](https://github.com/Adiff-git/Backend-SWE/commit/6072c1ee9ba11e532a75fa2b9d4fea43c18311c6) for integration evidence. It does not certify a running production environment or end-to-end completion of every UI workflow.
+The diagram describes the deployment-independent logical architecture. It reflects the final `main` branches: [Backend-SWE `c2473bc`](https://github.com/Adiff-git/Backend-SWE/commit/c2473bc6dcf7afa4382045685b1ca5b19a799cc9), Frontend-SWE `85f9aae` and AI-SWE `703cb9f`. It does not certify a running production environment or end-to-end completion of every UI workflow.
 
-## 2\. Container diagram
+## 2. Container diagram
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -63,7 +68,7 @@ flowchart LR
 
 Solid arrows describe implemented logical interfaces; dashed arrows describe configuration-dependent external integrations. Arrows show request/dependency direction, not time sequence. The return redirect is browser navigation, not a payment settlement instruction.
 
-## 3\. Container responsibilities
+## 3. Container responsibilities
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -94,7 +99,7 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 
 COD creates an order immediately at checkout. VNPay admission creates a payment session first; validated settlement creates the order when fulfillment is possible or credits the wallet under the recovery rules. Points are internal ledger entries and not a third-party payment gateway. Admin cancellation of paid VNPay orders uses points credit; no independent return/refund service is represented.
 
-## 5\. PA4 → PA5 consistency changes
+## 5. PA4 → PA5 consistency changes
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
@@ -105,14 +110,14 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by
 - No Redis, message broker, standalone payment/inventory microservice or AI-owned database is implied by the reviewed configuration.  
 - Level 1 System Context is maintained separately; its PA4 external-system list should subsequently add VNPay for complete cross-view consistency.
 
-## 6\. Source evidence
+## 6. Source evidence
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Hoàng Gia | Edited by: Trịnh Văn Thành
 
 - [PA4 original container diagram](https://github.com/Adiff-git/docs-SWE/blob/8cd58ea8bbde9de4a1d0c3c6c5b794a6d05569dd/PA4/Container%20Diagram/Container-Diagram.md).  
-- [Backend application configuration](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application.properties), [local profile](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application-local.properties), [production profile](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/resources/application-prod.properties).  
-- [CheckoutController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/controller/CheckoutController.java), [VnpayIpnController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/controller/VnpayIpnController.java), [PaymentReconciliationServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentReconciliationServiceImpl.java).  
-- [ChatController](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/chat/ChatController.java), [ChatAiClient](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/chat/ChatAiClient.java), [RecommendationService](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/recommendation/RecommendationService.java).  
-- [Frontend package manifest](https://github.com/Adiff-git/Frontend-SWE/blob/0546cb38c255d7cdc8e2773ea6a6eb7ad791ff6d/package.json), [Vite config](https://github.com/Adiff-git/Frontend-SWE/blob/0546cb38c255d7cdc8e2773ea6a6eb7ad791ff6d/vite.config.js), [assistant API](https://github.com/Adiff-git/Frontend-SWE/blob/0546cb38c255d7cdc8e2773ea6a6eb7ad791ff6d/src/features/assistant/assistantApi.js), [AI README](https://github.com/Adiff-git/AI-SWE/blob/bd9069a0cf3baab7a7d49646923001eddb580724/README.md).
+- [Backend application configuration](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/resources/application.properties), [local profile](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/resources/application-local.properties), [production profile](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/resources/application-prod.properties).  
+- [CheckoutController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/controller/CheckoutController.java), [VnpayIpnController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/controller/VnpayIpnController.java), [PaymentReconciliationServiceImpl](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/checkout/payment/service/impl/PaymentReconciliationServiceImpl.java).  
+- [ChatController](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/chat/ChatController.java), [ChatAiClient](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/chat/ChatAiClient.java), [RecommendationService](https://github.com/Adiff-git/Backend-SWE/blob/c2473bc6dcf7afa4382045685b1ca5b19a799cc9/demo/src/main/java/com/example/demo/recommendation/RecommendationService.java).  
+- [Frontend package manifest](https://github.com/Adiff-git/Frontend-SWE/blob/85f9aaefcee820c2f15c5e08fa32edb8cec6d137/package.json), [Vite config](https://github.com/Adiff-git/Frontend-SWE/blob/85f9aaefcee820c2f15c5e08fa32edb8cec6d137/vite.config.js), [assistant API](https://github.com/Adiff-git/Frontend-SWE/blob/85f9aaefcee820c2f15c5e08fa32edb8cec6d137/src/features/assistant/assistantApi.js), [AI README](https://github.com/Adiff-git/AI-SWE/blob/703cb9fc2232348baa283ff1f1de2b9098809069/README.md).
 
 **Verification status:** Source and configuration review completed against the baseline commits.

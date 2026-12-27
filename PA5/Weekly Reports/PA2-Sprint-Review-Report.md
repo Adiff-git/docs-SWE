@@ -1,8 +1,10 @@
-# **Sprint Review — Sprint 2**
+# PA2 Sprint Review Report — Sprint 2
 
-**Performed by:** Nguyễn Công Kiên
-
-**Reviewed by:** Phan Thị Thanh Huyền
+**Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA2-2026)  
+**Sprint Period:** October 20 – October 31, 2026  
+**Performed by:** Nguyễn Công Kiên | **Reviewed by:** Phan Thị Thanh Huyền | **Edited by:** Nguyễn Công Kiên
 
 ---
 
@@ -19,12 +21,12 @@
 
 **Team members absent:** None
 
-### **1\. Agenda & Objective**
+### 1. Agenda & Objective
 
 * Present what was delivered in Sprint 2, compare it to the sprint goal, collect feedback, and agree on what Sprint 3 should focus on.  
 * Discussion about Jira usage, and employed protocol on updating task status
 
-### **2\. Completed Work**
+### 2. Completed Work
 
 Below is a comprehensive table of areas where incremental progress occurred:
 
@@ -39,7 +41,7 @@ Below is a comprehensive table of areas where incremental progress occurred:
 
 The backend is the most complete area, with three APIs closed and the rest in review. The UI design and AI foundation work is also finished, but a large share of it is still waiting for review.
 
-### **3\. Incomplete Work**
+### 3. Incomplete Work
 
 Due to a shift in focus mid-sprint, several work items were not completed. Below is a table outlining the work left unfinished in this sprint.
 
@@ -50,7 +52,7 @@ Due to a shift in focus mid-sprint, several work items were not completed. Below
 | AI chatbox and automatic assistant UI | Waiting on the chatbox design |
 | AI recommendation: data requirements, architecture, baseline | Architecture is still being defined |
 
-### **4\. Discussion**
+### 4. Discussion
 
 In addition to reviewing progress from the last sprint, our team also discussed inefficient practices regarding Jira and the Scrum framework in general.
 

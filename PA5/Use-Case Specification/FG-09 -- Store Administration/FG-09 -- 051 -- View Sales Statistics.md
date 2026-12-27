@@ -28,9 +28,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -122,11 +122,11 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Related use cases: `UC-030 View Product Sales Overview`; `UC-044 Process Customer Orders`; `UC-002 Login`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `AdminSalesController` (`GET /api/admin/sales/statistics`, `GET /api/admin/sales/statistics/export`), `BehaviorController` (`GET /api/admin/behavior/overview`).
 
@@ -134,7 +134,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    • **Live test verification (23/Dec/26)**: Verified `200 OK` as `demo_admin` on `GET /api/admin/sales/statistics`, `GET /api/admin/sales/statistics/export` with `Accept: text/csv` (`text/csv;charset=UTF-8` with BOM and structured `Section,Metric,Value,Currency_Or_Unit` rows), `406 Not Acceptable` when requested with `Accept: application/json` (fixed in `GlobalExceptionHandler`), and `200 OK` on `GET /api/admin/behavior/overview?days=30`.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

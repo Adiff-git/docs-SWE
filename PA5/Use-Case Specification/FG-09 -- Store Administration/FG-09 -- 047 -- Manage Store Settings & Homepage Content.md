@@ -28,9 +28,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -126,11 +126,11 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Related use cases: `UC-002 Login`; `UC-012 Browse Product Catalog`; `UC-019 View Homepage Recommendations`; `UC-025 Checkout` (uses store branches and shipping rules).
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `AdminStoreSettingsController` (`GET/PUT /api/admin/store-settings`, `GET /api/admin/store-settings/revisions`), `StorefrontController` (`GET /api/store`, `GET /api/homepage`).
 
@@ -138,7 +138,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    • **Live test verification (21/Dec/26)**: Verified `200 OK` on `GET /api/admin/store-settings` (returning `version: 1`, store `"Chạm Tech"`, 2 branches, banner and featured product) and `GET /api/admin/store-settings/revisions?page=0&size=2` as `demo_admin`, plus passing Frontend unit tests for strict PUT payloads and 3-step banner uploads.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

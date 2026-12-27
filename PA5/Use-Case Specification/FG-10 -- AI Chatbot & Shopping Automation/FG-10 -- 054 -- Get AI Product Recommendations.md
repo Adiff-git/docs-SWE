@@ -27,9 +27,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -119,13 +119,13 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-052 Chat with AI Assistant` on a recommendation request.
 
    • Related use cases: `UC-015 View Product Details`; `UC-019 View Homepage Recommendations`; `UC-020 View Personalized Recommendations`; `UC-055 Compare Products Using AI`; `UC-056 Manage Shopping Cart via AI`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **AI Service**: `agent/tools/products.py` (`search_products`, `get_product_details`, `get_product_reviews`, `plan_setup_bundle`), `agent/tools/shopping_actions.py` (`preview_prices_with_vouchers`, `find_best_voucher`), `agent/review_summary.py` (cached AI review summary).
 
@@ -135,7 +135,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    • **Live test verification (23/Dec/26)**: Verified `200 OK` on `POST /api/chat` for *"Tư vấn laptop học lập trình dưới 20 triệu"* (`catalogVerified=true`, 3 laptop cards + `quickReplies`) and *"Gợi ý sạc nhanh Samsung tốt nhất"* (`catalogVerified=true`, 3 hydrated cards), with `0` HTTP 503 errors.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

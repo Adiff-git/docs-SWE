@@ -27,9 +27,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -119,13 +119,13 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-052 Chat with AI Assistant` on a product comparison request.
 
    • Related use cases: `UC-016 Compare Products` (dedicated storefront comparison table); `UC-015 View Product Details`; `UC-056 Manage Shopping Cart via AI`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **AI Service**: `agent/tools/products.py` (`search_products`, `get_product_details`, `get_product_reviews`), `agent/prompts/system.py`.
 
@@ -135,7 +135,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    • **Live test verification (23/Dec/26)**: Verified `200 OK` on `POST /api/chat` for *"So sánh 2 sản phẩm Samsung đang có tại cửa hàng"* (`catalogVerified=true`, 3 Samsung cards), *"So sánh 2 sản phẩm JBL đang có"* (`catalogVerified=true`, 3 JBL headphone cards), and incompatible-category comparison (*"So sánh chuột không dây HP với sạc Samsung 45W"*), with `0` HTTP 503 errors.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 23/Dec/26.*
 

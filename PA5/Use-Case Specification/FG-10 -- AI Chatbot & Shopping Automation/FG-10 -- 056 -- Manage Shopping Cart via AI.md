@@ -27,9 +27,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -123,13 +123,13 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
 Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Extends `UC-052 Chat with AI Assistant` on an authenticated cart inspection or approved cart-update request.
 
    • Related use cases: `UC-023 Manage Shopping Cart`; `UC-060 Manage Cart Voucher`; `UC-024 Apply Discount Code`; `UC-057 Prepare Checkout via AI`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **AI Service**: `agent/tools/shopping_actions.py` (`get_my_cart`, `find_best_voucher`, `propose_add_to_cart`, `propose_apply_voucher`).
 
@@ -139,7 +139,7 @@ Performed by: Lê Đức Thịnh | Reviewed by: Nguyễn Công Kiên, Phan Thị
 
    • **Live test verification (23/Dec/26)**: Verified `200 OK` (`catalogVerified=true`) on `POST /api/chat` as `demo_cart` for *"Xem giỏ hàng hiện tại của tôi"*, *"Thêm SAMSUNG 45W Wall Charger vào giỏ hàng giúp tôi"* (`PendingAction: ADD_TO_CART`, `requiresConfirmation=true`), and *"Áp dụng mã giảm giá DEMO_PERCENT cho giỏ hàng của tôi"* (`PendingAction: APPLY_VOUCHER`, `requiresConfirmation=true`, `walletEntitlementId: 15`), with zero silent cart mutations and passing tests in `AI-SWE/tests/test_shopping_actions.py` and `Frontend-SWE/tests/components/ChatWidget.test.jsx`.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

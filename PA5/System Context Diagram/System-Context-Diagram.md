@@ -1,9 +1,11 @@
 # C4 Level 1 — System Context Diagram (PA5 Final)
 
 **Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
+**Team:** Group 03 (Lẩu Gà Lá É)  
+**Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
 **Architecture Model:** C4 Model, Level 1 (System Context)  
-**Codebase Baseline:** `Backend-SWE` `main` (`6072c1e`), `Frontend-SWE` `main` (`9bb5c79`), `AI-SWE` `main` (`07064c8`)  
-**Last Updated:** December 25, 2026  
+**Codebase Baseline:** `Backend-SWE` `main` (`c2473bc`), `Frontend-SWE` `main` (`85f9aae`), `AI-SWE` `main` (`703cb9f`)  
+**Last Updated:** December 27, 2026  
 **Performed by:** Nguyễn Hoàng Gia | **Reviewed by:** Trịnh Văn Thành | **Edited by:** Nguyễn Hoàng Gia
 
 ---
@@ -30,7 +32,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | **Object Storage** | AWS SDK for Java (S3 API), LocalStack S3 Emulator (local dev) | Stores product and avatar media with signed URLs (`storage` package). |
 | **Payment Integration** | VNPay Hosted Payment Gateway (`VnpayClient`, `VnpayIpnController`) | Creates signed VNPay Sandbox payment sessions (`5,000`–`50,000,000` VND cash range), verifies IPN/return signatures, and reconciles payment status; refunds credit the internal points wallet. |
 | **Email Delivery** | Spring Mail / SMTP (`VerificationMailWorker`, `PasswordResetMailer`); Mailpit (local) | Delivers 6-digit registration/email-change OTPs and 30-minute single-use password-reset links. |
-| **AI Service** | Python 3.12, FastAPI, Uvicorn, Pydantic v2, HTTPX, scikit-learn, NumPy | Provides catalog-grounded AI Shopping Assistant (SSE streaming, 13 read-only/proposal tools), cached Product Review Summary, and protected TF-IDF/hybrid recommendation inference. |
+| **AI Service** | Python 3.12, FastAPI, Uvicorn, Pydantic v2, HTTPX, scikit-learn, NumPy | Provides catalog-grounded AI Shopping Assistant (SSE streaming, 14 read-only/proposal tools), cached Product Review Summary, and protected TF-IDF/hybrid recommendation inference. |
 | **External LLM** | Configurable OpenAI-compatible Chat Completions API (e.g., OpenAI `gpt-4.1-mini`) | Powers natural-language shopping advice, structured tool calling, and review digest generation via `AI-SWE`'s HTTPX adapter. |
 
 ---
@@ -101,6 +103,6 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 
 ### Key Changes Verified from PA4 to PA5
 1. **Added VNPay Payment Gateway:** Newly implemented in `Backend-SWE` (`specs/020-vnpay-checkout-refunds`, Flyway `V44`–`V49`) alongside the internal points wallet, upgrading online payments from an excluded PA4 item to a verified external integration.
-2. **Promoted AI Shopping Assistant from Placeholder to Live Integration:** Replaced PA4's preview-only chat widget with live `ChatController` ↔ `AI-SWE` integration, SSE streaming, 13 read-only/proposal tools, 1-Click Express Checkout cards, and cached Product Detail AI Review Summaries.
+2. **Promoted AI Shopping Assistant from Placeholder to Live Integration:** Replaced PA4's preview-only chat widget with live `ChatController` ↔ `AI-SWE` integration, SSE streaming, 14 read-only/proposal tools, 1-Click Express Checkout and in-chat order placement cards, and cached Product Detail AI Review Summaries.
 3. **Completed Storefront & Admin Live Integration:** All customer flows (cart, checkout, orders, reviews, comparison) and `ROLE_ADMIN` management modules (inventory, orders, customers, vouchers, store settings, sales CSV export) are integrated end-to-end on `main`.
 4. **Explicit Exclusions Maintained:** No third-party shipping/carrier API is integrated (flat store shipping fee is configured internally via `store` settings), and production cloud hosting remains out of scope for the local Docker Compose deployment.

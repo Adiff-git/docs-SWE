@@ -3,7 +3,7 @@
 **Team:** Group 03 — Lẩu Gà Lá É  
 **Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
 **Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
-**Last Updated:** December 25, 2026  
+**Last Updated:** December 27, 2026  
 **Performed by:** Nguyễn Hoàng Gia | **Reviewed by:** Trịnh Văn Thành | **Edited by:** Nguyễn Hoàng Gia
 
 ---
@@ -26,7 +26,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | **C4 Container Diagram (Level 2)** | PA4 | Updated | [Container-Diagram.md](Container%20Diagram/Container-Diagram.md) | [Container-Diagram.pdf](Container%20Diagram/Container-Diagram.pdf) |
 | **C4 Component Diagrams (Level 3 — BE / FE / AI)** | PA4 | Updated | [Backend](Component%20Diagram/Backend-Component-Diagram.md) · [Frontend](Component%20Diagram/Frontend-Component-Diagram.md) · [AI](Component%20Diagram/AI-Component-Diagram.md) | [Backend](Component%20Diagram/Backend-Component-Diagram.pdf) · [Frontend](Component%20Diagram/Frontend-Component-Diagram.pdf) · [AI](Component%20Diagram/AI-Component-Diagram.pdf) |
 | **Deployment Diagram** | PA4 | Updated | [Deployment Diagram.md](DeploymentDiagram/Deployment%20Diagram.md) | [Deployment Diagram.pdf](DeploymentDiagram/Deployment%20Diagram.pdf) |
-| **PA5 Change Log (`Changes.md`)** | PA5 | Completed | [Changes.md](Changes/Changes.md) | [Changes.pdf](Changes/Changes.pdf) |
+| **PA5 Change Log (`Changes.md`)** + PA3/PA4 change logs | PA3–PA5 | Completed | [Changes.md](Changes/Changes.md) · [PA3-Changes.md](Changes/PA3-Changes.md) · [PA4-Changes.md](Changes/PA4-Changes.md) | [Changes.pdf](Changes/Changes.pdf) · [PA3](Changes/PA3-Changes.pdf) · [PA4](Changes/PA4-Changes.pdf) |
 | **Master Test Plan (RUP-Aligned)** | PA5 | Completed | [Test-Plan.md](Test%20Plan/Test-Plan.md) | [Test-Plan.pdf](Test%20Plan/Test-Plan.pdf) |
 | **Consolidated Test Cases & Execution (131 TCs)** | PA5 | Completed | [Test-Cases.md](Test%20Cases/Test-Cases.md) | [Test-Cases.pdf](Test%20Cases/Test-Cases.pdf) |
 | **Consolidated Test Summary & Bug Report (20 Bugs)** | PA5 | Completed | [Test-Report.md](Test%20Cases/Test-Report.md) | [Test-Report.pdf](Test%20Cases/Test-Report.pdf) |
@@ -47,8 +47,8 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 - `Project Plan/`, `Vision/` — Finalized PA2/PA3 management plan and vision documents (`.md` + `.pdf`).
 - `Use-Case Model/`, `Use-Case Specification/` — Finalized Use-Case Model and 58 Use-Case Specifications (`.md` + `.pdf`) with live screenshots.
 - `System Context Diagram/`, `Container Diagram/`, `Component Diagram/`, `DeploymentDiagram/` — Finalized C4 architecture diagrams verified against `main` (`.md` + `.pdf`).
-- `Changes/` — Consolidated PA5 Change Log (`Changes.md` + `.pdf`) documenting all PA1–PA4 → PA5 updates.
+- `Changes/` — Consolidated PA5 Change Log (`Changes.md` + `.pdf`) documenting all PA1–PA4 → PA5 updates, plus the original PA3 (`PA3-Changes`) and PA4 (`PA4-Changes`) change logs.
 - `Test Plan/`, `Test Cases/` — Master Test Plan (`Test-Plan`), Consolidated Test Cases (`Test-Cases`), and Consolidated Test Summary & Bug Report (`Test-Report`) (`.md` + `.pdf`).
 - `Reflective Report/`, `Reports/` — Team Reflective Report (`Reflective-Report`) and Project-Wide AI Usage Report (`AI-Usage-Report`) (`.md` + `.pdf`).
 - `Weekly Reports/`, `Spec Kit Training/`, `Demo/` — Weekly reports from PA1–PA5 (including Sprint 5 Planning, 2 Scrum Meetings, Sprint Review & Jira evidence), PA2 Spec Kit training evidence, and YouTube links of the PA3/PA4 narrated demos (`.md` + `.pdf`).
-- `Artifacts/` — Full Spec Kit artifacts (`Spec-Kit/` containing `specify/` & `specs/` from all 3 code repos), refreshed Git logs (`Git-Logs/` for all 4 repos), and Jira Sprint 5 screenshots (`Jira/`).
+- `Artifacts/` — Full Spec Kit artifacts (`Spec-Kit/` containing `specify/` & `specs/` from all 3 code repos), refreshed Git logs (`Git-Logs/` for all 4 repos), and Jira Sprint 5 screenshots and the PA2 Jira export (`Jira/`).

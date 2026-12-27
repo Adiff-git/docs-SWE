@@ -28,9 +28,9 @@
 - [Postconditions](#postconditions)
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
-    - [Related use cases and scope](#related-use-cases-and-scope)
-    - [Implementation and Live Verification](#implementation-and-live-verification)
-    - [Application Screens](#application-screens)
+  - [Related use cases and scope](#related-use-cases-and-scope)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
@@ -126,11 +126,11 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
 Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by: Nguyễn Hoàng Gia
 
-### Related use cases and scope
+## Related use cases and scope
 
    • Related use cases: `UC-002 Login`; `UC-011 Delete Account`; `UC-061 Redeem Points`.
 
-### Implementation and Live Verification
+## Implementation and Live Verification
 
    • **Backend**: `AdminCustomerController` (`/api/admin/customers/**`), `AdminPointsController` (`/api/admin/users/{userId}/points/**`).
 
@@ -138,7 +138,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Lê Đức Thịnh | Edited by:
 
    • **Live test verification (21/Dec/26)**: Verified `200 OK` as `demo_admin` on `GET /api/admin/customers?page=0&size=2`, `GET /api/admin/customers/1` (`demo_browse`, `ACTIVE`), and `GET /api/admin/users/1/points` (`balanceVnd: 0`, paginated ledger), plus passing `tests/components/AdminFixes.test.jsx` regression tests for lossless cash-out formatting and error cleanup.
 
-### Application Screens
+## UI Screens
 
    *Captured from the running Chạm Tech application (`http://localhost:5173`) on 22/Dec/26.*
 

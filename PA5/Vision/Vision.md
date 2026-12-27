@@ -3,8 +3,8 @@
 **Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
 **Team:** Group 03 (Lẩu Gà Lá É)  
 **Course:** CS300 / CSC13002 — Introduction to Software Engineering (2026–2027, HK1)  
-**Document Version:** 2.0 (PA5 Final Synchronized Version)  
-**Last Updated:** December 25, 2026  
+**Document Version:** 2.1 (PA5 Final Synchronized Version)  
+**Last Updated:** December 27, 2026  
 **Performed by:** Lê Đức Thịnh, Trịnh Văn Thành, Nguyễn Hoàng Gia | **Reviewed by:** Nguyễn Hoàng Gia, Phan Thị Thanh Huyền | **Edited by:** Nguyễn Hoàng Gia
 
 ---
@@ -19,6 +19,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | 30 Oct 2026 | 1.2–1.3 | Refined NFRs, AI scope, API boundaries, and document metadata. | Trịnh Văn Thành, Lê Đức Thịnh |
 | 13 Nov 2026 | 1.4 | PA3 revision: standardized name to Chạm Tech, updated competition positioning, traceability, and AI MVP scope. | Lê Đức Thịnh |
 | 25 Dec 2026 | 2.0 | PA5 Final synchronization: aligned all Customer, Admin, and AI features with the delivered product (`main`), added VNPay Sandbox + Points Wallet, Bundle Planner, 1-Click Express Checkout, AI Review Summary, and Sales CSV Export; removed deferred PA3 placeholders (`UC-050`, `UC-059`, restock alerts); standardized RUP 6-chapter format and quantifiable NFRs. | Nguyễn Hoàng Gia |
+| 27 Dec 2026 | 2.1 | Final consistency pass: in-chat AI order placement, 14 AI tools (`get_checkout_options`), updated `ShoppingAgent` limits. | Trịnh Văn Thành |
 
 ---
 
@@ -136,7 +137,7 @@ Performed by: Trịnh Văn Thành, Lê Đức Thịnh, Nguyễn Hoàng Gia | Rev
 - **Order Fulfillment, Store Operations & Sales Analytics (`FG-07`, `FG-09`):** Administrators filter and advance incoming customer orders, approve or reject paid-order cancellation requests (triggering atomic points refunds), search customer accounts, and process in-store points cash-outs. Store operators also manage category-scoped or store-wide vouchers, edit versioned store settings (store info, flat shipping fee, active payment methods), view custom-range sales statistics, and export UTF-8 BOM CSV reports.
 
 ### 5.3 AI-Powered Features
-- **Conversational AI Shopping Assistant & Shopping Automation (`FG-10`):** An expandable storefront chat widget streams real-time responses via SSE using an OpenAI-compatible LLM (`gpt-4.1-mini`) orchestrated by `ShoppingAgent` with 13 read-only and proposal-only tools. Shoppers ask natural-language queries for category-grounded product search, multi-product comparison, budget bundle planning (`plan_setup_bundle`), live cart/order inspection, and best non-exhausted voucher selection. For cart or checkout intent, the assistant emits structured human-in-the-loop **Shopping Action Cards** (`ADD_TO_CART`, `APPLY_VOUCHER`, `PLACE_ORDER`, and scoped **1-Click Express Checkout**) that only execute after explicit user confirmation.
+- **Conversational AI Shopping Assistant & Shopping Automation (`FG-10`):** An expandable storefront chat widget streams real-time responses via SSE using an OpenAI-compatible LLM (`gpt-4.1-mini`) orchestrated by `ShoppingAgent` with 14 read-only and proposal-only tools. Shoppers ask natural-language queries for category-grounded product search, multi-product comparison, budget bundle planning (`plan_setup_bundle`), live cart/order inspection, and best non-exhausted voucher selection. For cart or checkout intent, the assistant emits structured human-in-the-loop **Shopping Action Cards** (`ADD_TO_CART`, `APPLY_VOUCHER`, `PLACE_ORDER`, and scoped **1-Click Express Checkout**) that only execute after explicit user confirmation. A confirmed `PLACE_ORDER` card places the order directly from the chat (COD receipt in the chat, VNPay redirect to the payment page) after the assistant has asked how many loyalty points to use.
 - **Hybrid Product Recommendations & AI Review Summary (`UC-019`, `UC-045` AI):** A stateless TF-IDF/cosine similarity and behavior-weighted ranking engine (`scikit-learn`) serves personalized homepage recommendations for signed-in customers, cold-start fallbacks for guests, and similar-product shelves on product detail pages via an HMAC-protected internal API. Additionally, an on-demand **AI Review Summary** card (30-minute in-memory cache) condenses customer reviews into a concise overview with structured pros and cons while isolating untrusted review text from prompt injection.
 
 ### 5.4 Workflow Diagrams
@@ -168,6 +169,7 @@ flowchart LR
     ACT -->|No| DONE["User Continues Browsing<br/>or Clicks Product Card"]
     ACT -->|Yes| CARD["Render Confirmation Card<br/>(Add to Cart / Express Checkout)"]
     CARD -->|"User Confirms"| FE["Frontend Executes<br/>Authorized Backend API"]
+    FE -->|"PLACE_ORDER"| ORD["Checkout API<br/>COD Receipt / VNPay Redirect"]
 ```
 
 ---
@@ -191,7 +193,7 @@ Performed by: Trịnh Văn Thành, Lê Đức Thịnh, Nguyễn Hoàng Gia | Rev
 | Category | Requirement | Quantifiable Target / Verified Mechanism |
 | :--- | :--- | :--- |
 | **Catalog Grounding** | Anti-hallucination & scope guard | All recommended product cards are verified against live `Backend-SWE` IDs (`catalogVerified`); off-topic and out-of-catalog queries are refused in 1–2 sentences without fabricating products or prices. |
-| **Execution Bounds** | Bounded latency & resource usage | `ShoppingAgent` enforces `MAX_INPUT_CHARS = 48_000`, `MAX_REPLY_CHARS = 8_000`, `MAX_TOOL_ROUNDS = 5`, `MAX_CALLS_PER_REPLY = 5`, and a `35,000 ms` backend gateway timeout; `Backend` responses capped at `64 KiB` (`AI-SWE`) and `256 KiB` (`ChatAiClient`). |
+| **Execution Bounds** | Bounded latency & resource usage | `ShoppingAgent` enforces `MAX_INPUT_CHARS = 48_000`, `MAX_REPLY_CHARS = 8_000`, `MAX_TOOL_CONTEXT_CHARS = 120_000`, `MAX_TOOL_ROUNDS = 7`, `MAX_TOOL_CALLS = 16`, `MAX_CALLS_PER_REPLY = 5`, and a `35,000 ms` backend gateway timeout; `Backend` responses capped at `64 KiB` (`AI-SWE`) and `256 KiB` (`ChatAiClient`). |
 | **Mutation Safety** | Read-only AI tools | **0** direct database connections and **0** silent state mutations; only allow-listed `pendingActions` (`ADD_TO_CART`, `APPLY_VOUCHER`, `PLACE_ORDER`) are emitted for explicit user confirmation. |
 | **Input & Auth Protection** | Schema validation & HMAC auth | Strict Pydantic schemas (`extra="forbid"`) with masked `422` errors; `/internal/recommendations/*` requires ≥32-char HMAC `X-Recommendation-Key` and enforces a **12 MB** body cap (`413`). |
 | **Caching Efficiency** | Review digest caching | `GET /api/v1/products/{id}/review-summary` caches digests in memory for **30 minutes** (max **500** entries) and skips LLM calls when a product has 0 reviews. |

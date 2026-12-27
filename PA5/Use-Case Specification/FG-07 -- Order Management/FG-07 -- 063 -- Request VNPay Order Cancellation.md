@@ -1,12 +1,15 @@
-# Electronics Store E-commerce Website — Chạm Tech
+# Electronics Store E-commerce Website
 
 # FG-07 \-- 063 \-- Request VNPay Order Cancellation
 
-Version 1.0 — PA5
+# Version 1.1
 
 # Revision History
 
-19/Dec/26 \| 1.0 \| Initial PA5 specification aligned with current Backend and PA5 Model \| Trịnh Văn Thành
+| Date | Version | Description | Author |
+| ----- | ----- | ----- | ----- |
+| 19/Dec/26 | 1.0 | Initial PA5 specification aligned with current Backend and PA5 Model | Trịnh Văn Thành |
+| 27/Dec/26 | 1.1 | PA5 final: Layout aligned with the common use-case template (indented body, `•` bullets, Implementation section listing Backend and Frontend components, figure captions, screenshots in `../images/`). | Trịnh Văn Thành |
 
 # Table of Contents
 
@@ -15,8 +18,8 @@ Version 1.0 — PA5
 - [Flow of Events](#flow-of-events)
   - [Basic Flow](#basic-flow)
   - [Alternative Flows](#alternative-flows)
-  - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
-  - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
+    - [Input validation and business-rule alternatives](#input-validation-and-business-rule-alternatives)
+    - [Additional outcomes and service failures](#additional-outcomes-and-service-failures)
 - [Special Requirements](#special-requirements)
   - [Use-case quality and integrity constraints](#use-case-quality-and-integrity-constraints)
 - [Preconditions](#preconditions)
@@ -25,25 +28,24 @@ Version 1.0 — PA5
   - [Success and failure states](#success-and-failure-states)
 - [Extension Points](#extension-points)
   - [Related use cases and scope](#related-use-cases-and-scope)
-  - [Application Screens](#application-screens)
+  - [Implementation and Live Verification](#implementation-and-live-verification)
+  - [UI Screens](#ui-screens)
 
 # Use-Case Name
 
 Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Thị Thanh Huyền | Edited by: Trịnh Văn Thành
 
-UC-063 — Request VNPay Order Cancellation
+   UC-063 — Request VNPay Order Cancellation
 
 ## Brief Description
 
-Customer requests cancellation of a confirmed paid VNPay order. Administrator review determines cancellation and wallet credit; submitting a request alone does not cancel or refund.
+   Customer requests cancellation of a confirmed paid VNPay order. Administrator review determines cancellation and wallet credit; submitting a request alone does not cancel or refund.
 
-Functional group: FG-07 — Order Management
+   Functional group: FG-07 — Order Management
 
-Actor(s): Customer; Administrator (review)
+   Actor(s): Customer; Administrator (review)
 
-Priority: Core / Concrete specialization of UC-041
-
-PA5 implementation status: Backend request/review/refund-to-points implementation and frontend clients available; reviewed against the current source and UI.
+   Priority: Core / Concrete specialization of UC-041
 
 # Flow of Events
 
@@ -51,41 +53,41 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Th�
 
 ## Basic Flow
 
-1\. Customer opens owned CONFIRMED VNPay order and chooses Request Cancellation.
+   1\. Customer opens owned CONFIRMED VNPay order and chooses Request Cancellation.
 
-2\. Customer supplies nonblank reason (up to 500 Unicode code points after normalization) and confirms request.
+   2\. Customer supplies nonblank reason (up to 500 Unicode code points after normalization) and confirms request.
 
-3\. Send POST /api/me/orders/{orderId}/cancel. Backend locks owned order, checks paid-method/state and existing request.
+   3\. Send POST /api/me/orders/{orderId}/cancel. Backend locks owned order, checks paid-method/state and existing request.
 
-4\. Backend creates or returns the open REQUESTED cancellation request and returns 202; order remains CONFIRMED until eligible approval.
+   4\. Backend creates or returns the open REQUESTED cancellation request and returns 202; order remains CONFIRMED until eligible approval.
 
-5\. Customer reads latest cancellation request/credited amount via GET /api/me/orders/{orderId}.
+   5\. Customer reads latest cancellation request/credited amount via GET /api/me/orders/{orderId}.
 
-6\. Administrator reviews list/detail and approves or rejects through UC-044.
+   6\. Administrator reviews list/detail and approves or rejects through UC-044.
 
-7\. On eligible approval, Backend atomically cancels order, releases applicable reservations, credits total qualifying cash payable and used points to points wallet once, records REFUNDED and admin audit.
+   7\. On eligible approval, Backend atomically cancels order, releases applicable reservations, credits total qualifying cash payable and used points to points wallet once, records REFUNDED and admin audit.
 
-8\. On rejection Backend records REJECTED and preserves order state. Customer can submit a new request if still eligible.
+   8\. On rejection Backend records REJECTED and preserves order state. Customer can submit a new request if still eligible.
 
 ## Alternative Flows
 
-## Input validation and business-rule alternatives
+### Input validation and business-rule alternatives
 
-A1. Missing or blank reason/invalid input: reject 400\.
+   A1. Missing or blank reason/invalid input: reject 400\.
 
-A2. Not CONFIRMED for new request or other conflicting state: 409; unknown/foreign order: 404\.
+   A2. Not CONFIRMED for new request or other conflicting state: 409; unknown/foreign order: 404\.
 
-A3. Duplicate submission when request open: 202 same request; approved/refunded replay: 200 recorded request.
+   A3. Duplicate submission when request open: 202 same request; approved/refunded replay: 200 recorded request.
 
-A4. Duplicate approval/rejection: recorded compatible decision; conflicting review returns 409\.
+   A4. Duplicate approval/rejection: recorded compatible decision; conflicting review returns 409\.
 
-## Additional outcomes and service failures
+### Additional outcomes and service failures
 
-A5. Open request blocks conflicting fulfillment advancement/completion; resolve request before those transitions.
+   A5. Open request blocks conflicting fulfillment advancement/completion; resolve request before those transitions.
 
-A6. Auth/network error: reload order detail to determine actual request/credit; never infer refund from 202\.
+   A6. Auth/network error: reload order detail to determine actual request/credit; never infer refund from 202\.
 
-A7. No standalone return/partial refund or direct VNPay transfer; points credit is internal only.
+   A7. No standalone return/partial refund or direct VNPay transfer; points credit is internal only.
 
 # Special Requirements
 
@@ -93,11 +95,11 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Th�
 
 ## Use-case quality and integrity constraints
 
-• Lock order then request/resources and wallet according to service; one approved credit per order, no duplicate stock release.
+   • Lock order then request/resources and wallet according to service; one approved credit per order, no duplicate stock release.
 
-• Order status remains CONFIRMED during open request; REQUESTED, REJECTED and REFUNDED are independent request states.
+   • Order status remains CONFIRMED during open request; REQUESTED, REJECTED and REFUNDED are independent request states.
 
-• Refund-to-points is not a gateway refund; admin review and audit are required for customer-request flow.
+   • Refund-to-points is not a gateway refund; admin review and audit are required for customer-request flow.
 
 # Preconditions
 
@@ -105,7 +107,7 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Th�
 
 ## Conditions that must hold
 
-• Authenticated Customer owns a VNPay order; CONFIRMED for a new request and valid nonblank reason; eligible admin for review.
+   • Authenticated Customer owns a VNPay order; CONFIRMED for a new request and valid nonblank reason; eligible admin for review.
 
 # Postconditions
 
@@ -113,7 +115,7 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Th�
 
 ## Success and failure states
 
-• Open request: 202, no cancellation/credit yet. Approved: order CANCELLED, request REFUNDED and one qualifying wallet credit. Rejection: REJECTED without credit.
+   • Open request: 202, no cancellation/credit yet. Approved: order CANCELLED, request REFUNDED and one qualifying wallet credit. Rejection: REJECTED without credit.
 
 # Extension Points
 
@@ -121,23 +123,23 @@ Performed by: Trịnh Văn Thành | Reviewed by: Nguyễn Công Kiên, Phan Th�
 
 ## Related use cases and scope
 
-Specializes UC-041; related UC-039/040, UC-028 and UC-044. Supersedes standalone UC-043 for this supported scenario.
+   Specializes UC-041; related UC-039/040, UC-028 and UC-044. Supersedes standalone UC-043 for this supported scenario.
 
-Implementation evidence: Backend-SWE main, commit 6072c1e (reviewed 23 December 2026); Frontend-SWE main, commit 7314188\. Code inspection and UI screenshots do not establish passed acceptance tests or reviewer approval.
+## Implementation and Live Verification
 
-Source code:
+   • **Implementation status**: Backend request/review/refund-to-points implementation and frontend clients available; reviewed against the current source and UI.
 
-[order/controller/OrderController.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/OrderController.java)
+   • **Backend**: `OrderController`, `AdminCancellationRequestController`, `OrderCancellationServiceImpl`.
 
-[order/controller/admin/AdminCancellationRequestController.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/controller/admin/AdminCancellationRequestController.java)
-
-[order/service/impl/OrderCancellationServiceImpl.java](https://github.com/Adiff-git/Backend-SWE/blob/a875ee31e230aceb18df9a6d2d4e5a57c2cb291b/demo/src/main/java/com/example/demo/order/service/impl/OrderCancellationServiceImpl.java)
-
-### Application Screens
-
-   *Captured from the running Chạm Tech application (`http://localhost:5173`; Frontend-SWE main `ce8c9f9`, Backend-SWE main `c2473bc`, local demo data) on 25/Dec/26. Screens illustrate the UI; the specification text takes precedence.*
+   • **Frontend**: `OrderAftercare.jsx` (`CancelOrder`, cancellation request status), `LiveCancellationRequestsScreen.jsx`.
 
    • **Live test verification (25/Dec/26)**: As `demo_admin`, approved request #1 for paid VNPay order `DEMO-V55-VNPAY-APPROVE` (order #178539) and rejected request #2 for `DEMO-V55-VNPAY-REJECT` (order #178540). As `demo_cancellation`, `GET /api/me/orders/178539` returned `status: CANCELLED`, request `REFUNDED`, `creditedVnd: 2045000`, and the points balance rose from 0 to 2,045,000. Order #178540 stayed `CONFIRMED` with request `REJECTED`; the customer then submitted a new request (#3, `REQUESTED`) while the order remained `CONFIRMED`. A duplicate `POST /api/me/orders/178540/cancel` returned `202` with the same request #3 (A3).
+
+   • **Source review (27/Dec/26)**: Flows checked against Backend-SWE `main` @ `c2473bc`, Frontend-SWE `main` @ `85f9aae`.
+
+## UI Screens
+
+   *Captured from the running Chạm Tech application (`http://localhost:5173`; Frontend-SWE main `ce8c9f9`, Backend-SWE main `c2473bc`, local demo data) on 25/Dec/26. Screens illustrate the UI; the specification text takes precedence.*
 
 *Figure 1. Customer "Yêu cầu hủy đơn" dialog for paid VNPay order DEMO-V55-VNPAY-REJECT: the order pauses while awaiting review, the reason is required ("bắt buộc"), and the 2.045.000-point credit is shown only as the expected outcome if approved.*
 
@@ -170,5 +172,3 @@ Source code:
 *Figure 8. Customer view after rejection: "Yêu cầu hủy bị từ chối" with the administrator's reason; the order stays confirmed and "Yêu cầu hủy đơn" is available again.*
 
 ![Figure 8. Customer view after rejection: "Yêu cầu hủy bị từ chối" with the administrator's reason; the order stays confirmed and "Yêu cầu hủy đơn" is available again.](../images/uc-063-customer-rejected.png)
-
-PA5 Use-Case Model
