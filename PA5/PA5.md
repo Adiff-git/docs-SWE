@@ -3,7 +3,7 @@
 **Team:** Group 03 — Lẩu Gà Lá É  
 **Project:** Chạm Tech — Single-Vendor Electronics E-Commerce Website  
 **Course:** CS300 / CSC13002 — Introduction to Software Engineering (PA5-2026)  
-**Last Updated:** December 27, 2026  
+**Last Updated:** December 28, 2026  
 **Performed by:** Nguyễn Hoàng Gia | **Reviewed by:** Trịnh Văn Thành | **Edited by:** Nguyễn Hoàng Gia
 
 ---
@@ -36,6 +36,7 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 | **Spec Kit Training Evidence** | PA2 | Retained | [Spec-Kit-Training-Evidence.md](Spec%20Kit%20Training/Spec-Kit-Training-Evidence.md) | [Spec-Kit-Training-Evidence.pdf](Spec%20Kit%20Training/Spec-Kit-Training-Evidence.pdf) |
 | **Video Demo Links (YouTube)** | PA3–4 | Retained | [Video-Demo.md](Demo/Video-Demo.md) | [Video-Demo.pdf](Demo/Video-Demo.pdf) |
 | **Spec Kit Artifacts, Jira Sprint 5 & Git Logs** | PA2–5 | Completed | [Spec-Kit-Inventory.md](Artifacts/Spec-Kit-Inventory.md) · [Spec-Kit/](Artifacts/Spec-Kit/) · [Git-Logs/](Artifacts/Git-Logs/) | [Spec-Kit-Inventory.pdf](Artifacts/Spec-Kit-Inventory.pdf) |
+| **Complete Source Code (Backend / Frontend / AI, `main`)** | PA2–5 | Completed | [Source Code/](Source%20Code/) · [README](Source%20Code/README.md) · [Backend-SWE/](Source%20Code/Backend-SWE/) · [Frontend-SWE/](Source%20Code/Frontend-SWE/) · [AI-SWE/](Source%20Code/AI-SWE/) | — |
 
 ---
 
@@ -52,3 +53,4 @@ Performed by: Nguyễn Hoàng Gia | Reviewed by: Trịnh Văn Thành | Edited by
 - `Reflective Report/`, `Reports/` — Team Reflective Report (`Reflective-Report`) and Project-Wide AI Usage Report (`AI-Usage-Report`) (`.md` + `.pdf`).
 - `Weekly Reports/`, `Spec Kit Training/`, `Demo/` — Weekly reports from PA1–PA5 (including Sprint 5 Planning, 2 Scrum Meetings, Sprint Review & Jira evidence), PA2 Spec Kit training evidence, and YouTube links of the PA3/PA4 narrated demos (`.md` + `.pdf`).
 - `Artifacts/` — Full Spec Kit artifacts (`Spec-Kit/` containing `specify/` & `specs/` from all 3 code repos), refreshed Git logs (`Git-Logs/` for all 4 repos), and Jira Sprint 5 screenshots and the PA2 Jira export (`Jira/`).
+- `Source Code/` — Complete source code of the three application repositories (`Backend-SWE`, `Frontend-SWE`, `AI-SWE`) exported from `main` with `git archive` (tracked files only, so `node_modules`, `venv`, build outputs and local `.env` files are excluded); see `Source Code/README.md` for the commit of each repository.
